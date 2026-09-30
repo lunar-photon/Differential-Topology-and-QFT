@@ -1,0 +1,157 @@
+\chapter*{How to read these notes}
+\addcontentsline{toc}{chapter}{How to read these notes}
+\markboth{How to read these notes}{How to read these notes}
+
+This book develops the mathematics of differential topology together with the
+quantum field theory in which it appears, following Charles Nash's
+\emph{Differential Topology and Quantum Field Theory} chapter by chapter. Nash
+wrote a fast survey that assumes a great deal. Here every step is carried
+out. Every object is given explicitly, as a matrix, a transition function or
+a solution. Every result is traced back to a principle one already trusts:
+Stokes' theorem, linear algebra, Fourier analysis, gauge invariance, counting
+zero modes. Over some three thousand pages the aim is to understand each
+subject at the depth it deserves, rather than to survey it.
+
+\section*{Structure}
+\textbf{Part I, the Toolkit} (Chapters T1--T5), builds what Nash takes for
+granted: differential forms and the exterior calculus; integration, Stokes'
+theorem and curvature; Lie groups and gauge fields; Clifford algebras, spinors
+and Dirac operators, with explicit gamma matrices; and the renormalisation
+group, from block spins and Polchinski's exact equation to fixed points,
+conformal invariance and the one-loop $\beta$-functions.
+
+\textbf{Part II, Following Nash} (Chapters 1--12), keeps Nash's chapter
+numbering, so Chapter~4 here is Nash's Chapter~IV. Chapter~13, on the mass gap
+and its topological origins, goes beyond Nash. Each chapter opens with a
+roadmap and closes with a summary table.
+
+\section*{The boxes, and the whole story in seven of them}
+Each kind of box has one job. Rather than describe them, here is one real box
+of each kind, taken from the story these notes tell.
+
+\begin{keyidea}[the whole book in one line]
+\emph{Counting solutions is the same as integrating curvature.} For an
+elliptic operator $D$ (a Dirac operator in a gauge field, say),
+\[
+  \underbrace{\dim\Ker D-\dim\Ker D^\dagger}_{\text{an analyst counts zero modes}}
+  \;=\;
+  \underbrace{\int_M \Ahat(M)\,\ch(F)}_{\text{a topologist integrates curvature}} .
+\]
+The left side depends on solving a differential equation; the right side does
+not change if you deform the metric or the gauge field. Instantons, anomalies,
+Riemann--Roch and Gauss--Bonnet are all this one equation (Chapter~4).
+
+\smallskip\noindent{\footnotesize\textsf{Key idea boxes hold the one thing to remember.}}
+\end{keyidea}
+
+\begin{workdef}[fibre bundle, decompressed]
+Picture a space $M$ (spacetime, a sphere, a circle). At every point $x$ attach
+a copy of another space $F$: a line, a circle, a vector space of internal
+states. That copy is the \newterm{fibre} over $x$. All the fibres together form
+the \newterm{total space} $E$, and the projection $\pi:E\to M$ simply remembers
+which point each fibre hangs over. A \newterm{section} is a choice of one point
+in each fibre, varying smoothly with $x$. That is exactly what a physicist
+calls a field. The bundle is twisted when the fibres cannot all be labelled
+consistently at once: going round the space, the labels come back rotated.
+
+\smallskip\noindent{\footnotesize\textsf{Working definitions unpack every term into a
+picture you can compute with.}}
+\end{workdef}
+
+\begin{intuition}[why charge is quantised]
+A magnetic monopole has no vector potential $A$ defined on the whole sphere
+around it. Use one potential on the northern cap and another on the southern
+cap. On the equator they must differ by a gauge transformation
+$e^{ie\lambda(\phi)}$ of the electron's wavefunction, and going once round the
+equator that phase must return to itself. \emph{The integer that counts how
+many times it winds is Dirac's quantisation condition}: topology, not dynamics,
+makes $eg$ an integer.
+
+\smallskip\noindent{\footnotesize\textsf{Physical pictures say what is really going on.}}
+\end{intuition}
+
+\begin{example}[the monopole flux from two patches]
+Take $A_N=\tfrac g2(1-\cos\theta)\,\dd\phi$ and $A_S=-\tfrac g2(1+\cos\theta)\,\dd\phi$,
+so that $F=\dd A_N=\dd A_S=\tfrac g2\sin\theta\,\dd\theta\wedge\dd\phi$. Then
+\begin{align*}
+  \int_{S^2}F
+  &\eqby{1}\int_{N}\dd A_N+\int_{S}\dd A_S
+   \eqby{2}\oint_{\text{eq}}A_N-\oint_{\text{eq}}A_S
+   \eqby{3}\oint_{\text{eq}} g\,\dd\phi
+   =2\pi g .
+\end{align*}
+\begin{explain}
+  \item Split the sphere into the two caps, and on each use the potential that is smooth there.
+  \item Stokes on each cap. The southern cap's boundary is the equator traversed the other way.
+  \item $A_N-A_S=g\,\dd\phi$ is a pure gauge difference, $\dd\lambda$ with $\lambda=g\phi$.
+\end{explain}
+Single-valuedness of $e^{ie\lambda}=e^{ieg\phi}$ forces $eg\in\Z$, so the flux is
+$2\pi n/e$.
+
+\smallskip\noindent{\footnotesize\textsf{Worked examples are solved to the last line.}}
+\end{example}
+
+\begin{pitfall}[pure gauge is not trivial]
+At infinity an instanton is ``pure gauge'', $A=g^{-1}\dd g$, so its field
+strength vanishes there. Yet the map $g:S^3\to\SU(2)$ can wrap the sphere $k$
+times, and that integer is the instanton number. Zero field strength
+everywhere you look does not mean nothing is there.
+
+\smallskip\noindent{\footnotesize\textsf{Pitfalls flag the confusions and sign traps.}}
+\end{pitfall}
+
+\begin{nashsays}[p.~32, (2.21)--(2.22)]
+Nash writes the symbol of $D^\alpha=(-i\partial)^\alpha$ as $p^\alpha$, but with
+his own Fourier sign ($\mathcal F f=(2\pi)^{-n}\int e^{+ipx}f$) the honest answer is
+$(-p)^\alpha$. The slip never matters for ellipticity, which only asks where
+the symbol vanishes. Chapter~2 fixes the convention so his formulas hold as
+printed.
+
+\smallskip\noindent{\footnotesize\textsf{Reading-Nash boxes map the notes onto
+Nash's pages, and flag his misprints.}}
+\end{nashsays}
+
+\begin{recap}[the dictionary this book builds]
+\begin{tabular}{@{}ll@{}}
+  connection & gauge potential $A$\\
+  curvature & field strength $F$\\
+  section of a bundle & matter field\\
+  Chern number & monopole charge, instanton number\\
+  index of the Dirac operator & net number of fermion zero modes, the anomaly\\
+  critical points of a Morse function & classical vacua; tunnelling between them\\
+\end{tabular}
+
+\smallskip\noindent{\footnotesize\textsf{Recaps close every section.}}
+\end{recap}
+
+\section*{The labelled-equality convention}
+Every calculation is written as a chain. Each non-trivial equals sign carries
+a small label, and the labels are explained, in order, right after the chain:
+\begin{align*}
+  \int_M \dd\alpha &\eqby{1} \int_{\bdry M}\alpha \eqby{2} 0 .
+\end{align*}
+\begin{explain}
+  \item Stokes' theorem.
+  \item $M$ is closed, so $\bdry M=\varnothing$ and the integral is over nothing.
+\end{explain}
+
+\section*{Sources}
+\begin{itemize}
+  \item C.~Nash, \emph{Differential Topology and Quantum Field Theory},
+        Academic Press 1991, cited as \nashref{p.~\dots}. Page numbers are the
+        printed ones.
+  \item T.~Dray, \emph{Differential Forms and the Geometry of General
+        Relativity}, CRC Press 2014, cited as \drayref{\dots}.
+  \item C.~B\"ar, \emph{Spin Geometry}, lecture notes, Universit\"at Potsdam
+        2011, cited as \baerref{\dots}.
+  \item S.~M.~Schrans, \emph{Miscellaneous Topics in Quantum Field Theory,
+        with Applications to Particle Physics}, Version~2, 2025, used
+        especially for the explicit anomaly calculations, cited as
+        \qftref{\dots}.
+  \item A.~Gathmann, \emph{Algebraic Geometry}, lecture notes from a course at
+        the University of Kaiserslautern, 2002/2003, used for Chapter~5.
+  \item J.~Polchinski, \emph{Renormalization and effective Lagrangians},
+        Nucl.\ Phys.\ B231 (1984) 269, the basis of Chapter~T5. Further papers
+        are cited where they are used, and listed at the end of the chapters
+        that use them.
+\end{itemize}
