@@ -4,22 +4,22 @@
 \addcontentsline{toc}{section}{Where this chapter is going}
 \label{2a:sec:roadmap}
 
-Physics is full of differential operators: the Laplacian of electrostatics,
-the d'Alembertian of wave propagation, the heat operator of diffusion, the
-Schr\"odinger operator, the Dirac operator. They do not all behave alike. The
-Laplacian is ``kind'': feed it a smooth source and every solution is smooth,
-and on a compact space it has finitely many zero modes. The wave operator is
-``unkind'': a kink in the initial data travels along light rays forever and
-never smooths out. This chapter isolates the property that makes the Laplacian
-kind. It is called \newterm{ellipticity}, and it can be read off from a single
-polynomial, the \emph{principal symbol}, obtained by Fourier transforming the
-highest derivatives. Once we know how to recognise ellipticity, we can carry it
+Electrostatics, wave propagation and diffusion each have a characteristic
+differential operator. The Laplacian, the d'Alembertian and the heat operator
+behave quite differently, as do the Schr\"odinger and Dirac operators.
+For the Laplacian, a smooth source gives smooth solutions, and on a compact
+manifold without boundary the space of zero modes is finite-dimensional. For
+the wave operator, a kink in the initial data can travel along a light ray
+without smoothing out. The property behind the Laplacian's regularity is
+\newterm{ellipticity}. We can recognise it from a polynomial called the
+\emph{principal symbol}, obtained by Fourier transforming the terms of highest
+differential order. Once we know how to recognise ellipticity, we can carry it
 to operators acting on sections of vector bundles, such as the Hodge Laplacian
 on $p$-forms and the Dirac operator. That leads to Hodge's theorem: the zero modes
 of the Laplacian on $p$-forms count the $p$-dimensional holes of the manifold.
-The chapter then widens the class of operators to pseudo-differential operators and
-Sobolev spaces (part~2b), which is the analytic engine behind the index theorem
-of \cref{ch:index}.
+In part~2b we introduce pseudo-differential operators and the Sobolev
+spaces on which they act. These provide the analytic tools for the index
+theorem in \cref{ch:index}.
 
 In this part (Nash \S1--\S3) we build the core ideas: the symbol, ellipticity,
 hypo-ellipticity, elliptic regularity, the bundle version of ellipticity, the
@@ -384,7 +384,7 @@ part $p_2^2$ vanishes, and $\sigma$ grows only linearly.}
 \label{2a:fig:level-sets}
 \end{figure}
 
-\subsection{The payoff: smooth sources give smooth solutions}
+\subsection{Why smooth sources give smooth solutions}
 \label{2a:sec:regularity}
 
 Why is the ellipsoid picture so important? Because of the following property,
@@ -5437,8 +5437,8 @@ so that its eigenvalues are $\ge 0$. A physicist's $-\nabla^2+m^2$ is our
 $\Delta+m^2$.
 \end{dictionary}
 
-The whole point of the Fourier transform is that a plane wave is an
-eigenfunction of every derivative:
+The Fourier transform is useful here because each derivative acts on a
+plane wave by multiplication:
 \begin{equation}\label{2b:eq:plane-wave}
   D_j\,e^{ix\cdot\xi}=-i\cdot i\xi_j\,e^{ix\cdot\xi}=\xi_j\,e^{ix\cdot\xi},
   \qquad
@@ -6385,7 +6385,7 @@ and the principal symbol $\bar a\xi$ is the complex conjugate of $a\xi$.
 \subsection{Inverting an elliptic operator: the parametrix}
 \label{2b:sec:parametrix}
 
-Now the payoff. An elliptic operator cannot always be inverted exactly
+An elliptic operator cannot always be inverted exactly
 (it may have a kernel). But it can always be inverted \emph{up to a
 smoothing operator}, and the inverse is again a $\Psi$DO. The
 construction is a bootstrap that uses nothing but \eqref{2b:eq:composition}.
@@ -10535,7 +10535,7 @@ elliptic complex (instantons, Riemann surfaces), or Fredholm families (K-theory)
 % ----------------------------------------------------------------------
 \begin{pitfall}[The five confusions of this chapter]
 \begin{enumerate}[label=\arabic*.,nosep]
-  \item \emph{Elliptic is about the top order only.} $\Delta+V(x)$ is elliptic for every potential $V$,
+  \item \emph{Only the highest-order terms determine ellipticity.} $\Delta+V(x)$ is elliptic for every potential $V$,
         and $\Delta-m^2$ is elliptic although it has zero modes for special $m$. Ellipticity does
         not mean invertible. It means \emph{invertible modulo smoothing}.
   \item \emph{Elliptic is not positive.} $\bar\partial$ and $\Dslash$ are elliptic with complex or

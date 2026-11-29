@@ -5,13 +5,11 @@
 \label{T4:sec:roadmap}
 
 Every fermion in the Standard Model is described by a field $\psi$ that obeys a
-\emph{first-order} wave equation, the Dirac equation. Dirac found it by asking a
-naive question: can we take the square root of the wave operator
-$\partial_t^2-\nabla^2$? The answer is yes, but only if the coefficients are
-matrices that \emph{anticommute}. That single requirement is the seed of
-everything in this chapter.
-
-Here is the chain of ideas we will follow.
+\emph{first-order} wave equation, the Dirac equation. Dirac asked whether a first-order operator could square to the wave
+operator $\partial_t^2-\nabla^2$. For the mixed derivatives to cancel,
+the coefficients of distinct derivatives must \emph{anticommute}. Matrices
+can satisfy this condition, and their algebra determines the form of the
+Dirac equation.
 \begin{itemize}
   \item The anticommutation rule $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}$
         defines an algebra, the \newterm{Clifford algebra}. We never leave it
@@ -2679,7 +2677,7 @@ $\gamma_3,\dots,\gamma_n$. Therefore $a(\theta)\gamma_1=\gamma_1a(-\theta)$, and
   \item Same steps, with $\gamma_2\gamma_1\gamma_2=-\gamma_1$.
 \end{explain}
 So $\rho(a(\theta))$ is the rotation by $\theta$ taking $e_1$ towards $e_2$.
-Now the punchline:
+Evaluating the lift after one full turn and after two gives
 \begin{equation}
   a(2\pi)=\cos\pi-\sin\pi\,\gamma_1\gamma_2=-\mathbf 1,
   \qquad a(4\pi)=+\mathbf 1 .
@@ -5565,7 +5563,7 @@ $D_A^+=-2i(\partial_{\bar z}-ia_{\bar z})$ with $a_{\bar z}=\tfrac12(a_1+ia_2)$.
 \begin{explain}
   \item Insert the Coulomb-gauge potential.
   \item $\partial_{\bar z}=\tfrac12(\partial_1+i\partial_2)$.
-  \item Substitute.
+  \item Replace the potential term in $D_A^+$ by the derivative of $\varphi$ found above.
   \item $e^{-\varphi}\partial_{\bar z}(e^{\varphi}\psi)=\partial_{\bar z}\psi+(\partial_{\bar z}\varphi)\psi$.
 \end{explain}
 So $D^+_A\psi_+=0$ iff $e^{\varphi}\psi_+$ is holomorphic: $\psi_+=e^{-\varphi}h(z)$. The same steps give
@@ -7398,9 +7396,10 @@ signature (\cref{ch:anomalies}).
 In \cref{T4:ex:dirac-CR} we found that a harmonic spinor on $\R^2$ is a pair of a
 holomorphic and an antiholomorphic function. On a complex manifold the natural
 first-order operator is $\bar\partial$, whose kernel on functions is the holomorphic functions.
-Is $\bar\partial$ (suitably completed) of Dirac type, and how is it related to the spinor Dirac
-operator? It is, and on a K\"ahler manifold the two are the same operator in disguise:
-spinors \emph{are} $(0,q)$-forms, up to a square root of a line bundle. This explains why
+To see how $\bar\partial$ gives a Dirac operator, we combine it with its
+adjoint. On a K\"ahler spin manifold we can identify spinors with
+$(0,q)$-forms twisted by a square root of the canonical bundle. Under this
+identification the completed Dolbeault operator gives the spinor Dirac operator. This explains why
 spin structures on a Riemann surface are counted by square roots of the canonical
 bundle, and why the monopole zero modes of \cref{T4:ex:monopole-S2} are holomorphic
 polynomials.
@@ -8916,9 +8915,9 @@ the rest of the book assumes.
 % ------------------------------------------------------------
 \subsection*{Where Nash uses this chapter}
 
-Nash has no chapter on Clifford algebras; he uses the material in passing, mostly in his
-Chapters 4, 7 and 10. The table lists the places, with the section of this chapter that supplies the
-background. Page numbers are Nash's printed pages.
+Nash introduces Clifford algebra as needed, chiefly in Chapters 4, 7 and 10.
+The table pairs each application with the section here that develops its
+background. Page numbers refer to Nash's printed book.
 
 \begin{center}\small
 \renewcommand{\arraystretch}{1.3}

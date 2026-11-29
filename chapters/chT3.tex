@@ -9,9 +9,10 @@ Wilson loops, current algebras -- is built from two ingredients. The first
 is a \emph{group of symmetries} that can be described by a finite number of
 continuous parameters: a Lie group such as $\U(1)$, $\SU(2)$ or $\SU(3)$. The
 second is the idea of making that symmetry \emph{local}, allowing the
-symmetry transformation to vary from point to point in spacetime. Once we do
-that, ordinary derivatives stop making sense and must be replaced by
-covariant derivatives. The correction term in the covariant derivative is
+symmetry transformation to vary from point to point in spacetime. When the transformation varies with position, differentiating a transformed
+field also differentiates the transformation itself. We use covariant
+derivatives to ensure that the derivative transforms in the same way as the
+field. The correction term in the covariant derivative is
 the gauge field $A$. Geometrically it is a connection, and its curvature
 $F=\dd A+A\wedge A$ is the field strength.
 
@@ -1072,7 +1073,7 @@ and $\lambda_5=-iE_{13}+iE_{31}$, and
    \eqby{4} 2i\bigl(\tfrac12\lambda_3+\tfrac{\sqrt3}{2}\lambda_8\bigr).
 \end{align*}
 \begin{explain}
-  \item Substitute.
+  \item Write each Gell-Mann matrix in terms of the matrices $E_{ij}$.
   \item Only $E_{13}E_{31}=E_{11}$ and $E_{31}E_{13}=E_{33}$ survive; the
         products $E_{13}E_{13}$ and $E_{31}E_{31}$ vanish.
   \item The same computation in the other order.
@@ -3087,7 +3088,7 @@ With $R(\alpha)=\left(\begin{smallmatrix}\cos\alpha&-\sin\alpha\\
 \end{explain}
 The $\alpha$-dependence has disappeared: $\theta$ is the constant generator
 $L$ times $\dd\alpha$. This is the matrix version of \cref{T3:ex:mc-u1}, and
-it is the connection 1-form of polar coordinates in disguise. Dray computes
+the same matrix gives the connection 1-form of the polar frame. Dray computes
 $\dd\hat r=\dd\phi\,\hat\phi$, $\dd\hat\phi=-\dd\phi\,\hat r$
 \drayref{(17.2)--(17.3)}. Put the frame in a row, $(\hat r,\hat\phi)=(\hat x,\hat y)R(\phi)$:
 then $\dd(\hat r,\hat\phi)=(\hat x,\hat y)\dd R=(\hat r,\hat\phi)\,R^{-1}\dd R$,
@@ -7061,7 +7062,7 @@ Bianchi again.)
 % ------------------------------------------------------------
 \subsection{The instanton number is a winding number}\label{T3:subsec:instanton-winding}
 
-Here is the payoff. Consider a gauge field on $\R^4$ with finite action.
+Consider a gauge field on $\R^4$ with finite action.
 Finite action needs $F\to0$ at infinity faster than $1/r^2$, so on a large
 3-sphere $S^3_R$ the field is \emph{flat}, and since $S^3$ is simply
 connected it is \emph{pure gauge} there:

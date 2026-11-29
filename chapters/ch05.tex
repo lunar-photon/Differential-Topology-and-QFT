@@ -12,9 +12,9 @@ structure, and a surface with a conformal structure is the same thing as a
 Calabi--Yau manifolds, which are Kähler. The self-dual instantons of
 \cref{ch:instantons} are classified by holomorphic data on twistor space.
 Supersymmetric sigma models with extended supersymmetry need a Kähler target.
-In all of these places the most efficient way to describe the manifold is not
-by charts and transition functions but by \emph{polynomial equations}: the
-torus that a one-loop string amplitude integrates over is the solution set of
+In these examples, \emph{polynomial equations} often give a simpler
+description than charts and transition functions. For example, the torus
+that appears in a one-loop string amplitude can be described by the equation
 $y^2 = x(x-1)(x-\lambda)$, and the number $\lambda$ is the modulus of the
 torus.
 
@@ -5765,8 +5765,8 @@ long exact sequence in cohomology (\cref{ch:sheaves}). Here it is Nash's (5.24):
   \cdots\to H^1(M;\mathcal E)\to H^1(M;\mathcal E^*)\xrightarrow{\ \delta\ }H^2(M;\Z)\to H^2(M;\mathcal E)\to\cdots
   \label{5a:eq:les-smooth}
 \end{equation}
-The connecting map $\delta$ is computed by the standard recipe, and it is worth doing
-by hand once, because \emph{its output is the first Chern class}. Start from a cocycle
+We compute the connecting map $\delta$ explicitly to see how it gives
+\emph{the first Chern class}. Start from a cocycle
 $\{g_{\alpha\beta}\}$, on a cover fine enough that all overlaps are contractible.
 \begin{enumerate}
   \item \emph{Lift}: choose logarithms
@@ -7102,7 +7102,7 @@ converse also holds, by the positivity argument of the previous paragraph. So th
 source-free fields is exactly $\mathcal H^2\cong\Hdr2(M)$: it is finite-dimensional, and its
 dimension $b_2$ is a topological invariant.
 
-There is one subtlety, and it is the whole point. If $A$ were a single global 1-form, $F=\dd A$
+If $A$ were a single global 1-form, $F=\dd A$
 would be exact, its harmonic part would vanish, and the vacuum field would be zero. Harmonic
 fields exist because $F=\dd A$ holds only patch by patch: $A$ is a connection on a line bundle
 that may be nontrivial (\cref{5a:ssec:exp}). Globally, only $\dd F=0$ survives.
@@ -7299,7 +7299,7 @@ be written down directly, in any signature and without Hodge theory:
 \end{explain}
 The potential $A=-m^{-2}\delta F$ is exactly what \eqref{5a:eq:proca} says it should be.
 
-\emph{The Lorenz condition comes for free.} Return to \eqref{5a:eq:proca} and apply $\delta$:
+\emph{The Proca equation implies the Lorenz condition.} Return to \eqref{5a:eq:proca} and apply $\delta$:
 \begin{align*}
   0
   \eqby{1} \delta\bigl(\delta F+m^2A\bigr)
@@ -9057,7 +9057,7 @@ imaginary parts in \eqref{5b:eq:552}:
 \begin{explain}
   \item Multiply numerator and denominator by $\overline{c\lambda+d}$; the
         integers are real.
-  \item Expand.
+  \item Multiply out the numerator. The denominator is real, so it can be taken outside the imaginary part.
   \item $ac|\lambda|^2$ and $bd$ are real; $\mathrm{Im}(\bar\lambda) = -\mathrm{Im}\,\lambda$.
 \end{explain}
 Both $\lambda_1$ and $\lambda_2$ are in $\C^+$, so $ad-bc>0$, hence
@@ -10776,7 +10776,7 @@ At this point the tangent space problem has become a counting problem:
 differentials on $\Sigma$.}
 \end{center}
 The sphere has none and the torus has one (\cref{5b:ex:qd-sphere-torus}).
-For higher genus we need a machine, and the machine is the index theorem.
+For higher genus we use the index theorem to count these differentials.
 
 \subsection{The cotangent space as the kernel of an elliptic operator}
 \label{5b:subsec:kernel}

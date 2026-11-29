@@ -5,16 +5,14 @@
 \addcontentsline{toc}{section}{Where this chapter is going}
 \label{7a:sec:roadmap}
 
-Every physicist has drawn a potential-energy landscape. There are valleys
-where a ball comes to rest, peaks where it balances precariously, and
-mountain passes in between. Now suppose the landscape lives not on a flat
-plane but on a closed surface such as a sphere or a doughnut. A surprising
-thing happens: the \emph{shape} of the surface forces the landscape to have
-a certain minimum number of valleys, passes and peaks, whatever the potential.
-On a sphere you cannot avoid having at least one peak and one valley. On a
-doughnut you cannot avoid mountain passes. Turn this around and you get a
-way to read off the topology of a space by counting the stationary points of
-one well-chosen function. That two-way street is \newterm{Morse theory}.
+Picture the potential energy of a ball on a closed surface. A valley is a
+local minimum, a peak is a local maximum, and a mountain pass is a saddle
+point. The \emph{shape} of the surface constrains how many of each kind can
+occur. On a sphere any smooth potential attains both a maximum and a
+minimum. On a torus, a potential with only non-degenerate stationary points
+must also have saddles. Conversely, we can learn about the topology of the
+surface by counting the stationary points of one well-chosen function.
+This relation is the starting point of \newterm{Morse theory}.
 
 Physics is full of stationary points: the vacua of a field theory, the
 classical paths of the action principle, geodesics, instantons, the
@@ -1542,7 +1540,7 @@ $f$; physically, a particle in a very viscous fluid). Along a solution,
   \label{7a:eq:f-decreases}
 \end{align}
 \begin{explain}
-  \item Chain rule.
+  \item Differentiate $f$ along the curve by applying its differential to the velocity of the curve.
   \item The flow equation \eqref{7a:eq:gradient-flow} and the definition
         \eqref{7a:eq:gradient}.
   \item $g^{ij}\partial_if\partial_jf=g_{ij}(\nabla f)^i(\nabla f)^j$ is the
@@ -2160,11 +2158,10 @@ complex.
 genus \texorpdfstring{$p$}{p}, and degenerate critical points}
 \label{7a:sec:classic}
 
-So far we have mostly used topology to predict critical points. Now we run
-the machine the other way. Nash's first showpiece is the complex projective
-space $\CP^n$: we shall find its complete cohomology by locating the critical
-points of one quadratic function and counting minus signs, with no
-cohomology theory at all beyond the lacunary principle. The second example,
+So far we have mostly used topology to predict critical points. Now we use
+critical points to compute cohomology. For complex projective space
+$\CP^n$, we locate the critical points of one quadratic function and count
+the negative eigenvalues of its Hessian at each point. The lacunary principle then gives the full cohomology. The second example,
 the surface of genus $p$, shows the $(1,2p,1)$ pattern of saddles. The third
 asks what survives when we give up non-degeneracy: then critical points can
 merge into ``monkey saddles'', the Morse inequalities fall silent, and a
@@ -10863,10 +10860,11 @@ least of order $t$. The low-lying eigenfunctions are close to the local zero
 modes \eqref{7b:eq:local-zero-mode}, one at each critical point of index $p$.
 \end{keyidea}
 
-The physicist believes this at once: the potential confines the particle to
-the wells, each well is an oscillator, and the oscillator levels are what we
-computed. It is worth seeing how the two halves of \eqref{7b:eq:Np-mp} are
-actually established, because the tools are standard quantum mechanics.
+The potential confines the particle near its wells. Near each minimum the
+oscillator approximation gives the levels we have just computed. To prove
+\eqref{7b:eq:Np-mp}, we must show both that these levels occur and that
+there are no other levels below the threshold. We use two estimates from
+quantum mechanics.
 
 \paragraph{The min--max principle.} For a self-adjoint $H\ge0$ with
 discrete spectrum $E_1\le E_2\le\dots$, the $k$-th eigenvalue is
@@ -12458,7 +12456,7 @@ approximation errors cannot change ranks. They cannot, because the
 approximate matrix is itself (after rescaling) an integer matrix with
 $\delta^2=0$ and the corrections are relatively small by powers of $1/t$;
 Helffer and Sj\"ostrand showed that for large $t$ the two complexes are
-isomorphic. The upshot is that we may compute the ranks from the integer
+isomorphic. We may therefore compute the ranks from the integer
 matrix $\eps(a,b)$.
 \end{pitfall}
 
@@ -13113,8 +13111,7 @@ insisting on a Morse--Smale pair $(f,g)$.
 \subsection{Worked Morse--Witten complexes}
 \label{7b:subsec:worked-complexes}
 
-We now have a complete recipe. It is worth stating it as a pipeline, since
-every example below follows it step by step.
+Each example below uses the following procedure.
 
 \begin{workdef}[computing the Morse--Witten complex]
 \begin{enumerate}

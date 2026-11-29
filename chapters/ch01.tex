@@ -7,14 +7,12 @@
 \addcontentsline{toc}{section}{Where this chapter is going}
 \label{1a:sec:roadmap}
 
-Nash's first chapter is a guided tour of the topologist's toolbox. Nothing in
-it is quantum field theory yet. But every later chapter leans on it. When a
-physicist says ``the instanton number is an integer'', ``this anomaly is
-topological'', ``the vortex cannot unwind'' or ``the Dirac monopole needs two
-patches'', a piece of this chapter is doing the work. The chapter answers one
-question in a sequence of increasingly clever ways: \emph{how can we tell two
-spaces apart, or two field configurations apart, without solving any
-equations?}
+How much can we learn about a field before solving its equations of motion?
+The instanton number is an integer, a topological anomaly survives smooth
+deformations, a vortex cannot unwind, and the Dirac monopole needs two
+patches. Each statement uses a way of distinguishing spaces or field
+configurations. Nash's first chapter develops these topological methods for
+use throughout the later chapters.
 
 The answer comes in layers. First (\S1) we decide what ``the same space''
 means: homeomorphic, piecewise-linearly equivalent, or diffeomorphic. Then
@@ -1942,9 +1940,9 @@ Then $[X,Y]_0$ is a group for every $X$, under the pointwise product.
 check this in \S\ref{1a:subsec:pi1-def}).
 \end{workdef}
 
-The phrase ``homotopy associative'' is the whole point. On $\Map_0(X,Y)$
-itself the product need not be associative; only on the classes $[X,Y]_0$ is
-it associative.
+On $\Map_0(X,Y)$ the two ways of grouping three factors can give different
+maps, but those maps are homotopic. The product on the homotopy classes
+$[X,Y]_0$ is therefore associative.
 
 \subsubsection*{Structure on the source: coH-spaces}
 
@@ -6284,7 +6282,7 @@ For $f_k(e^{i\theta})=e^{ik\theta}$ we get
 \end{align*}
 \begin{explain}
   \item Pull the 1-form $f^{-1}\dd f$ back to the parameter $\theta\in[0,2\pi]$.
-  \item Chain rule.
+  \item Differentiating the exponential brings down a factor of $ik$.
 \end{explain}
 The integrand $f^{-1}\dd f = i\,\dd(\arg f)$ changes by an exact form under a
 small deformation of $f$. So $\deg f$ is a homotopy invariant, and it is
@@ -10776,7 +10774,7 @@ In dimension $4$, Nash says \nashref{p.~23}, ``there are phenomena which have no
         from a classifying space, i.e.\ not a characteristic class. The Kirby--Siebenmann class $ks(M)\in H^4(M;\Z_2)$ is
         still defined, and $ks\ne0$ still forbids smoothing, but $ks=0$ is no longer enough.
 \end{itemize}
-Why does the machine break exactly here? The homotopy theory of the lifting problem is the same in every dimension. What
+Why does the lifting argument fail in dimension four? The homotopy theory of the lifting problem is the same in every dimension. What
 fails is the step ``a lift gives a structure'', which rests on the geometric \newterm{Whitney trick}.
 
 \begin{intuition}[The Whitney trick needs five dimensions]
@@ -12011,10 +12009,12 @@ operator $\dd+\dd^\dagger$ is $\chi(M)$.
   \foreach \c in {C3,C4,C8,C10,C11} \draw[->,violet!70!black,thick] (T4.east) -- (\c.west);
   \foreach \c in {C8,C10,C12} \draw[->,bdryred,thick] (T5.east) -- (\c.west);
 \end{tikzpicture}
-\caption{How Chapter~1 feeds the book. Each tool (left) is drawn with its own colour of arrow, so one can follow,
-for example, the red arrows of smooth structures to instantons (Donaldson), anomalies (exotic spheres and global
-gravitational anomalies) and topological field theory (Donaldson invariants). Cohomology and bundles are used almost
-everywhere; the arrows show only where they are the main actors.}
+\caption{Applications of Chapter~1. Each colour traces the uses of one tool in the
+left column. For example, the red arrows show where smooth structures enter
+the study of instantons (Donaldson), anomalies (exotic spheres and global
+gravitational anomalies), and topological field theory (Donaldson invariants).
+Later chapters use cohomology and bundles throughout. The diagram marks
+their principal applications.}
 \label{1b:fig:forward}
 \end{figure}
 

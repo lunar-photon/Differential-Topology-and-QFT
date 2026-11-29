@@ -7,19 +7,16 @@
 
 Every quantum field theory we have met so far needs a metric. The Yang--Mills
 action contains $F\wedge\hodge F$, and the Hodge star needs a metric. The
-string and conformal field theories of \cref{ch:strings,ch:cft} need a little
-less: only the conformal class of a metric on a Riemann surface. This last
-chapter asks what happens if we throw away even that. Can we build a quantum
-field theory whose only input is the bare smooth manifold? Such a theory is
-a \newterm{topological quantum field theory} (TQFT). Its partition function
-is a number attached to a manifold that does not change when we deform the
-metric, so it is a \emph{topological invariant}. Its Hilbert spaces are
+string and conformal field theories of \cref{ch:strings,ch:cft} require only
+the conformal class of the metric on a Riemann surface. Can we define a
+quantum field theory using just the underlying smooth manifold? In a
+\newterm{topological quantum field theory} (TQFT), deforming the metric
+leaves the partition function unchanged. Its value is therefore a
+\emph{topological invariant} of the manifold. The Hilbert spaces are
 finite-dimensional, and every state has zero energy.
 
-This sounds like a theory in which nothing happens. The surprise of the
-chapter is the opposite. TQFTs turn out to be machines for producing the
-deepest invariants known in low-dimensional topology, and the machines are
-built from ingredients we already have: Morse theory and its supersymmetric
+Such theories give invariants of low-dimensional manifolds. We will
+construct these invariants using Morse theory and its supersymmetric
 quantum mechanics (\cref{ch:morse}), instantons and their moduli spaces
 (\cref{ch:instantons}), spectral flow and the index theorem
 (\cref{ch:anomalies,ch:index}), and conformal field theory (\cref{ch:cft}).
@@ -2910,7 +2907,7 @@ Putting (i)--(iii) into \eqref{12a:eq:index-formula}:
 \end{explain}
 This is Nash's (12.28). Back in three dimensions it says (Nash's (12.29)):
 
-\begin{keyidea}[the magic number 8]
+\begin{keyidea}[why the relative index is defined modulo eight]
 The spectral flow of $\hodge\dd_{A(t)}$ round a loop in $\cA/\cG$ of degree
 $k$ is $8k$. The generating loop ($k=1$) has spectral flow $8$. Hence the
 relative Morse index of the Chern--Simons function is well defined only
@@ -5231,8 +5228,8 @@ the family $S$, how much do its internal frames over $\Sigma$ twist?}
 
 \subsubsection*{A formula for the representative}
 
-It is worth having an explicit form, because the same expression will
-reappear in Witten's field theory as an observable. The bundle
+We derive an explicit expression here because it also defines an observable
+in Witten's field theory. The bundle
 $\mathbb E$ carries a natural connection, whose curvature $\mathbb F$
 at a point $([A],x)$ has three pieces (Atiyah--Singer, Donaldson):
 \begin{itemize}
@@ -9573,11 +9570,10 @@ non-invertible one has eight crossings.
 \subsection{Knot diagrams and the Reidemeister moves}
 \label{12b:subsec:diagrams}
 
-Nobody computes with parametrisations like \eqref{12b:eq:trefoil-param}.
-One computes with pictures. Nash mentions that knot calculations use
-projections to two dimensions, and that one must then prove the answer
-does not depend on the projection. Here is the machinery that makes this
-precise.
+A parametrisation such as \eqref{12b:eq:trefoil-param} specifies a knot in
+space. For calculations Nash uses a diagram obtained by projecting the knot
+onto a plane. To obtain a knot invariant from the diagram, we must show
+that the answer is independent of the chosen projection.
 
 \begin{workdef}[knot diagram]
 Project the knot to a plane, for instance by $(x,y,z)\mapsto(x,y)$. The
@@ -14532,7 +14528,7 @@ the path integral directly. Instead he
         small vector spaces.
 \end{enumerate}
 
-The payoff is spectacular. Step (iv), applied to a 2-dimensional Hilbert
+Step (iv), applied to a 2-dimensional Hilbert
 space, produces the skein relation of the Jones polynomial with no knot
 diagrams in sight. Section~\ref{12c:sec:surgery} pushes the same idea further:
 cutting out solid tori and regluing them (surgery) computes invariants of

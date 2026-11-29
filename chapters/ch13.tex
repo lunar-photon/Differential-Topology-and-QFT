@@ -6,11 +6,11 @@
 \label{13a:sec:roadmap}
 
 The strong nuclear force has a range of about $1.4\times10^{-15}\,$m. The
-electromagnetic force has no range at all: the Coulomb field of a charge falls
-off as a power of the distance, never exponentially. Both forces come from
-gauge theories. Why is one short-ranged and the other long-ranged? The answer
-is a single property of the spectrum of the Hamiltonian, the \newterm{mass
-gap}: an energy $\Delta>0$ below which there are no excitations of any kind.
+electromagnetic force is long-ranged. The Coulomb field of a charge falls
+off as a power of the distance. Both forces come from gauge theories, so
+what accounts for the difference in range? We look at the energies of
+excitations above the vacuum. A \newterm{mass gap} is an energy $\Delta>0$
+such that every excitation lies at least that far above the vacuum energy.
 A theory with a gap has short-range correlations, with range $1/\Delta$. A
 theory without one has correlations that decay only as a power.
 
@@ -66,8 +66,8 @@ which earlier chapters each piece leans on.
   \draw[parr] (an.south) -- ([xshift=7mm]s7.north);
   \draw[parr] (tq) -- (s5);
 \end{tikzpicture}
-\caption{The logic of the chapter. The spine (blue) defines the gap and turns
-it into exponential decay of correlations. The orange boxes are the
+\caption{The blue boxes define the mass gap and show why correlations decay
+exponentially in a theory with a gap. The orange boxes are the
 topological mechanisms, each a different way for topology to open (or to
 forbid) a gap. The green boxes are the earlier chapters that each piece uses.
 Everything feeds into the precise statement of the Yang--Mills problem at the
@@ -999,8 +999,8 @@ conformal field theory (\cref{ch:cft}), where $2\Delta_\phi=d+2a$.
 \label{13a:subsec:bessel}
 
 We now compute $G_m(x)=\int\frac{\dd^dk}{(2\pi)^d}\frac{e^{ik\cdot x}}{k^2+m^2}$
-in $d$ Euclidean dimensions, with $r=|x|$. The trick is to turn the
-denominator into a Gaussian.
+in $d$ Euclidean dimensions, with $r=|x|$. Writing the reciprocal of the denominator as an integral over a positive
+parameter makes the momentum integral Gaussian.
 \begin{align}
   G_m(x)
   &\eqby{1} \int_0^\infty\!\dd s\int\!\frac{\dd^dk}{(2\pi)^d}\,e^{ik\cdot x-s(k^2+m^2)}\nonumber\\
@@ -1067,8 +1067,8 @@ crossover happens at $r\sim1/m$ (\cref{13a:fig:propagator}).
 \begin{example}[three dimensions: the Yukawa form, directly]\label{13a:ex:yukawa}
 For $d=3$, $\nu=\tfrac12$ and $K_{1/2}(z)=\sqrt{\pi/2z}\,e^{-z}$ \emph{exactly},
 so \eqref{13a:eq:bessel} gives $G_m=e^{-mr}/(4\pi r)$ with no approximation.
-It is worth getting this directly, with spherical coordinates $\vect k$ at
-angle $\arccos u$ to $\vect x$:
+To evaluate the integral directly, use spherical coordinates for $\vect k$
+and let $\arccos u$ be the angle between $\vect k$ and $\vect x$.
 \begin{align*}
   G_m(r)
   &\eqby{1} \frac{1}{(2\pi)^2}\int_0^\infty\!\dd k\,\frac{k^2}{k^2+m^2}\int_{-1}^{1}\!\dd u\,e^{ikru}

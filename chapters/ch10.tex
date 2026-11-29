@@ -7,13 +7,11 @@
 \addcontentsline{toc}{section}{Where this chapter is going}
 
 A symmetry of a classical action need not survive quantisation. When it
-does not, we say the theory has an \newterm{anomaly}. This chapter is about
-the anomalies of chiral fermions, and about the surprising fact that every
-one of them is a piece of topology. The chain of ideas is short. The
-fermion path integral produces a determinant, $\tenaDet\Dslash_A$. The
-symmetry we care about (gauge invariance, coordinate invariance, conformal
-invariance) acts on the background field $A$ or on the metric $\rho$. The
-anomaly is the failure of the determinant to be invariant. The index theorem
+does not, we say the theory has an \newterm{anomaly}. For chiral fermions this failure has a topological description. The
+fermion path integral produces a determinant, $\tenaDet\Dslash_A$. A gauge
+transformation acts on the background field $A$, and a change of coordinates
+or a conformal rescaling acts on the metric $\rho$. If the determinant
+changes under the classical symmetry, the quantum theory has an anomaly. The index theorem
 tells us when a determinant is forced to vanish; the \emph{families} index
 theorem, applied to the whole family $\{\Dslash_A\}$, tells us when the
 determinant cannot even be defined as an invariant function. The answer is a
@@ -58,11 +56,10 @@ Gauss's law.
   \draw[arr] (grav) -- (str);
   \draw[arr] (an.south west) to[bend right=25] (glob.north);
 \end{tikzpicture}
-\caption{The logic of Chapter~10. Blue boxes are the mathematical spine
-(determinants, cohomology, the families index theorem); red boxes are the
-kinds of anomaly the chapter treats; the green box is where the anomaly
-touches experiment. Every red box is obtained by feeding a different family
-of elliptic operators into the same blue machine.}
+\caption{The logic of Chapter~10. Blue boxes show the mathematical tools used throughout the chapter
+(determinants, cohomology and the families index theorem). Each red box
+shows the anomaly obtained by applying these tools to a particular family
+of elliptic operators. The green box shows the connection to experiment.}
 \label{10a:fig:roadmap}
 \end{figure}
 
@@ -2022,7 +2019,7 @@ With $\Gamma=\gamma^\mu\gamma^5$ we need one trace:
    \eqby{3}-2\epsilon^{\mu\nu}\delta^\sigma_\nu=-2\epsilon^{\mu\sigma}.
 \end{align*}
 \begin{explain}
-  \item Cyclicity.
+  \item Move the last gamma matrix to the front using cyclicity of the trace.
   \item $\gamma^\mu\gamma^5=-\epsilon^{\mu\nu}\gamma_\nu$ \eqref{10a:eq:gg5}.
   \item The trace of two \eqref{10a:eq:tr2} with $N_2=2$: $\tr(\gamma^\sigma\gamma_\nu)=2\delta^\sigma_\nu$.
 \end{explain}
@@ -3800,7 +3797,7 @@ theory, and when does it vanish?} Three facts will do the work.
   \item \emph{One number.} The overall coefficient is fixed by a single abelian graph, and
         Bose symmetry gives it: $\tfrac1{m+1}$ of the covariant anomaly.
 \end{enumerate}
-The upshot is a purely group-theoretic cancellation condition, $\operatorname{Str}(T^aT^bT^c)=0$
+Cancellation therefore requires the following group-theoretic condition, $\operatorname{Str}(T^aT^bT^c)=0$
 in four dimensions, which the Standard Model satisfies generation by generation.
 
 % ----------------------------------------------------------------------
@@ -11440,7 +11437,7 @@ $U(g)$ for every $g$, multiply two of them, and read off the phase by which
 the product differs from the chosen $U(gh)$. \emph{How to test whether it
 is removable} \unpack{can be made $1$ by changing each $U(g)$ by a phase, $U(g)\to\beta(g)U(g)$}: for every pair of commuting elements $gh=hg$, compute the
 \newterm{commutator phase} $\omega(g,h)/\omega(h,g)$. If one of them is not
-$1$, no choice of phases turns $U$ into an honest representation
+$1$, no choice of phases turns $U$ into a linear representation
 \unpack{one with $U(g)U(h)=U(gh)$ exactly}.
 \end{workdef}
 
@@ -13276,12 +13273,14 @@ again.
 \end{tabularx}
 \end{center}
 
-\begin{keyidea}[The one sentence to remember from Chapter~10]
-Integrating out chiral fermions turns a gauge (or diffeomorphism, or Weyl)
-symmetry into a question about the determinant line bundle of a family of
-elliptic operators over the orbit space; the anomaly is its topology,
-computed by the families index theorem (local anomalies, the critical
-dimension $26$), by eta invariants and mod-2 indices (global anomalies),
-or, in the Hamiltonian picture, by spectral flow and the Schwinger
-2-cocycle, and it must cancel for the quantum theory to exist.
+\begin{keyidea}[Anomalies and the determinant line]
+After integrating out chiral fermions, we ask whether the determinant
+respects the classical gauge, diffeomorphism or Weyl symmetry. The relevant
+elliptic operators form a family over the orbit space, and the topology of
+their determinant line bundle encodes the anomaly. The families index
+theorem computes local anomalies and gives the critical dimension $26$ in
+the string example. Eta invariants and mod-2 indices detect global anomalies.
+In the Hamiltonian picture the anomaly appears through spectral flow and
+the Schwinger 2-cocycle. An anomaly in a symmetry required by the quantum
+theory must cancel.
 \end{keyidea}

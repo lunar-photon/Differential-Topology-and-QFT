@@ -4,13 +4,12 @@
 
 This book develops the mathematics of differential topology together with the
 quantum field theory in which it appears, following Charles Nash's
-\emph{Differential Topology and Quantum Field Theory} chapter by chapter. Nash
-wrote a fast survey that assumes a great deal. Here every step is carried
-out. Every object is given explicitly, as a matrix, a transition function or
-a solution. Every result is traced back to a principle one already trusts:
-Stokes' theorem, linear algebra, Fourier analysis, gauge invariance, counting
-zero modes. Over some three thousand pages the aim is to understand each
-subject at the depth it deserves, rather than to survey it.
+\emph{Differential Topology and Quantum Field Theory} chapter by chapter. Nash assumes that the reader already knows much of the mathematics. These
+notes work through each step. We describe each object explicitly, for example
+by giving a matrix, a transition function or a solution. We derive each result
+from familiar principles such as Stokes' theorem, linear algebra, Fourier
+analysis, gauge invariance or the counting of zero modes. Over some three
+thousand pages, we develop each subject in detail.
 
 \section*{Structure}
 \textbf{Part I, the Toolkit} (Chapters T1--T5), builds what Nash takes for
@@ -26,8 +25,8 @@ and its topological origins, goes beyond Nash. Each chapter opens with a
 roadmap and closes with a summary table.
 
 \section*{The boxes, and the whole story in seven of them}
-Each kind of box has one job. Rather than describe them, here is one real box
-of each kind, taken from the story these notes tell.
+The following seven boxes illustrate how to read a definition, follow a
+calculation and check a convention. Each uses an example from the notes.
 
 \begin{keyidea}[the whole book in one line]
 \emph{Counting solutions is the same as integrating curvature.} For an
@@ -37,9 +36,11 @@ elliptic operator $D$ (a Dirac operator in a gauge field, say),
   \;=\;
   \underbrace{\int_M \Ahat(M)\,\ch(F)}_{\text{a topologist integrates curvature}} .
 \]
-The left side depends on solving a differential equation; the right side does
-not change if you deform the metric or the gauge field. Instantons, anomalies,
-Riemann--Roch and Gauss--Bonnet are all this one equation (Chapter~4).
+On the left we count solutions of the differential equations for the operator
+and its adjoint. On the right we integrate a curvature expression whose integral
+stays fixed as we deform the metric or the gauge field. Chapter~4 shows how this
+identity enters the study of instantons and anomalies and how it yields the
+Riemann--Roch and Gauss--Bonnet theorems.
 
 \smallskip\noindent{\footnotesize\textsf{Key idea boxes hold the one thing to remember.}}
 \end{keyidea}
@@ -48,8 +49,7 @@ Riemann--Roch and Gauss--Bonnet are all this one equation (Chapter~4).
 Picture a space $M$ (spacetime, a sphere, a circle). At every point $x$ attach
 a copy of another space $F$: a line, a circle, a vector space of internal
 states. That copy is the \newterm{fibre} over $x$. All the fibres together form
-the \newterm{total space} $E$, and the projection $\pi:E\to M$ simply remembers
-which point each fibre hangs over. A \newterm{section} is a choice of one point
+the \newterm{total space} $E$, and the projection $\pi:E\to M$ maps each point of a fibre to its base point $x$. A \newterm{section} is a choice of one point
 in each fibre, varying smoothly with $x$. That is exactly what a physicist
 calls a field. The bundle is twisted when the fibres cannot all be labelled
 consistently at once: going round the space, the labels come back rotated.
@@ -62,12 +62,11 @@ picture you can compute with.}}
 A magnetic monopole has no vector potential $A$ defined on the whole sphere
 around it. Use one potential on the northern cap and another on the southern
 cap. On the equator they must differ by a gauge transformation
-$e^{ie\lambda(\phi)}$ of the electron's wavefunction, and going once round the
-equator that phase must return to itself. \emph{The integer that counts how
-many times it winds is Dirac's quantisation condition}: topology, not dynamics,
-makes $eg$ an integer.
+$e^{ie\lambda(\phi)}$ of the electron's wavefunction. As we go once round the equator, the phase winds $eg$ times and must return
+to its initial value. Its winding number must therefore be an integer, which
+gives \emph{Dirac's quantisation condition} on topological grounds.
 
-\smallskip\noindent{\footnotesize\textsf{Physical pictures say what is really going on.}}
+\smallskip\noindent{\footnotesize\textsf{Physical pictures explain the mechanism behind a result.}}
 \end{intuition}
 
 \begin{example}[the monopole flux from two patches]
@@ -82,7 +81,8 @@ so that $F=\dd A_N=\dd A_S=\tfrac g2\sin\theta\,\dd\theta\wedge\dd\phi$. Then
 \end{align*}
 \begin{explain}
   \item Split the sphere into the two caps, and on each use the potential that is smooth there.
-  \item Stokes on each cap. The southern cap's boundary is the equator traversed the other way.
+  \item Apply Stokes' theorem to each cap. The two caps induce opposite orientations
+        on their common boundary, the equator.
   \item $A_N-A_S=g\,\dd\phi$ is a pure gauge difference, $\dd\lambda$ with $\lambda=g\phi$.
 \end{explain}
 Single-valuedness of $e^{ie\lambda}=e^{ieg\phi}$ forces $eg\in\Z$, so the flux is
@@ -94,15 +94,15 @@ $2\pi n/e$.
 \begin{pitfall}[pure gauge is not trivial]
 At infinity an instanton is ``pure gauge'', $A=g^{-1}\dd g$, so its field
 strength vanishes there. Yet the map $g:S^3\to\SU(2)$ can wrap the sphere $k$
-times, and that integer is the instanton number. Zero field strength
-everywhere you look does not mean nothing is there.
+times, and that integer is the instanton number. The field strength can therefore vanish at infinity even when the gauge
+transformation there has non-zero winding number.
 
 \smallskip\noindent{\footnotesize\textsf{Pitfalls flag the confusions and sign traps.}}
 \end{pitfall}
 
 \begin{nashsays}[p.~32, (2.21)--(2.22)]
 Nash writes the symbol of $D^\alpha=(-i\partial)^\alpha$ as $p^\alpha$, but with
-his own Fourier sign ($\mathcal F f=(2\pi)^{-n}\int e^{+ipx}f$) the honest answer is
+his own Fourier sign ($\mathcal F f=(2\pi)^{-n}\int e^{+ipx}f$) the symbol is
 $(-p)^\alpha$. The slip never matters for ellipticity, which only asks where
 the symbol vanishes. Chapter~2 fixes the convention so his formulas hold as
 printed.

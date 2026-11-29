@@ -8,22 +8,22 @@
 Physics is full of objects that are easy to write down \emph{locally} and hard
 to write down \emph{globally}. A vector potential $A$ for a magnetic monopole
 exists on the northern hemisphere and on the southern hemisphere, but not on
-the whole sphere. A wavefunction of a charged particle in the monopole field
-is an honest function on each hemisphere, but only a ``twisted'' function on
-the sphere. A solution of a differential equation exists near every point,
-but may fail to exist everywhere at once. In each case the local pieces are
-fine, and the interesting physics lives in the \emph{mismatch} between them.
+the whole sphere. On each hemisphere an ordinary function represents the wavefunction of a
+charged particle in the monopole field. On the overlap the two functions are
+related by a gauge transformation. Together they describe a section of a
+line bundle over the sphere. Similarly, a differential equation can have a
+solution near every point even when it has no global solution. In each
+example we need to know how the local descriptions fit together.
 
-This chapter builds the machinery that measures such mismatches. It has two
-halves. The first half (this part, Nash \S1--\S2) introduces \emph{sheaves},
-which are the bookkeeping device for ``data defined on open sets that can be
-restricted and glued'', and \emph{sheaf cohomology}, which is the group that
-counts the obstructions to gluing. The payoff is a pair of theorems that say
-that two very different-looking computations give the same answer: the de
-Rham theorem (combinatorial cohomology with real coefficients equals closed
-forms modulo exact forms) and the Dolbeault theorem (sheaf cohomology of
-holomorphic forms equals $\bar\partial$-closed forms modulo
-$\bar\partial$-exact forms). Along the way we will see that complex line
+The first half of the chapter (Nash \S1--\S2) introduces \emph{sheaves}.
+A sheaf specifies the data available on each open set, how to restrict the
+data to a smaller set, and how to glue compatible data on overlapping sets.
+The groups of \emph{sheaf cohomology} measure obstructions to gluing. Two
+theorems let us compute cohomology using differential forms. The de Rham
+theorem identifies combinatorial cohomology with real coefficients with
+closed forms modulo exact forms. The Dolbeault theorem identifies the sheaf
+cohomology of holomorphic forms with $\bar\partial$-closed forms modulo
+$\bar\partial$-exact forms. Along the way we will see that complex line
 bundles, and hence $U(1)$ gauge fields such as the Dirac monopole, are
 classified by a sheaf cohomology group, and that Dirac's quantisation
 condition is literally the cocycle condition of that cohomology.
@@ -1453,8 +1453,8 @@ so it extends by zero to all of $U_i$). Then on $U_{ij}$
 \end{explain}
 Now put $t_i'=t_i-e(h_i)$. Then $t_j'-t_i'=e(c_{ij})-e(h_j-h_i)=0$, so the
 $t'_i$ glue to a global $t\in\mathcal F(M)$, and $f(t)=g$ because $f\circ e=0$.
-\qquad The whole argument is: \emph{local lifts disagree by a cocycle; a
-partition of unity writes the cocycle as a difference; correct the lifts.}
+\emph{The cocycle measures the disagreement between local lifts. A partition
+of unity expresses it as a difference, giving the correction to each lift.}
 The next section turns ``cocycle'' and ``difference'' into the definition of
 \v{C}ech cohomology.
 
@@ -6674,8 +6674,8 @@ negative or zero. By \eqref{3b:eq:HminusIn} \unpack{every class can be written $
 $\operatorname{rk}H - n$.
 \end{workdef}
 
-It is worth checking that this is well defined: two representatives of the
-same class must give the same integer. If $(E,F)\sim(G,H)$ then
+To check that the integer is well defined, take two representatives of the
+same class and compare their ranks. If $(E,F)\sim(G,H)$ then
 $E\oplus H\oplus J\homeo G\oplus F\oplus J$, and taking ranks,
 \begin{align*}
   \operatorname{rk}E+\operatorname{rk}H+\operatorname{rk}J
@@ -7217,7 +7217,7 @@ $\dim\Or(p)=p(p-1)/2$:
 \begin{explain}
   \item Dimension of a quotient group$/$subgroup is the difference of
         dimensions.
-  \item Expand.
+  \item Take out the common factor of one half and distribute the two minus signs.
   \item $(m-k)^2 = m^2-2mk+k^2$; the linear terms $-m+k+(m-k)$ cancel.
 \end{explain}
 There is a direct way to see $k(m-k)$: a $k$-plane near $\R^k$ is the

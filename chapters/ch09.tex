@@ -7,10 +7,9 @@
 A particle moving through space-time traces out a curve, its world line. A
 string traces out a surface, its \newterm{world sheet}. Quantising a particle
 by Feynman's recipe means summing $e^{-S}$ over all curves. Quantising a string
-means summing $e^{-S}$ over all surfaces. This chapter shows that the second
-sum, which looks hopelessly infinite-dimensional, collapses to an ordinary
-\emph{finite-dimensional} integral. The collapse is driven entirely by the tools
-of the earlier chapters. Elliptic operators (\cref{ch:elliptic}) appear as the
+means summing $e^{-S}$ over all surfaces. The space of surfaces is infinite-dimensional. Using the tools of the
+earlier chapters, we will reduce the sum to an ordinary
+\emph{finite-dimensional} integral. Elliptic operators (\cref{ch:elliptic}) appear as the
 Laplacian acting on the string's position and as a first-order operator
 $P_1$ acting on vector fields. Their zero modes are counted by index theory and
 Riemann--Roch (\cref{ch:index,ch:alggeom}). Their determinants are defined with
@@ -18,8 +17,8 @@ zeta functions (\cref{ch:index}). And the finite-dimensional space that is left
 over is the \newterm{moduli space} of Riemann surfaces from \cref{ch:alggeom},
 now equipped with a natural metric, the \newterm{Weil--Petersson metric}.
 
-The logic is the logic of gauge fixing, which a physicist already knows from
-Yang--Mills theory. The Polyakov action has a huge gauge symmetry:
+The reduction uses gauge fixing, as in Yang--Mills theory. The gauge
+symmetries of the Polyakov action are
 diffeomorphisms of the surface and local rescalings (Weyl transformations) of
 its metric. Three components of a two-dimensional metric, minus two functions'
 worth of diffeomorphisms, minus one function's worth of Weyl rescalings,
@@ -69,9 +68,8 @@ integral over the moduli space $\cM_p$.
   \draw[arr] (rr) -- (z);
   \draw[arr] (zeta.south) to[out=-60,in=60] (z.north east);
 \end{tikzpicture}
-\caption{The logic of \cref{ch:strings}. Green boxes are physics, blue boxes
-are the machinery built in this chapter, purple boxes are results imported from
-other chapters. Follow the arrows from the Nambu--Goto area to the final
+\caption{The logic of \cref{ch:strings}. Green boxes show the physical inputs and results, blue boxes show the
+methods developed here, and purple boxes show results from earlier chapters. Follow the arrows from the Nambu--Goto area to the final
 formula for the genus-$p$ partition function $Z_p$: every arrow is either a
 Gaussian integral, a symmetry, or a statement about an elliptic operator.}
 \label{9a:fig:roadmap}
@@ -154,8 +152,8 @@ traversed at constant speed.
 
 The square root in \eqref{9a:eq:particle-length} is awkward. It makes the
 action non-polynomial, and a path integral of $e^{-S}$ is then not Gaussian.
-There is a standard trick for removing it, and it is worth seeing here because
-Polyakov's action is the same trick one dimension up. Introduce an extra
+We can remove the square root by introducing an auxiliary field. Polyakov's
+action uses the same construction on a surface. For a particle, introduce a
 positive function $e(\tau)$, called the \newterm{einbein}, and the action
 \begin{equation}\label{9a:eq:einbein}
   S_e[x,e] \;=\; \frac12\int\dd\tau\,\Bigl(\frac{\dot x\cdot\dot x}{e}+e\,m^2\Bigr).
@@ -1268,8 +1266,8 @@ and the pulled-back metric are
   \item $(\alpha^*g)_{ab}=J^c{}_aJ^d{}_b\,g_{cd}$ with $g_{cd}=\delta_{cd}$.
   \item Multiply out the matrices.
 \end{explain}
-The new metric looks quite different: it has an off-diagonal term and a
-position-dependent entry. But it is the old flat metric in disguise, since
+In the new coordinates the metric has an off-diagonal term and a
+position-dependent entry. It still describes the same flat geometry:
 $\det(\alpha^*g)=1$ and its curvature is zero. By \eqref{9a:eq:lambda-mu} its
 Beltrami coefficient is $\mu=\frac{-\eps'^2+2i\eps'}{4+\eps'^2}\ne0$ with
 $\eps'=2\pi\eps\cos2\pi y$: the diffeomorphism also changes which coordinates

@@ -5,18 +5,17 @@
 \addcontentsline{toc}{section}{Where this chapter is going}
 \label{6a:sec:roadmap}
 
-Every symmetry group we met in a first course on quantum mechanics has a
-finite number of parameters. A rotation needs three angles. A Lorentz
-transformation needs six numbers. Quantum field theory, though, keeps
-producing symmetries with a parameter \emph{at every point of space}. A
-gauge transformation $g(x)$ is a whole function. So is a change of
-coordinates $x\mapsto x'(x)$. So is a conformal transformation of a
-two-dimensional worldsheet $z\mapsto w(z)$. The groups formed by such
-transformations have infinitely many parameters: they are
-\emph{infinite-dimensional groups}.
+Familiar symmetries of quantum mechanics have finitely many parameters.
+Three angles specify a rotation, and six parameters specify a Lorentz
+transformation. In quantum field theory a symmetry transformation can depend
+on \emph{position}. To specify a gauge transformation we give a function
+$g(x)$. Coordinate transformations $x\mapsto x'(x)$ and conformal
+transformations $z\mapsto w(z)$ of a two-dimensional worldsheet are also
+specified by functions. The corresponding groups have infinitely many
+parameters and are called \emph{infinite-dimensional groups}.
 
-This chapter is a first tour of these groups and of their quantum
-mechanics. We proceed in three steps, following Nash's three sections.
+We follow Nash's three sections to study these groups and their role in
+quantum mechanics.
 \begin{enumerate}[label=(\arabic*)]
 \item \emph{The examples} (\S\ref{6a:sec:examples}). Groups of maps
   $\Map(X,G)$, with the loop group $LG=\Map(S^1,G)$ as the star; the
@@ -739,9 +738,8 @@ its value. The references he gives for the mathematics and the physics
 
 \subsubsection*{Where loop groups turn up}
 
-Nash lists the places where loop groups and their Kac--Moody algebras have
-proved their worth. It is worth pausing on the list, because it explains why
-a physicist should care about such an abstract-looking object.
+Nash gives the following applications of loop groups and their Kac--Moody
+algebras in physics.
 \begin{itemize}
 \item \emph{Two-dimensional statistical mechanics and conformal field
   theory} (\cref{ch:cft}). At a critical point a two-dimensional system with
@@ -2146,7 +2144,7 @@ $a\in\R^2$, compose as
 \end{align*}
 \begin{explain}
   \item First apply $(b,S)$, then $(a,R)$.
-  \item Expand.
+  \item Distribute the rotation $R$ over the sum and collect the two translations.
 \end{explain}
 So $(a,R)(b,S)=(a+Rb,RS)$. The translations $H=\R^2$ form a normal
 subgroup, the quotient is $G=\SO(2)$, and $R\mapsto(0,R)$ is a homomorphic
@@ -2420,8 +2418,8 @@ group $\R^2$, with multiplier
 $T(a,b)T(a',b')=e^{-iab'}T(a+a',b+b')$ (move $U(a)$ past $V(b')$). The
 operators $\rho(a,b,c)=e^{-ic}V(b)U(a)$ form a \emph{true} representation of
 the Heisenberg group of \cref{6a:ex:heisenberg}: the phase $e^{-iab'}$
-supplies the extra $ab'$ in its product law. The Schrödinger representation
-is the Heisenberg group in disguise.
+supplies the extra $ab'$ in its product law. The additional phase thus turns the Schrödinger operators into a
+representation of the Heisenberg group.
 \end{example}
 
 \begin{dictionary}[projective representations]
@@ -4963,7 +4961,7 @@ $J_\pm^\dagger=J_\mp$ for angular momentum.
 
 \subsubsection*{Raising and lowering}
 
-The commutator with $L_0$ is the whole story of the spectrum. Setting $m=0$
+The commutator with $L_0$ tells us how each mode shifts the energy. Setting $m=0$
 in \eqref{6a:eq:vir} gives $[L_0,L_n]=-nL_n$ (the central term vanishes for
 $m=0$). Let $\ket\psi$ be an eigenvector, $L_0\ket\psi=E\ket\psi$. Then
 \begin{align}

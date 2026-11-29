@@ -8,16 +8,16 @@ Chapter 8 is about the two most famous classical solutions of non-Abelian
 gauge theory: \emph{instantons} (finite-action solutions of the Euclidean
 Yang--Mills equations in four dimensions) and \emph{monopoles} (finite-energy
 static solutions of Yang--Mills--Higgs theory in three space dimensions).
-Nash is not mainly interested in writing the solutions down. He wants the
-\emph{topology}: of the fields, of the gauge group, of the space of all
-fields modulo gauge transformations, and of the spaces of solutions (the
-moduli spaces).
+Nash studies the \emph{topology} of the fields, the gauge group, the space
+of fields modulo gauge transformations, and the spaces of solutions
+(the moduli spaces).
 
-The chapter starts from one simple fact: the space $\cA$ of all gauge
-potentials is a vector space in disguise, so it has no topology at all. All
-the interesting topology comes from dividing by the gauge group $\cG$. The
-quotient $\cA/\cG$ is the true configuration space of a gauge theory, and it
-is topologically rich: it is the classifying space $B\cG$. On a sphere $S^n$
+The space $\cA$ of gauge potentials is affine. Once we choose a reference
+potential, we can describe any other potential by its difference from that
+reference. In particular, $\cA$ is contractible. Identifying potentials
+related by the gauge group $\cG$ gives the quotient $\cA/\cG$, the physical
+configuration space of the theory. When the gauge group acts freely, this
+quotient is a model for its classifying space $B\cG$. On a sphere $S^n$
 its homotopy groups are homotopy groups of the Lie group $G$, shifted in
 degree. This is where instanton numbers, large gauge transformations, the
 $\theta$-vacua and the Gribov ambiguity come from. Section~2 then
@@ -207,7 +207,7 @@ transition functions; we keep the letter $g$ for gauge transformations.)
   \node[lbl,below] at (9.4,-0.05) {$x$};
 \end{tikzpicture}
 \caption{A principal bundle $\pi:P\to M$ for $G=\U(1)$, so that every fibre is
-a circle. What to see: each fibre $P_x=\pi^{-1}(x)$ (orange) is a copy of $G$
+a circle. Each fibre $P_x=\pi^{-1}(x)$ (orange) is a copy of $G$
 sitting over one point $x$; $\pi$ squashes the whole fibre to $x$. The right
 action of $u\in G$ slides a point $p$ around its own fibre and never leaves
 it (dark blue arrow). A local section $s_\alpha:U_\alpha\to P$ (blue) picks one
@@ -463,8 +463,8 @@ What \emph{does} work is the difference. Subtracting,
 The inhomogeneous terms cancel. So $a=A-A'$ transforms like the curvature
 does, by conjugation only. Such an object is a globally defined 1-form with
 values in the bundle of Lie algebras $\operatorname{ad}P=P\times_G\lie g$ (the
-adjoint bundle): an element of $\form1(M;\operatorname{ad}P)$. This is an
-honest vector space.
+adjoint bundle): an element of $\form1(M;\operatorname{ad}P)$. These differences form a
+vector space under the usual addition and scalar multiplication of 1-forms.
 
 \begin{workdef}[affine space]
 A set $\cA$ is an \newterm{affine space} modelled on a vector space $V$
@@ -3283,7 +3283,7 @@ spaces we meet), so it splits as
 \]
 The $\Z^{b_p}$ is the \newterm{free part}; $b_p$ is the $p$-th Betti number. The
 finite group is the \newterm{torsion}. De Rham cohomology sees only the free
-part: $\Hdr p(X)\homeo\R^{b_p}$. The reason is simple. If a class $x$ has
+part: $\Hdr p(X)\homeo\R^{b_p}$. If a class $x$ has
 $2x=0$, then every integral of a representing form over a cycle $c$ satisfies
 $2\int_c\omega=0$, so the integral is $0$; the class is invisible to integration.
 
@@ -7962,7 +7962,7 @@ and anticommutes with every matrix-valued 1-form.
 \end{align*}
 \begin{explain}
   \item Second fact of \eqref{8b:eq:bpst-facts}.
-  \item Expand.
+  \item Distribute the wedge product over both differences, keeping the factors in their original order.
   \item $\dd\phi\wedge\bar x\,\dd x=-\bar x\,\dd x\wedge\dd\phi$ (scalar 1-form
         past a matrix 1-form), so the middle terms cancel; and
         $\dd\phi\wedge\dd\phi=0$.
@@ -8375,7 +8375,7 @@ then project with $\tfrac14\bar\eta^d_{\mu\nu}$:
         $\Box\sigma=\Box\rho/\rho-(\partial\rho)^2/\rho^2$.
 \end{explain}
 So $F^-=\tfrac{\Box\rho}{4\rho}\sum_ce_c\omega^-_c$, which is
-\eqref{8b:eq:thooft-Fminus}. The magic is the cancellation in the last line:
+\eqref{8b:eq:thooft-Fminus}. In the last line the terms cancel as follows.
 the non-linear term $(\partial\sigma)^2$ from $[A,A]$ is exactly what turns
 $\Box\ln\rho$ into $\Box\rho/\rho$.
 \end{example}
@@ -19859,11 +19859,13 @@ The tables below list every concept of the chapter, what it means operationally
 \end{tabularx}
 \end{center}
 
-\begin{keyidea}[The one sentence to remember from Chapter~8]
-The configuration space of a gauge theory is a quotient of a contractible space by
-a topologically rich group; its integers are Chern numbers and winding numbers,
-its minima are the solutions of first-order (self-duality or Bogomolny)
-equations with finite-dimensional moduli spaces counted by index theorems, and
-its topology, through Morse theory, forces further, unstable solutions whenever
-compactness can be controlled.
+\begin{keyidea}[Topology of the gauge configuration space]
+Identifying gauge-equivalent fields in a contractible space gives a
+configuration space with non-trivial topology. Chern numbers and winding
+numbers describe its integer invariants. Solutions of the first-order
+self-duality or Bogomolny equations minimise the action or energy in their
+sectors. Their moduli spaces are finite-dimensional, and index theorems
+give the dimension count. When the required compactness holds, Morse theory
+uses the topology of the configuration space to establish the existence of
+additional, unstable solutions.
 \end{keyidea}

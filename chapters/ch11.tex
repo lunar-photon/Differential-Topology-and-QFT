@@ -7,19 +7,20 @@
 \addcontentsline{toc}{section}{Where this chapter is going}
 \label{11a:sec:roadmap}
 
-Most of this book has been about topology leaking into quantum field theory:
-winding numbers, indices, anomalies. This chapter is about a
-\emph{symmetry} that is so strong in two dimensions that it almost solves the
-theory by itself. The symmetry is \newterm{conformal invariance}: invariance
-under maps that preserve angles but may stretch lengths by a position-dependent
-amount. In $d$ dimensions such maps form a finite-dimensional group. In two
-dimensions every holomorphic function is such a map, so the symmetry is
-infinite dimensional. Its Lie algebra is (a central extension of) the algebra
-of vector fields on the circle, the \newterm{Virasoro algebra} we met in
-\cref{ch:infgroups}. The single number $c$ in its central term, the
-\newterm{central charge}, turns out to control everything: which operators
-can exist, what their scaling dimensions are, and, via statistical mechanics,
-the critical exponents of real magnets.
+Winding numbers, indices and anomalies are examples of topology in quantum
+field theory. We now study a \emph{symmetry} that places especially strong
+constraints on a two-dimensional theory. A map is conformal if it preserves
+angles, although it may rescale lengths by a factor that varies from point
+to point. Invariance under these maps is \newterm{conformal invariance}.
+In dimensions greater than two the conformal group is finite-dimensional.
+In two dimensions every holomorphic function with non-zero derivative
+defines a local conformal map, giving an infinite-dimensional symmetry.
+The \newterm{Virasoro algebra}, introduced in \cref{ch:infgroups}, is a
+central extension of the algebra of vector fields on the circle. The number
+$c$ in its central term is the \newterm{central charge}. It constrains which
+operators can occur and what scaling dimensions they can have. In statistical
+mechanics these dimensions determine the critical exponents of systems such
+as magnets.
 
 The logic runs as follows. First (\S1) we ask why a physicist should care:
 critical points of statistical systems and short-distance limits of quantum
@@ -81,10 +82,9 @@ on general Riemann surfaces.}
 One physical thread runs through everything. In a theory without a length
 scale, the only thing a two-point function can be is a power law,
 $\langle A(x)A(0)\rangle\propto 1/|x|^{2\Delta}$. The exponent $\Delta$ (the
-\newterm{scaling dimension}) is the basic datum. The whole chapter is a
-machine for computing the allowed values of $\Delta$ and the rules for
-multiplying operators. In two dimensions the machine is powerful enough that
-for $c<1$ it produces the complete list.
+\newterm{scaling dimension}) is the basic datum. Conformal symmetry constrains both the allowed values of $\Delta$ and the
+rules for multiplying operators. For unitary two-dimensional theories with
+$c<1$, these constraints give the complete list of allowed dimensions.
 
 \begin{dictionary}[the words of this chapter]
 \begin{tabular}{@{}p{0.34\linewidth}p{0.58\linewidth}@{}}
@@ -8023,8 +8023,7 @@ themselves, as in \eqref{11a:eq:sl2-algebra}:
 \[
   [L_0,L_{-1}]=L_{-1},\qquad [L_0,L_1]=-L_1,\qquad [L_1,L_{-1}]=2L_0 .
 \]
-We have met this algebra in three guises already. It is worth putting them side by
-side, since each is a different \emph{representation} of the same three commutators.
+The three examples we have already studied each give a different \emph{representation} of the same three commutators.
 
 \begin{dictionary}[three faces of $\lie{sl}(2,\C)$]
 \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
@@ -8793,7 +8792,7 @@ three sources, and his \S4 adds a fourth. We collect them in
 \end{tikzpicture}
 \caption{Four routes to a conformal field theory. Each source on top
 produces representations of two commuting Virasoro algebras; a CFT is a
-consistent way of assembling them. What to see: the Virasoro representation
+consistent way of assembling them. The Virasoro representation
 theory of \S3 is the common currency, and statistical mechanics is only one
 of its customers.}
 \label{11b:fig:sources}
@@ -8882,7 +8881,7 @@ on a torus.
 \caption{Periodic boundary conditions. Identifying the opposite edges of the
 lattice (orange with orange, green with green) makes every site equivalent
 and turns the rectangle into a torus with two independent cycles $a$ and
-$b$. What to see: the lattice partition function is secretly a partition
+$b$. The lattice partition function is secretly a partition
 function on a torus, and its continuum limit will depend on the torus's
 shape through a single complex number $\tau$ (\cref{11b:sec:torus}).}
 \label{11b:fig:lattice-torus}
@@ -8977,7 +8976,7 @@ low temperature, a configuration is a sea of up spins (blue) with islands of
 down spins (red); the islands are bounded by closed domain walls on the dual
 lattice, each unit of wall costing $e^{-2K}$. Right: at high temperature the
 expansion \eqref{11b:eq:highT} is a sum over closed graphs on the original
-lattice, each bond costing $\tanh K$. What to see: the two sums are the
+lattice, each bond costing $\tanh K$. The two sums are the
 \emph{same} sum over closed graphs, so the model at coupling $K$ and at the
 dual coupling $K^*$ are the same model.}
 \label{11b:fig:loops}
@@ -9112,7 +9111,7 @@ would give $\tfrac12$.
 Ising model (blue) against the mean-field square-root law (red, schematic).
 The exponent $\tfrac18$ makes $M$ fall off a cliff at $T_c$. Right: the
 correlation length $\xi^{-1}\propto|K-K^*|$ diverges linearly on both sides
-($\nu=1$). What to see: at $T=T_c$ there is no length scale left in the
+($\nu=1$). At $T=T_c$ there is no length scale left in the
 problem, which is the precondition for scale and conformal invariance.}
 \label{11b:fig:M-xi}
 \end{figure}
@@ -9184,7 +9183,7 @@ field theory.
 \caption{Renormalisation-group flow near the Ising critical point. Coarse
 graining pushes every point away from the origin along the relevant
 directions $t$ (temperature) and $B$ (magnetic field); since $y_h>y_t$ the
-$B$ direction grows faster. What to see: the critical theory is the fixed
+$B$ direction grows faster. The critical theory is the fixed
 point itself, and the two RG eigenvalues $y_t,y_h$ encode all six critical
 exponents.}
 \label{11b:fig:rg}
@@ -9543,7 +9542,7 @@ generated by the singular vectors, never by a single vector.
 \end{tikzpicture}
 \caption{The highest-weight pipeline. One state generates the Verma module;
 the singular vectors inside it generate a submodule $N$ (red), and dividing
-it out gives the irreducible module. What to see: $N$ is removed as a
+it out gives the irreducible module. $N$ is removed as a
 whole; for generic $(c,h)$ it is $\{0\}$ and the second arrow does
 nothing.}
 \label{11b:fig:pipeline}
@@ -9750,8 +9749,7 @@ the identity, the spin field and the energy field.
 representation with $(c,h)$ on one of the curves has a null vector at level
 2. The dashed verticals are the first unitary minimal models $c=\tfrac12$
 (Ising, red dots: $h=\tfrac12,\tfrac1{16}$), $c=\tfrac7{10}$ (tricritical
-Ising) and $c=\tfrac45$ (tetracritical Ising / three-state Potts). What to see:
-the two curves meet at $c=1$, $h=\tfrac14$; below $c=1$ they cut out a
+Ising) and $c=\tfrac45$ (tetracritical Ising / three-state Potts). The two curves meet at $c=1$, $h=\tfrac14$; below $c=1$ they cut out a
 discrete list of weights at each allowed $c$.}
 \label{11b:fig:kac-curves}
 \end{figure}
@@ -10028,7 +10026,7 @@ accounts for.) \Cref{11b:fig:weight-diagram} draws the same count.
 level: $1,1,2,3,5$ states at levels $0$--$4$ (dots). The red dots and the
 red outline are the submodule generated by the level-2 singular vector
 $\ket{\chi_\sigma}$ ($1,1,2$ states at levels $2,3,4$); the orange dot is a
-second singular vector at level 4. What to see: removing all coloured dots
+second singular vector at level 4. Removing all coloured dots
 leaves $1,1,1,2,2$ blue dots, the states of the irreducible module
 $L(\tfrac12,\tfrac1{16})$, i.e.\ of the physical spin field's family.}
 \label{11b:fig:weight-diagram}
@@ -10125,7 +10123,7 @@ $m(m+1)/2$ primaries.
 $h_{r,s}=\bigl((4r-3s)^2-1\bigr)/48$, $1\le r\le2$, $1\le s\le3$. The table
 is symmetric under $(r,s)\mapsto(3-r,4-s)$ (a rotation by $180^\circ$), so
 each weight appears twice; boxes of the same colour are the same field.
-What to see: six entries, three distinct primaries. Nash's labels $(p,q)$
+Six entries, three distinct primaries. Nash's labels $(p,q)$
 with $q\le p$ pick one representative of each pair.}
 \label{11b:fig:kac-table}
 \end{figure}
@@ -10277,8 +10275,7 @@ So on the cylinder the roles swap: NS fermions ($r\in\Z+\tfrac12$) are
 vacuum; the R fermion changes sign around the origin, so a branch cut
 (zigzag) must end on an operator there, the spin field $\sigma$. Under
 $z=e^w$ (right column) the plane becomes a cylinder and the boundary conditions
-around the circle swap: NS is antiperiodic, R is periodic. What to see:
-inserting $\sigma$ is the same as changing the spin structure around the
+around the circle swap: NS is antiperiodic, R is periodic. Inserting $\sigma$ is the same as changing the spin structure around the
 insertion point.}
 \label{11b:fig:ns-r}
 \end{figure}
@@ -10530,7 +10527,7 @@ $\operatorname{Re}\tau$.
 \caption{A torus is the plane modulo a lattice. The blue parallelogram,
 spanned by $1$ and $\tau$, is one fundamental domain. The orange one,
 spanned by $1$ and $\tau+1$, contains the same area and tiles the plane with
-the \emph{same} lattice points. What to see: $\tau$ and $\tau+1$ describe
+the \emph{same} lattice points. $\tau$ and $\tau+1$ describe
 the same torus; this is the generator $T$ of the modular group.}
 \label{11b:fig:torus-lattice}
 \end{figure}
@@ -10689,7 +10686,7 @@ $\tau\overset{T}\mapsto\tau+1\overset{S}\mapsto -\frac1{\tau+1}\overset{T^2}\map
 \caption{The two generators of the modular group acting on the cycles of the
 torus. $T$ cuts along $a$ and re-glues with a full twist, so the new $b$
 cycle is the old $b+a$; $S$ rotates the fundamental square by $90^\circ$,
-exchanging the cycles. What to see: neither changes the torus itself,
+exchanging the cycles. Neither changes the torus itself,
 only our choice of cycles. For a rectangular torus, $S$ exchanges the
 ``space'' and ``time'' directions.}
 \label{11b:fig:dehn}
@@ -10742,7 +10739,7 @@ and some of its images: $T^{\pm1}\mathcal F$ beside it and $S\mathcal F$
 inside the unit circle. The vertical edges are glued by $T$, the arc to
 itself by $S$ ($\tau\mapsto-\bar\tau$ on it). The red points are the orbifold
 points $\tau=i$ (fixed by $S$) and $\tau=e^{2\pi i/3}$ (fixed by $ST$).
-What to see: $\mathcal F$ is the space of shapes of tori; a modular invariant
+$\mathcal F$ is the space of shapes of tori; a modular invariant
 $Z(\tau)$ is really a function on $\mathcal F$.}
 \label{11b:fig:fund-domain}
 \end{figure}
@@ -11154,7 +11151,7 @@ explicitly, with theta functions, in the next section.
 fermion partition functions they give, in terms of Ising characters. The
 modular group permutes them: $T$ exchanges $(A,A)$ and $(A,P)$, $S$
 exchanges $(A,P)$ and $(P,A)$, and $(P,P)$ is invariant (its partition
-function vanishes by the zero mode). What to see: summing over all spin
+function vanishes by the zero mode). Summing over all spin
 structures is modular invariant by construction, and the sum is
 $2Z_{\mathrm{Ising}}$.}
 \label{11b:fig:spin-structures}
@@ -11510,7 +11507,7 @@ exactly the exchange of a thin torus with a fat one.
 sampled at the integers; many samples contribute, so $\theta_3(it)$ is
 large and slowly converging. Right: its Fourier transform is a narrow,
 tall Gaussian; only the $k=0$ sample matters, giving $t^{-1/2}$. The two red
-sums are equal. What to see: $\theta_3(it)=t^{-1/2}\theta_3(i/t)$ trades a
+sums are equal. $\theta_3(it)=t^{-1/2}\theta_3(i/t)$ trades a
 slowly converging sum for a rapidly converging one, which is the whole
 content of the $S$ transformation.}
 \label{11b:fig:poisson}
@@ -12040,7 +12037,7 @@ is a relabelling. \Cref{11b:fig:plpr} shows the lattice of $(p_L,p_R)$.
 \caption{The charge lattice of the compact boson at $R=1.37$: points
 $(p_L,p_R)=(n/R+wR,\ n/R-wR)$. Momentum steps (green) have length
 $\sqrt2/R$ along the diagonal, winding steps (orange) length $\sqrt2R$ along
-the antidiagonal. What to see: the lattice for radius $1/R$ is the mirror
+the antidiagonal. The lattice for radius $1/R$ is the mirror
 image in the $p_L$ axis, and the spectrum depends only on $p_L^2,p_R^2$, so
 the two theories are identical. The lattice is even
 ($\tfrac14(p_L^2-p_R^2)=nw\in\Z$) and self-dual, which is the lattice
@@ -12099,7 +12096,7 @@ $\SU(2)_1$ symmetry, the Dirac point, and the point $R=2$ where this line
 meets a second $c=1$ line, the bosons on the orbifold $S^1/\Z_2$ (the
 circle at $R=2$ equals the orbifold at $R=1$). Two decoupled Ising models
 are not on this line: $Z_{\mathrm{Ising}}^2$ is the orbifold at the Dirac
-radius $R=\sqrt2$. What to see: modular invariance alone does not fix a
+radius $R=\sqrt2$. Modular invariance alone does not fix a
 CFT; there can be continuous families.}
 \label{11b:fig:c1-line}
 \end{figure}
@@ -12311,7 +12308,7 @@ simple singularities $\C^2/\Gamma$, and quivers of finite type.
   \node[anchor=west,align=left] at (-2.2,0.7) {Coxeter number $=k+2$};
 \end{tikzpicture}
 \caption{The simply laced Dynkin diagrams and the levels at which the
-corresponding $\SU(2)_k$ modular invariants occur. What to see: the
+corresponding $\SU(2)_k$ modular invariants occur. The
 classification of modular-invariant partition functions, a purely
 analytic problem about $q$-series, reproduces the ADE list; the Virasoro
 minimal models are then classified by \emph{pairs} $(A_{m},G)$ with
@@ -12421,7 +12418,7 @@ crossing symmetry. This section shows how, step by step:
   \draw[arr] (blocks) |- (all);
   \draw[arr] (glob) -- (all);
 \end{tikzpicture}
-\caption{The logic of this section. What to see: the only inputs are the
+\caption{The logic of this section. The only inputs are the
 spectrum and the three-point constants; symmetry does the rest, and
 crossing symmetry is the one remaining condition that the data must
 satisfy.}
@@ -12587,7 +12584,7 @@ to the contour that defines a descendant.
 \caption{Left: the conformal family of a primary $\phi$ up to level 3, as
 fields (compare the states of \cref{11b:fig:weight-diagram}). Each level is
 a weight $h+N$; the green arrows are derivatives. Right: the contour that
-defines a descendant field encloses only $w$. What to see: a descendant is
+defines a descendant field encloses only $w$. A descendant is
 the primary ``dressed'' by a loop of $T$; the other insertions $w_1,w_2$ lie
 outside the loop, which is what lets us move the loop onto them.}
 \label{11b:fig:family}
@@ -12704,7 +12701,7 @@ primary correlators.
 \caption{Contour deformation behind the Ward identity
 \eqref{11b:eq:ward-derivation}. The small loop around $w$ is blown up into a
 large circle (which contributes nothing because $T\sim z^{-4}$ at infinity)
-minus loops around every other insertion (red). What to see: the action of
+minus loops around every other insertion (red). The action of
 $T$ on one field is traded for its action on all the others, where the OPE
 \eqref{11b:eq:T-phi} turns it into $h_i$'s and derivatives.}
 \label{11b:fig:contour-deform}
@@ -12951,7 +12948,7 @@ it.
   \end{scope}
 \end{tikzpicture}
 \caption{Using the three complex parameters of $\mathrm{PSL}(2,\C)$ to fix
-three of four points at $\infty,1,0$. What to see: the one point that
+three of four points at $\infty,1,0$. The one point that
 remains free (green) is exactly the cross ratio, so a four-point function
 is a function of one complex variable $z$ and its conjugate.}
 \label{11b:fig:moebius-4pt}
@@ -13054,7 +13051,7 @@ is the crossing relation between the expansions around $z=0$ and $z=1$
 \caption{Crossing symmetry as associativity. The same four-point function can
 be expanded by fusing $\phi_3\phi_4$ first (left) or $\phi_2\phi_3$ first
 (right). Each tree is a sum over intermediate families (orange), and the
-two sums are related by a constant matrix $F_{pq}$. What to see: the diagram
+two sums are related by a constant matrix $F_{pq}$. The diagram
 is the CFT version of $(ab)c=a(bc)$; demanding it is a strong constraint on
 the $C_{ij}^k$.}
 \label{11b:fig:crossing}
@@ -13619,7 +13616,7 @@ impose on the singularities of fields: the Weierstrass gap theorem.
   \draw[arr] (ver) -- (fus);
   \draw[arr] (ver) -- (sew);
 \end{tikzpicture}
-\caption{The logic of this section. What to see: the fusion rules sit in the
+\caption{The logic of this section. The fusion rules sit in the
 middle. They come from the OPE by forgetting the continuous data, they are
 computed from the torus (the matrix $S$), and they determine the dimensions
 of the spaces of conformal blocks on every surface.}
@@ -13828,8 +13825,7 @@ This is the spin-flip symmetry $\sigma\to-\sigma$ of the lattice.
 \end{tikzpicture}
 \caption{Fusion graphs of the Ising model: an arrow $a\to b$ for every
 occurrence of $\phi_b$ in $\phi_i\times\phi_a$. The graphs are the fusion
-matrices $N_\sigma$ and $N_\eps$ drawn as adjacency matrices. What to see:
-the $\sigma$-graph is the Dynkin diagram $A_3$ (a path $\mathbf1-\sigma-\eps$);
+matrices $N_\sigma$ and $N_\eps$ drawn as adjacency matrices. The $\sigma$-graph is the Dynkin diagram $A_3$ (a path $\mathbf1-\sigma-\eps$);
 the number of paths of length $n$ from $\mathbf1$ to $\phi_b$ counts the
 blocks of $\langle\sigma\cdots\sigma\,\phi_b\rangle$ with $n$ spins.}
 \label{11b:fig:fusion-graph}
@@ -13986,8 +13982,7 @@ i.e.\ $p^2=4$ in these units, is the tachyon vertex operator.
      {$V_p\times V_q=V_{p+q}$\\[2pt] one family out:\\ $N_{pq}^r=\delta_{r,p+q}$};
 \end{tikzpicture}
 \caption{Fusion of vertex operators for two compact bosons: the charges
-live on a lattice (grey), and fusion is vector addition. What to see:
-the fusion algebra of a free boson is the group algebra of the charge
+live on a lattice (grey), and fusion is vector addition. The fusion algebra of a free boson is the group algebra of the charge
 lattice. A group-like fusion rule has exactly one output, so every block
 space is one- or zero-dimensional.}
 \label{11b:fig:charge-lattice}
@@ -14151,7 +14146,7 @@ the Friedan--Shenker picture of \cref{11b:sec:friedan-shenker}.
 \caption{Conformal blocks as a vector bundle over moduli space. Each point
 of the base $\cM_{p,n}$ is a shape of the punctured surface (one is drawn
 above its fibre); the fibre is the space of blocks $V(\Sigma_{p,n})$ for
-that shape. What to see: a block is a holomorphic section, and going round a
+that shape. A block is a holomorphic section, and going round a
 hole of the base (for $\cM_{0,4}$ the removed points $z=0,1$) returns it to
 a different vector of the same fibre: monodromy.}
 \label{11b:fig:block-bundle}
@@ -14234,7 +14229,7 @@ $\otimes$ (blocks of $\Sigma_2$ with $m'$), and dimensions multiply.
 (red) and $2p-2=2$ pairs of pants. The waist cut $m$ separates two
 one-holed tori; the cut $i$ (resp.\ $j$) on each handle turns a one-holed
 torus into a pair of pants whose three boundaries carry $i$, $i'$ and $m$.
-What to see: summing over the labels of the cuts, with one fusion number
+Summing over the labels of the cuts, with one fusion number
 per pair of pants, gives the dimension of the space of genus-2 blocks.}
 \label{11b:fig:pants}
 \end{figure}
@@ -14869,7 +14864,7 @@ genus-2 surface.
 \end{tikzpicture}
 \caption{Gap sequences. A filled dot at $n$ means a meromorphic function with
 a pole of order exactly $n$ at $P$ (and no other poles) exists; an open red
-circle is a gap. What to see: there are always exactly $p$ gaps, all below
+circle is a gap. There are always exactly $p$ gaps, all below
 $2p$; on the sphere ($p=0$) the row would be all filled; the pattern can
 change only at special points, the Weierstrass points.}
 \label{11b:fig:gaps}
@@ -15025,7 +15020,7 @@ topological field theory in \cref{ch:tqft}.
   \draw[arr] (fs) -- (str); \draw[arr] (seg) -- (tqft);
   \draw[arr,dashed] (fs) -- node[below,font=\scriptsize,align=center]{same line\\ bundle} (seg);
 \end{tikzpicture}
-\caption{The logic of the two axiomatic approaches. What to see: the three
+\caption{The logic of the two axiomatic approaches. The three
 concrete pictures of a CFT (top row) are all special cases of ``amplitudes
 assigned to Riemann surfaces, compatible with gluing''. Friedan and Shenker
 package the closed surfaces into one space; Segal uses surfaces with
@@ -15382,7 +15377,7 @@ $\Sigma=\Sigma_1\sqcup\Sigma_2$ it satisfies $I(\Sigma)=I(\Sigma_1)I(\Sigma_2)$.
   \node[font=\small,accent] at (3.3,1.2)
      {one point of $\mathcal R$ $=$ one disconnected surface};
 \end{tikzpicture}
-\caption{A point of the universal moduli space $\mathcal R$. What to see: it
+\caption{A point of the universal moduli space $\mathcal R$. It
 is a closed surface with several components, here one sphere, two tori and
 one genus-two surface. The two tori form an unordered pair, a point of
 $\operatorname{Sym}^2(\cM_1)$; the $\tfrac1{2!}$ in $\exp Z$ is the statement
@@ -15710,8 +15705,7 @@ and their coefficients encode factorisation.
   \draw[->,thick,bdryred] (1.95,0.35) -- (3.1,1.0);
   \draw[->,thick,fibreorange] (1.95,-0.35) -- (2.8,-1.0);
 \end{tikzpicture}
-\caption{The two ways a genus-two surface can degenerate. What to see:
-pinching the separating circle (red) gives two tori meeting at a node, a
+\caption{The two ways a genus-two surface can degenerate. Pinching the separating circle (red) gives two tori meeting at a node, a
 point of the boundary component $\Delta_1$; pinching a non-separating
 circle (orange) gives a torus with two of its points glued, a point of
 $\Delta_0$. In each case one plumbing parameter $t$ has gone to zero, so
@@ -16371,7 +16365,7 @@ boson below.
   \draw[form,line width=1.4pt] (7.6,-2.0) circle (0.6);
   \node[font=\scriptsize,right] at (8.3,-2.0) {$\Tr\,e^{-\beta H}$};
 \end{tikzpicture}
-\caption{Quantum mechanics as a rule for intervals. What to see: an interval
+\caption{Quantum mechanics as a rule for intervals. An interval
 of length $t$ is assigned the operator $e^{-tH}$; gluing endpoints
 (integrating over the position at the junction) composes operators; gluing
 the two ends of one interval into a circle takes the trace. Segal's axioms
@@ -16449,7 +16443,7 @@ a scalar factor, as we will see in \cref{11b:sec:sewing-lambda}.
   \node[font=\scriptsize,bdryred] at (-3,1.55) {in};
   \node[font=\scriptsize,fibreorange] at (3,0.85) {out};
 \end{tikzpicture}
-\caption{A Segal morphism. What to see: a genus-one surface with two
+\caption{A Segal morphism. A genus-one surface with two
 incoming boundary circles (red) and one outgoing circle (orange). Two
 closed strings come in, join, and one leaves, with a loop (the handle) in
 between. The CFT assigns to it a linear map $H\otimes H\to H$. With no
@@ -16679,7 +16673,7 @@ large diffeomorphisms of $\tilde\Sigma$.
     \node[font=\small] at (0,-1.55) {$U_{A_{\tilde q}}$};
   \end{scope}
 \end{tikzpicture}
-\caption{Why Segal's axioms imply modular invariance. What to see: the torus
+\caption{Why Segal's axioms imply modular invariance. The torus
 (middle) can be cut open along the $a$-cycle (red), giving the annulus $A_q$
 (left), or along the $b$-cycle (orange), giving the annulus $A_{\tilde q}$
 with $\tilde q=e^{-2\pi i/\tau}$ (right). The trace condition applied to the
@@ -16839,7 +16833,7 @@ torus: $\varnothing\to\varnothing$ & $\tr\,U_{A_q}$ & $Z(\tau)$, modular invaria
 closed genus $p$: $\varnothing\to\varnothing$ & a number & $Z(\Sigma)$, integrand $I_p$ of \eqref{11b:eq:1176}\\
 \bottomrule
 \end{tabularx}
-\caption{The Segal functor on the basic surfaces. What to see: every object
+\caption{The Segal functor on the basic surfaces. Every object
 of the earlier sections (vacuum, states, evolution, OPE, correlation
 functions, partition functions) is the operator of some surface.}
 \label{11b:tab:segal-dictionary}
@@ -16883,7 +16877,7 @@ functions, partition functions) is the operator of some surface.}
     \node[font=\scriptsize] at (0.45,-1.45) {$\bra0$};
   \end{scope}
 \end{tikzpicture}
-\caption{The building blocks of the Segal category. What to see: the disc
+\caption{The building blocks of the Segal category. The disc
 with outgoing boundary (orange) creates the vacuum, the cylinder evolves,
 the pair of pants multiplies two states (the OPE), and the cap with incoming
 boundary (red) projects on the vacuum. Every Riemann surface with boundary
@@ -16963,7 +16957,7 @@ consistency on every surface.
   \node[font=\Large] at (3.25,0) {$=$};
 \end{tikzpicture}
 \caption{The four-holed sphere sewn from two pairs of pants in two ways.
-What to see: the orange circle is where the two pants are sewn, and where a
+The orange circle is where the two pants are sewn, and where a
 complete set of intermediate states $m$ (left) or $m'$ (right) is inserted.
 Since both give the same surface, the two sums are equal: crossing
 symmetry is associativity of sewing.}
@@ -17079,7 +17073,7 @@ anomaly & none & multiplier $\lambda$, central charge $c$ & framing phase $e^{2\
 closed case & $\Tr\,e^{-\beta H}$ & $Z(\Sigma)$, e.g.\ $Z(\tau)$ & $Z(M)$, knot invariants\\
 \bottomrule
 \end{tabularx}
-\caption{Three ``functorial'' quantum theories. What to see: the same three
+\caption{Three ``functorial'' quantum theories. The same three
 rules (spacetimes give operators, gluing composes, closing traces) organise
 quantum mechanics, conformal field theory and topological field theory;
 only the geometry of ``space'' and ``spacetime'' changes.}
@@ -17402,7 +17396,7 @@ of the calculation above), so $C(\infty)=0$. \Cref{11rg:fig:C-boson} plots it.
 \end{axis}
 \end{tikzpicture}
 \caption{Zamolodchikov's $C$-function for a free boson of mass $m$,
-\eqref{11rg:eq:C-boson}, computed numerically. What to see: at distances well
+\eqref{11rg:eq:C-boson}, computed numerically. At distances well
 below the Compton wavelength $1/m$ the boson is effectively massless and
 $C\approx1$; near $r\sim1/m$ it drops; beyond a few Compton wavelengths the
 field no longer fluctuates and $C\to0$. The curve is monotonic, as
@@ -17584,7 +17578,7 @@ numerical methods) is that the flow ends precisely at $\mathcal M_{m-1}$.
 $\mathcal M_m$ at height $c_m=1-6/(m(m+1))$; each red arrow is the flow
 generated by the relevant operator $\phi_{1,3}$, which lands on $\mathcal M_{m-1}$.
 The last step, Ising $\to$ trivial, is the thermal perturbation that makes the
-Ising model massive. What to see: every arrow goes down in $c$, and the steps
+Ising model massive. Every arrow goes down in $c$, and the steps
 shrink like $12/m^3$ as the models accumulate below $c=1$.}
 \label{11rg:fig:staircase}
 \end{figure}
@@ -17696,7 +17690,7 @@ level sets of $C$. Blue: flows leaving the tricritical Ising point, a
 maximum of $C$ with two relevant $\Z_2$-even directions. Thick red: the
 special flows along $\phi_{1,3}$ from tricritical to Ising, and from the Ising
 saddle (one relevant direction, $\eps$) down to the two massive phases.
-What to see: every flow crosses the level sets downwards, fixed points are
+Every flow crosses the level sets downwards, fixed points are
 the critical points of $C$, and the number of downhill directions at each is
 its number of relevant operators, its Morse index.}
 \label{11rg:fig:morse}
@@ -17864,7 +17858,7 @@ astonishingly rigid. The story in five steps:
   \draw[arr] (torus) -- (fs); \draw[arr] (fus) -- (seg); \draw[arr] (fs) -- (seg);
   \draw[arr] (seg) -- (tqft); \draw[arr] (fus) -- (tqft);
 \end{tikzpicture}
-\caption{The logic of Chapter 11. What to see: the physics of critical
+\caption{The logic of Chapter 11. The physics of critical
 points (green, top left) forces conformal invariance; in two dimensions this
 gives the Virasoro algebra and its representations (red, the algebraic
 core); the torus and the sphere give two sets of consistency conditions

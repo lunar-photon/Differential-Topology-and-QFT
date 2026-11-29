@@ -3,26 +3,22 @@
 \addcontentsline{toc}{section}{Where this chapter is going}
 \label{T2:sec:roadmap}
 
-The previous chapter built the machinery of differential forms: the wedge
-product, the exterior derivative $\dd$ with $\dd^2=0$, the Hodge star, and
-pullbacks. That machinery was all \emph{local}. It told us how to
-differentiate at a point. This chapter is about what happens when we
-\emph{add things up} over a whole region or a whole manifold. Two very
-different stories come out of that, and the punchline of the chapter is
-that they turn out to be the same story.
+The previous chapter introduced the wedge product, the exterior derivative
+$\dd$ with $\dd^2=0$, the Hodge star and pullbacks. These operations describe
+forms locally. Integrating a form over a whole region lets us relate local
+information to the topology of the manifold.
 
-The first story is \textbf{integration and topology}. Forms are exactly the
-objects that can be integrated without choosing coordinates. Once we can
-integrate, Stokes' theorem, $\int_R\dd\alpha=\int_{\bdry R}\alpha$, becomes the
-one tool that does everything: it contains the fundamental theorem of
-calculus, Green's theorem, the curl theorem and Gauss's theorem. Applied to
-a region with no edge it gives a detector. A form whose integral over a
-closed surface is non-zero cannot be exact. The forms that are closed but
+The first application is to \textbf{integration and topology}. We can
+integrate differential forms without choosing coordinates. Stokes' theorem,
+$\int_R\dd\alpha=\int_{\bdry R}\alpha$, includes the fundamental theorem of
+calculus, Green's theorem, the curl theorem and Gauss's theorem as special
+cases. On a closed surface the boundary term vanishes. If a form has
+non-zero integral over such a surface, it cannot be exact. The forms that are closed but
 not exact, such as $\dd\theta$ around a puncture or the monopole field on a
 sphere, measure the holes in the space. Organising them gives de Rham
 cohomology, the Betti numbers and the Euler characteristic.
 
-The second story is \textbf{geometry}. To differentiate a \emph{vector}
+The second application is to \textbf{geometry}. To differentiate a \emph{vector}
 field, rather than a function, we need to know how the basis vectors turn
 from point to point. That information is a matrix of 1-forms, the
 \emph{connection} $\omega$. Its failure to be ``pure gauge'' is the
@@ -30,7 +26,7 @@ from point to point. That information is a matrix of 1-forms, the
 structure of a gauge field, with $F=\dd A+A\wedge A$; \cref{ch:lie} makes
 the identification precise.
 
-The two stories meet in the \textbf{Gauss--Bonnet theorem}. The integral of
+Integration and geometry meet in the \textbf{Gauss--Bonnet theorem}. The integral of
 the curvature of a closed surface is $2\pi$ times its Euler characteristic,
 \[
   \int_\Sigma K\,\dd A = 2\pi\,\chi(\Sigma).
@@ -252,8 +248,8 @@ supplies both factors at once, with a sign that knows about orientation.
     \node[lbl,align=center] at (1.6,-0.75) {$(\dd x\wedge\dd y)(\vec v,\vec u)$\\ $=-$ same area};
   \end{scope}
 \end{tikzpicture}
-\caption{A 2-form eats the two edge vectors of a small parallelogram and
-returns its signed area. Swapping the edges reverses the circulation
+\caption{Evaluating the area 2-form on the two edge vectors of a small
+parallelogram gives its signed area. Swapping the edges reverses the circulation
 sense (the small arrow) and flips the sign. The sign is the orientation;
 this is why integrands must be antisymmetric.}
 \label{T2:fig:form-eats}
@@ -615,9 +611,9 @@ $(1,0)$, $\rho_2$ at $(-1,0)$. Then
   \item Definition \eqref{T2:eq:partition}; in each chart the form is $\dd\phi_a$.
   \item Each integrand averages to $\tfrac12$ over an interval of length $2\pi$.
 \end{explain}
-Of course one chart would have done. The point of the exercise is the
-remark in the middle: $\dd\phi$ is a perfectly good form that is not $\dd$
-of any function. That observation drives \cref{T2:sec:closed-exact}.
+One chart suffices for the integral. Using two makes a distinction visible:
+$\dd\phi$ is globally defined even though no globally defined function has
+it as its differential. We return to this distinction in \cref{T2:sec:closed-exact}.
 \end{example}
 
 \begin{example}[The flux of a point charge is independent of the radius]
@@ -1979,7 +1975,8 @@ area form is closed and not exact. In each case the ``closed modulo
 exact'' forms were labelled by a few real numbers, and those numbers were
 integrals over cycles that wrap around holes.
 
-De Rham cohomology is the bookkeeping device for this pattern. It is the
+De Rham cohomology groups closed forms into classes according to whether
+their difference is exact. It is the
 first topological invariant in these notes that is built out of calculus,
 and it is the one Nash uses throughout: Betti numbers, the Euler
 characteristic, Hodge theory, characteristic classes and the index

@@ -5,18 +5,14 @@
 \addcontentsline{toc}{section}{Where this chapter is going}
 \label{4a:sec:roadmap}
 
-A physicist meets the index long before meeting the word. Count the zero
-modes of a Dirac operator in an instanton background: so many of
-left-handed chirality, so many of right-handed. Each number separately
-depends on the details of the gauge field and jumps when we deform it. The
-\emph{difference} does not. It is an integer that stays put under every
-smooth deformation, so it must be computable from topology alone. That
-integer is the \newterm{index}, and this chapter is about the theorem of
-Atiyah and Singer which says exactly how to compute it.
+Consider a Dirac operator in an instanton background. Count its left-handed
+and right-handed zero modes separately. Each count can change as the gauge
+field varies, but their \emph{difference} stays fixed under smooth
+deformations. This integer is the \newterm{index}. The Atiyah--Singer theorem
+gives a way to compute it from topology.
 
-The chapter has a simple logical spine. First we define the index
-analytically: solve the equation $D\psi=0$, count solutions, subtract the
-count for the adjoint equation. Then we notice that this integer depends
+We first define the index analytically. We count the independent solutions
+of $D\psi=0$ and subtract the corresponding count for the adjoint equation. Then we notice that this integer depends
 only on the \emph{leading symbol} of $D$, a matrix-valued function on
 phase space $T^*X$, and only on it up to deformation. Deformation classes of
 such symbols form a K-theory group $K(T^*X)$. Next we build a second,
@@ -82,10 +78,10 @@ physicists actually meet the index theorem.
   \draw[arr,tangentgreen] (ext) -- (p3);
   \draw[arr,tangentgreen] (ext) -- (p2);
 \end{tikzpicture}
-\caption{The logic of Chapter~\ref{ch:index}. Two roads leave the elliptic
-operator $D$: counting solutions (left) and looking only at the symbol
-(right). The Atiyah--Singer theorem is the statement that they arrive at
-the same integer. Everything below the red box is about computing that
+\caption{The logic of Chapter~\ref{ch:index}. On the left, the dimensions of the kernels of the elliptic
+operator $D$ and its adjoint give the analytic index. On the right, the
+symbol determines the topological index. The Atiyah--Singer theorem
+identifies these two integers. Everything below the red box is about computing that
 integer and using it in physics (green).}
 \label{4a:fig:roadmap}
 \end{figure}
@@ -2069,7 +2065,7 @@ are
   \item Expand; $d_0^*d_1^*=(d_1d_0)^*$.
   \item $d_1d_0=0$; and $\Delta_0=d_0^*d_0$ since there is no $d_{-1}$.
   \item Row $2$ of $D^*$ is $(d_1,d_2^*,0,\dots)$.
-  \item Expand.
+  \item Apply each operator in row $2$ to the corresponding component of $De$, then collect the terms multiplying $e_2$.
   \item $d_1d_0=0$ and $d_3d_2=0$ kill the cross terms; what is left is
         the definition of $\Delta_2$.
 \end{explain}
@@ -5210,7 +5206,7 @@ compact support in the fibre directions because the symbol complex is exact
 away from the zero section.
 \end{keyidea}
 
-It is worth pausing on what this formula claims. The right-hand side is built
+The right-hand side is built
 from $\ch$ and $\td$, whose power series have denominators $2,12,24,720,\dots$.
 It is a number in rational cohomology. Nothing in its definition makes it an
 integer. Yet it equals $\dim\Ker D-\dim\Coker D$, which is an integer. Nash
@@ -14813,8 +14809,7 @@ The factor $-\frac12$ is a normalisation chosen for later convenience.
 
 Nash's key observation \nashref{(4.152)} is that the left side of
 \eqref{4c:eq:eta-def-sign} depends only on $\bdry X$ (with its metric), not
-on how $X$ fills it in. The argument is a gluing, and it is worth doing
-carefully.
+on how $X$ fills it in. We prove this by gluing two fillings along their common boundary.
 
 Let $X$ and $Y$ be two oriented $4$-manifolds with the same boundary
 $\bdry X=\bdry Y=W$, with the same metric on $W$ and product metrics on
@@ -17687,7 +17682,7 @@ instance Pauli--Villars with a heavy fermion of mass $M\to\infty$) gives
   \det\nolimits_{\mathrm{reg}}(i\Dslash_A)
   =\bigl|\det(i\Dslash_A)\bigr|\,\exp\Bigl(\mp\frac{i\pi}2\,\eta_{i\Dslash_A}(0)\Bigr).
 \end{equation}
-The reason is simple. The modulus of the determinant is the (regularised)
+The modulus of the determinant is the (regularised)
 product of the $|\lambda|$. Its sign is $(-1)^{N_-}$, where $N_-$ is the
 (infinite) number of negative eigenvalues. Write $(-1)^{N_-}=e^{\pm i\pi N_-}$
 and split $N_-=\frac12(N_++N_-)-\frac12(N_+-N_-)$. The first half is a
@@ -18673,8 +18668,8 @@ Why is $\sum\lambda^{-s}$ or $\det\Delta$ finite? &
 }
 
 \begin{nashsays}[Chapter IV at a glance, pp.~89--136 (PDF 99--146)]
-Nash's chapter, section by section, with where each part of these notes
-treats it.
+The page ranges below refer to Nash. Each entry gives the corresponding
+sections of these notes.
 \begin{itemize}
   \item \S1 \emph{The index of an elliptic operator}, pp.~89--97,
         (4.1)--(4.30): Fredholm property, symbol classes, $\ind_a$ and

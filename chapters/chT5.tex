@@ -9,12 +9,12 @@
 \addcontentsline{toc}{section}{Where this chapter is going}
 \label{T5:sec:roadmap}
 
-Quantum field theories come with a scale. A lattice has a spacing, a
-regularised path integral has a cutoff, a scattering experiment has an energy.
-The \newterm{renormalisation group} (RG) is the systematic answer to the
-question ``how does the description of a system change when we change the
-scale at which we look at it?''. The answer is a flow on the space of all
-possible couplings. Its fixed points are theories without any scale, which
+A lattice spacing, a cutoff in a regularised path integral and the energy
+of a scattering experiment each specify a scale. How does our description
+of the same physical system change when we vary this scale? The
+\newterm{renormalisation group} (RG) describes this change by tracking how
+the couplings vary. As the scale changes, the couplings trace a flow in the
+space of all possible couplings. Its fixed points are theories without any scale, which
 turn out to be conformal field theories, and every quantum field theory can be
 viewed as a trajectory of this flow running from one fixed point at short
 distances to another at long distances.
@@ -76,7 +76,7 @@ and where each piece is used later.
 \caption{The logic of this chapter (blue) and the later chapters that use
 it (green). The main line runs from coarse graining to the statement that a
 quantum field theory is an RG trajectory between two conformal field
-theories, and ends with two $\beta$-functions that carry geometry. What to see: every Nash chapter from 7 to 12 uses one piece of
+theories, and ends with two $\beta$-functions that carry geometry. Every Nash chapter from 7 to 12 uses one piece of
 this line.}
 \label{T5:fig:roadmap}
 \end{figure}
@@ -186,7 +186,7 @@ Boltzmann weight $e^{-H'}$ for the block spins alone.
 \caption{One block-spin step with $b=2$. Left: a configuration of $36$ Ising
 spins; the dashed lines cut the lattice into $2\times2$ blocks. Right: each
 block is replaced by one spin, here by majority rule (a tie is broken
-upwards). The new lattice has spacing $2a$ and $9$ spins. What to see: the
+upwards). The new lattice has spacing $2a$ and $9$ spins. The
 new picture has the same kind of variables as the old one, so it can be
 described by the same kind of Hamiltonian with new couplings $(K',h')$.}
 \label{T5:fig:block}
@@ -332,7 +332,7 @@ So one RG step with $b=2$ is the map $\tanh K\mapsto\tanh^2K$.
 \caption{The decimation map of the 1D Ising chain, $\tanh K'=\tanh^2K$
 (blue), and a ``cobweb'' of repeated RG steps (red) starting from
 $\tanh K=0.95$. Each step goes up to the curve and across to the diagonal.
-What to see: the only fixed points are the ends, $K=0$ (infinite
+The only fixed points are the ends, $K=0$ (infinite
 temperature) and $K=\infty$ (zero temperature). Every finite $K$ flows to
 $K=0$: at long distances a 1D magnet at any $T>0$ looks disordered, so there
 is no phase transition at finite temperature.}
@@ -479,7 +479,7 @@ $S_{\Lambda}$ is the \newterm{Wilsonian effective action} at scale $\Lambda$.
 contains the modes inside the orange circle. One RG step integrates out the
 orange annulus $\Lambda/b<|p|<\Lambda$ and keeps the blue disc. Then
 momenta are rescaled by $b$ so that the blue disc becomes a disc of radius
-$\Lambda$ again. What to see: this is the block-spin step of
+$\Lambda$ again. This is the block-spin step of
 \cref{T5:fig:block} in Fourier space; short wavelengths are thrown away
 and their effect is absorbed into new couplings.}
 \label{T5:fig:shell}
@@ -706,7 +706,7 @@ directions are the irrelevant couplings. The blue arrow leaving the fixed
 point is a relevant coupling (for a magnet: the temperature deviation). A
 theory that starts slightly off the critical surface (thin blue curves)
 first approaches the fixed point, lingers near it, and is then expelled
-along the relevant direction. What to see: the long-distance physics of all
+along the relevant direction. The long-distance physics of all
 such theories is controlled by the fixed point and by one number, how far
 off the surface they started.}
 \label{T5:fig:theory-space}
@@ -736,7 +736,7 @@ is exact at the leading order where the two schemes agree). Then
    \eqby{3} -M\,\frac{\dd\hat g}{\dd M} .
 \end{align*}
 \begin{explain}
-  \item Chain rule.
+  \item The coupling depends on $t$ through the cutoff $\Lambda$, so we differentiate the composite function.
   \item $\Lambda=\Lambda_0e^{-t}$, so $\dd\Lambda/\dd t=-\Lambda$.
   \item $M=\Lambda$.
 \end{explain}
@@ -884,7 +884,7 @@ which is $1.22\,\Lambda$ in $d=4$: the removed modes sit near $|p|\approx\Lambda
 mode kept at scale $\Lambda$. Dashed blue: the same at a lower scale
 $\Lambda'$; the modes between the two curves have been integrated out.
 Orange: the radial weight of the shell propagator in four dimensions,
-$\Lambda^4|p|^3\Delta_\Lambda=2(|p|/\Lambda)^3e^{-p^2/\Lambda^2}$. What to see: a
+$\Lambda^4|p|^3\Delta_\Lambda=2(|p|/\Lambda)^3e^{-p^2/\Lambda^2}$. A
 thin RG step removes a smeared shell of modes centred near $|p|\approx\Lambda$,
 the smooth version of the annulus in \cref{T5:fig:shell}.}
 \label{T5:fig:cutoff}
@@ -1285,7 +1285,7 @@ of the modes being integrated out. Left: two vertices are joined by one
 shell line, which generates a new vertex with the legs of both, as in
 \cref{T5:ex:heavy}. Right: two legs of one vertex are joined, which lowers
 the number of legs by two, as the tadpole $6D\varphi^2$ of
-\cref{T5:ex:heat-check}. What to see: iterating these two moves builds every
+\cref{T5:ex:heat-check}. Iterating these two moves builds every
 Feynman diagram, with internal lines made of the modes already integrated
 out.}
 \label{T5:fig:polchinski-diagrams}
@@ -2048,8 +2048,7 @@ $\partial_tu=-u^2/5$, $\partial_tw=-2w-20u^2$ (blue curves; arrows towards the
 infrared). Trajectories start (top and bottom edges) at a few values of the marginal coupling $u$ and with very
 different irrelevant couplings $w$; within a few units of RG time they all
 land on the red curve $w=-10u^2-2u^3-0.6u^4$ (the attracting solution,
-computed as a power series), and then move slowly along it. What to see:
-at low energies the irrelevant coupling is a function of the marginal one.
+computed as a power series), and then move slowly along it. At low energies the irrelevant coupling is a function of the marginal one.
 The theory space is squeezed onto a surface whose dimension is the number of
 relevant and marginal couplings.}
 \label{T5:fig:slaving}
@@ -2315,8 +2314,7 @@ Within a column the proof goes down in $m$ (arrows), because the bound
 \eqref{T5:eq:P84-35} on $A_{2m}$ only needs $A_{2m+2}$ at the same order and
 products of lower orders. The two lowest rows hold the relevant parameters;
 they come last in each column, and they are anchored at $\Lambda_R$ and
-integrated upwards in $\Lambda$ (orange) instead of down from $\Lambda_0$. What to see:
-at every step only quantities already bounded appear on the right side.}
+integrated upwards in $\Lambda$ (orange) instead of down from $\Lambda_0$. At every step only quantities already bounded appear on the right side.}
 \label{T5:fig:P84-induction}
 \end{figure}
 
@@ -2581,7 +2579,7 @@ irrelevant directions. Inside the critical surface (red plane) all flow
 lines converge on the fixed point, each component shrinking like $e^{y_at}$.
 The relevant scaling field (blue axis) grows like $e^{y_tt}$. A theory
 starting slightly above the surface (thin blue curve) first slides in
-towards $g^*$, then leaves along the relevant axis. What to see: the
+towards $g^*$, then leaves along the relevant axis. The
 number of relevant directions is the number of parameters one must tune to
 reach the critical point (one, the temperature, for the Ising class at zero
 field; two if the field is counted).}
@@ -2969,7 +2967,7 @@ order for the dimensionless coupling $\hat\lambda\defeq\lambda\Lambda^{d-4}$.
 \caption{The one-loop flow of the quartic coupling at $r=0$,
 $\dd\bar u/\dd t=\eps\bar u-\tfrac32\bar u^2$, for $d=3.5$ ($\eps=\tfrac12$, blue),
 $d=4$ (red) and $d=4.5$ (orange, dashed). Green arrows: the direction of flow
-towards the infrared for $d=3.5$. What to see: below four dimensions a
+towards the infrared for $d=3.5$. Below four dimensions a
 second zero appears at $\bar u^*=\tfrac23\eps$ (here $\tfrac13$), and it attracts the
 flow from both sides; this is the Wilson--Fisher point. At $d=4$ it merges
 with the Gaussian point, and the coupling decays logarithmically
@@ -3255,7 +3253,7 @@ section of \cref{ch:cft} (\cref{11rg:subsec:minimal-flows}).
 \end{tikzpicture}
 \caption{The correlation-length exponent against dimension (read from right
 to left, starting at $d=4$). Blue: the first-order $\eps$-expansion. Orange
-squares: the known values in $d=3$ and $d=2$. What to see: the expansion
+squares: the known values in $d=3$ and $d=2$. The expansion
 about the Gaussian point is good near $d=4$ and poor at $d=2$, where the
 exact value comes instead from the Ising CFT of \cref{ch:cft}.}
 \label{T5:fig:nu-d}
@@ -3424,7 +3422,7 @@ now written for correlators.
 \end{tikzpicture}
 \caption{The running coupling $\bar\lambda$ of \cref{T5:ex:cs-wf} in $d=4-\eps$
 ($\eps=\tfrac12$), as a function of the distance at which the two-point function is
-probed. Both curves are fixed by $\bar\lambda=\lambda$ at $\mu\abs x=1$. What to see: at
+probed. Both curves are fixed by $\bar\lambda=\lambda$ at $\mu\abs x=1$. At
 long distances (right) every starting value is drawn to the Wilson--Fisher
 value $\lambda^*$, so the correlator becomes the pure power of the fixed point; at
 short distances (left) the coupling from below dies away (the theory is free
@@ -3634,7 +3632,7 @@ $i\mathcal M=-i\lambda_0$.
 \caption{The three one-loop corrections to $2\to2$ scattering in $\varphi^4$ theory.
 In each, two external lines meet at one vertex and two at the other, and the
 two vertices are joined by a loop of two propagators; $p$ is the momentum
-flowing through the loop ($p=p_1+p_2$, $p_1-p_3$ or $p_1-p_4$). What to see: the
+flowing through the loop ($p=p_1+p_2$, $p_1-p_3$ or $p_1-p_4$). The
 three diagrams are the same integral evaluated at $p^2=s$, $t$ and $u$, and each
 has the same logarithmic divergence, which is why the $\beta$-function has a
 factor $3$.}
@@ -3741,7 +3739,7 @@ in $\Delta$, which is what the $+i0$ prescription instructs.
   \node[lbl,accent,anchor=east] at (-2.6,-1.6) {no poles};
 \end{tikzpicture}
 \caption{The Wick rotation. The poles of the propagators (red) sit just below
-the positive real axis and just above the negative one. What to see: turning
+the positive real axis and just above the negative one. Turning
 the real contour (blue) anticlockwise by $90^\circ$ sweeps only through the
 first and third quadrants, where there are no poles, so the integral along
 the imaginary axis (green) equals the original one.}
@@ -4295,7 +4293,7 @@ is why its coupling grows at short distances.
 \caption{The four pieces of the one-loop coefficient $b_0$, each divided by the
 group factor $T(r)$ of the particle in the loop ($N$ for gluons, $\frac12$ per quark
 flavour). Positive bars antiscreen (drive asymptotic freedom), negative bars
-screen. What to see: the gluon spin term $4$ dominates everything; the
+screen. The gluon spin term $4$ dominates everything; the
 orbital terms are the small $\mp\frac13$ corrections. For quarks the bars are the
 gluon-like values $(2s)^2=1$ and $-\frac13$, reversed in sign by Fermi statistics and
 doubled for the four components of a Dirac spinor: $-2$ and $+\frac23$, so
@@ -4362,7 +4360,7 @@ running $0.1$ per $e$-fold for both. Blue: $\varphi^4$ theory,
 $\lambda(\mu)=\lambda_0/(1-0.1\ln(\mu/\mu_0))$, grows towards short distances and has a Landau pole in
 the ultraviolet. Red: Yang--Mills, $g^2(\mu)=g_0^2/(1+0.1\ln(\mu/\mu_0))$, shrinks
 towards short distances (asymptotic freedom) and blows up in the infrared, at
-the scale $\Lambda$ of dimensional transmutation. What to see: the two curves are
+the scale $\Lambda$ of dimensional transmutation. The two curves are
 mirror images, and the sign of $\beta$ alone decides at which end the theory is
 weakly coupled.}
 \label{T5:fig:running-d4}
@@ -4622,7 +4620,7 @@ dilatation $v=x$; its current has divergence $T^\mu{}_\mu$. Right: the special
 conformal field $v=2(b\cdot x)x-x^2b$ with $b=(1,0)$, whose components are
 $(x^2-y^2,\,2xy)$: the holomorphic field $v(z)=z^2$. It stretches
 by the position-dependent amount $\partial\cdot v=4(b\cdot x)$, so its current has
-divergence $2(b\cdot x)T^\mu{}_\mu$. What to see: the middle and right fields
+divergence $2(b\cdot x)T^\mu{}_\mu$. The middle and right fields
 rescale lengths, uniformly and non-uniformly; both are symmetries only if the
 trace of $T$ is under control.}
 \label{T5:fig:vector-fields}
@@ -4809,8 +4807,8 @@ stress tensor, and that is where $\alpha$ matters.
 \subsection{The trace of the stress tensor measures the $\beta$-functions}
 \label{T5:subsec:trace-beta}
 
-Away from a fixed point the trace is not a total derivative, and it is worth
-knowing exactly what it is. Near a fixed point write
+Away from a fixed point the trace is not a total derivative. To compute it
+near a fixed point, write
 $S=S^*+\sum_ig^i\int\dd^dx\,\mathcal O_i$, with $\mathcal O_i$ of scaling dimension
 $\Delta_i$ at the fixed point, so that $g^i$ has mass dimension $y_i=d-\Delta_i$.
 Define the stress tensor equivalently as the response to the metric,
@@ -5205,7 +5203,7 @@ infinite-dimensional (Virasoro) symmetry of two-dimensional CFT follows
 \caption{Reflection positivity. A two-point function of a Hermitian operator
 at Euclidean times $\pm\tau/2$ is the norm of the state $e^{-H\tau/2}\Theta\ket0$
 that the upper operator creates on the slice $\tau=0$; the lower operator is
-its mirror image. What to see: such a correlator is a sum of squares, so it
+its mirror image. Such a correlator is a sum of squares, so it
 can vanish only if the operator annihilates the vacuum. This is the step
 that needs unitarity, and it fails for the non-unitary Riva--Cardy theory.}
 \label{T5:fig:reflection}
@@ -5247,7 +5245,7 @@ just scale, invariance \nashref{Ch.~9} (\cref{ch:strings}).
 \caption{The logic of this section. Each downward arrow is one step of
 \cref{T5:subsec:currents}. The box on the right is the
 Zamolodchikov--Polchinski theorem; the red box on the left lists the ways the
-middle step can fail. What to see: the only non-trivial condition between a
+middle step can fail. The only non-trivial condition between a
 fixed point and a CFT is whether the virial current is a gradient.}
 \label{T5:fig:logic}
 \end{figure}
@@ -5378,7 +5376,7 @@ the UV fixed point along a relevant direction. The red one, tuned to lie on
 the critical surface of the IR fixed point, ends there: a massless theory
 interpolating between two CFTs. The blue ones pass close to
 $\mathrm{CFT}_{\rm IR}$ (their physics at intermediate scales is governed by it)
-and are then pushed off into gapped phases. What to see: a QFT is the whole
+and are then pushed off into gapped phases. A QFT is the whole
 curve, its two ends are CFTs, and its parameters say which curve it is.}
 \label{T5:fig:qft-trajectory}
 \end{figure}
@@ -5531,7 +5529,7 @@ trajectories. Blue: the free massive field of \cref{T5:ex:crossover}, which
 starts at the UV value $\tfrac12$ and then shoots up as correlations die
 exponentially. Red (a schematic interpolation, not a computed flow): a
 massless flow from $\Delta_{\rm UV}=\tfrac12$ to a different IR dimension, here
-$\tfrac34$, with a plateau at each end. What to see: the crossover happens around
+$\tfrac34$, with a plateau at each end. The crossover happens around
 $r\sim\xi$, and the plateaus are the two CFTs at the ends of the trajectory.}
 \label{T5:fig:crossover}
 \end{figure}

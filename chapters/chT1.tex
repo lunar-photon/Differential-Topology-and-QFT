@@ -6,16 +6,14 @@
 \label{T1:sec:roadmap}
 
 Nash writes on page~3 that he wants ``to make full use of calculus on
-manifolds to calculate geometric and topological quantities''. He then uses
-that calculus on every page without ever setting it up. This chapter sets it
-up. It is the calculus a physicist already knows (gradient, curl,
-divergence, line and surface integrals, Jacobians, Maxwell's equations),
-rewritten in a language that works in any dimension, in any signature, in
-any coordinates, and on curved spaces such as spheres and tori where no
-single coordinate system covers everything.
+manifolds to calculate geometric and topological quantities''. Nash uses this calculus throughout the book. We develop it here, starting
+from gradient, curl, divergence, line and surface integrals, Jacobians and
+Maxwell's equations. The same calculus works in any dimension and signature,
+in any coordinates, and on curved spaces such as spheres and tori that need
+more than one coordinate chart.
 
-The language is that of \newterm{differential forms}. A differential form
-is, very concretely, \emph{the thing you put under an integral sign}:
+The basic objects are \newterm{differential forms}. Familiar examples occur
+\emph{under the integral sign}:
 $F_x\,\dd x+F_y\,\dd y+F_z\,\dd z$ for a work integral,
 $B_x\,\dd y\,\dd z+\dots$ for a flux, $\rho\,\dd x\,\dd y\,\dd z$ for a
 charge. We will learn to multiply such objects (the wedge product $\wedge$),
@@ -78,8 +76,8 @@ book.
   \draw[arr,bdryred!70] (max) -- (t3);
   \draw[arr,bdryred!70] (del) -- (c2);
 \end{tikzpicture}
-\caption{The logic of this chapter. Blue boxes are sections; red boxes are
-the places later in the book that lean on them. Read the top row as ``where
+\caption{Blue boxes show the sections of this chapter. Red boxes show where
+later chapters use their results. Read the top row as ``where
 do vectors and integrands live?'', the middle row as ``what can we do to
 integrands?'', and the bottom row as ``what physics comes out?''.}
 \label{T1:fig:roadmap}
@@ -803,13 +801,14 @@ rotation would appear clockwise: the charts disagree about handedness.)
 
 \subsection{Covectors and the differential \texorpdfstring{$\dd f$}{df}}
 
-A vector eats a function and returns a number, $v(f)$. Turn this around:
-fix $f$ and let the vector vary. We get a machine that eats vectors and
-returns numbers, linearly. That machine is the \emph{differential} of $f$.
+A tangent vector applied to a function gives its directional derivative,
+$v(f)$. Now fix the function and the base point, and vary the tangent
+vector. The directional derivative depends linearly on that vector. This
+linear map is the \emph{differential} of $f$ at the point.
 
 \begin{workdef}[covector, differential]
 A \newterm{covector} (or \newterm{1-form} at $p$) is a linear map
-$\alpha:T_pM\to\R$ \unpack{it eats a tangent vector $v$ at $p$ and returns the number $\alpha(v)=\alpha_\mu v^\mu$}. The \newterm{differential} of a function $f$ is the
+$\alpha:T_pM\to\R$ \unpack{it assigns to each tangent vector $v$ at $p$ the number $\alpha(v)=\alpha_\mu v^\mu$}. The \newterm{differential} of a function $f$ is the
 covector
 \begin{equation}
   \dd f(v)\defeq v(f)=v^\mu\partial_\mu f .
@@ -986,7 +985,7 @@ The last ingredient is the one physicists write first: the line element.
   \dd s^2=g_{\mu\nu}(x)\,\dd x^\mu\,\dd x^\nu .
   \label{T1:eq:line-element}
 \end{equation}
-It is a machine that eats two vectors and returns their dot product,
+The metric assigns to each pair of tangent vectors their dot product,
 $g(v,w)=g_{\mu\nu}v^\mu w^\nu$, with $g_{\mu\nu}=g_{\nu\mu}$. The products
 $\dd x^\mu\dd x^\nu$ in \eqref{T1:eq:line-element} are \emph{symmetric}
 products ($\dd x\,\dd y=\dd y\,\dd x$), not the wedge products of the next
@@ -1183,12 +1182,13 @@ which is antisymmetry. (This trick is called \newterm{polarisation}.)
 
 \subsection{What a 2-form does to two vectors: oriented area}
 
-A 1-form eats one vector. A product of two 1-forms should eat two vectors,
-and the natural antisymmetric way to do it is a $2\times2$ determinant.
+We evaluate a 1-form on one vector and the wedge product of two 1-forms on
+an ordered pair of vectors. A $2\times2$ determinant gives the required
+change of sign when we reverse the order.
 
 \begin{workdef}[wedge product of two 1-forms]
-For 1-forms $\alpha,\beta$ \unpack{covectors: each eats one vector $v$ and returns the number $\alpha(v)=\alpha_\mu v^\mu$} the \newterm{wedge product} $\alpha\wedge\beta$
-is the machine that eats an ordered pair of vectors and returns
+For 1-forms $\alpha,\beta$ \unpack{covectors acting on tangent vectors, for example $\alpha(v)=\alpha_\mu v^\mu$} the \newterm{wedge product} $\alpha\wedge\beta$
+assigns the following number to an ordered pair of vectors:
 \begin{equation}
   (\alpha\wedge\beta)(v,w)=\det\begin{pmatrix}\alpha(v)&\alpha(w)\\ \beta(v)&\beta(w)\end{pmatrix}
   =\alpha(v)\beta(w)-\alpha(w)\beta(v).
@@ -1780,9 +1780,8 @@ $\vec F$ turned into a 1-form $\vec F\cdot\dd\vec r$ \emph{and} into a
 product. The second uses more: to turn $\hat z$ into $\dd x\wedge\dd y$ we
 needed to know that $\dd x$ and $\dd y$ are the unit 1-forms perpendicular
 to $\dd z$, \emph{and} which way round to order them. That is, we needed a
-metric and an orientation. The machine that uses exactly these two
-ingredients to convert $p$-forms into $(n-p)$-forms is the \emph{Hodge star}
-$\hodge$. It is the most important operator in this chapter after $\dd$: it
+metric and an orientation. Together the metric and orientation define the \emph{Hodge star}
+$\hodge$, which takes $p$-forms to $(n-p)$-forms. It is the most important operator in this chapter after $\dd$: it
 turns $\dd$ into curl and divergence, it produces the inner product on forms
 that Nash uses to define adjoints and Laplacians, and in four dimensions it
 splits 2-forms into self-dual and anti-self-dual halves, which is where
@@ -4949,7 +4948,7 @@ $\dd y'=2y\,\dd x+2x\,\dd y$. Then
   &\eqby{4} \frac{2(x^2+y^2)(x\,\dd y-y\,\dd x)}{(x^2+y^2)^2}=2\beta .
 \end{align*}
 \begin{explain}
-  \item Substitute.
+  \item Express the primed coordinates and their differentials in terms of $x$ and $y$.
   \item Collect the $\dd x$ and $\dd y$ terms.
   \item $-2x^2y-2y^3=-2y(x^2+y^2)$ and $2x^3+2xy^2=2x(x^2+y^2)$.
   \item $x'^2+y'^2=(x^2-y^2)^2+4x^2y^2=(x^2+y^2)^2$.
@@ -5069,11 +5068,12 @@ flow equations, but for forms it collapses to a two-term formula,
 needs only $\dd$ and one very simple algebraic operation $\interior_X$,
 ``insert $X$ in the first slot''. We start with that operation.
 
-\subsection{The interior product: feeding a form one vector}
+\subsection{The interior product with a vector}
 
-A $p$-form eats $p$ vectors and returns a number. If we feed it only one
-vector $X$ and leave the other slots open, what remains is a machine that
-eats $p-1$ vectors: a $(p-1)$-form.
+A $p$-form assigns a number to an ordered list of $p$ tangent vectors.
+Fix the first vector $X$ and let the remaining $p-1$ vectors vary. The
+result is alternating and multilinear in those vectors, so it defines
+a $(p-1)$-form.
 
 \begin{workdef}[interior product]
 For a vector field $X$ and a $p$-form $\alpha$, the \newterm{interior
@@ -7185,8 +7185,7 @@ K\"ahler, Fubini--Study &
 \end{table}
 
 \clearpage
-\paragraph{Five calculations to be able to do from memory.} If you can do
-these without looking, you own the chapter.
+\paragraph{Five calculations to practise from memory.}
 \begin{enumerate}[itemsep=2pt]
   \item Show that $\dd x\wedge\dd y=r\,\dd r\wedge\dd\phi$, and that the
         pullback of $\dd x\wedge\dd y\wedge\dd z$ to spherical coordinates
