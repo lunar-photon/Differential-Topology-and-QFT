@@ -352,12 +352,12 @@ of evidence for colour \qftref{\S22.6.6}.
 Nash's definition is more general than ``a current that is not conserved''.
 
 \begin{workdef}[anomaly]\label{10a:def:anomaly}
-Let a classical theory with fields $\Phi$ and action $S[\Phi]$ be invariant
-under a group $\Gamma$ acting on the fields. The theory has an
-\newterm{anomaly} under $\Gamma$ if the quantum theory cannot be defined so
-that its generating functional
-\unpack{the path integral $Z$ as a function of the background fields, e.g.\ $Z_F[A]$ as a function of $A$}
-is $\Gamma$-invariant.
+Suppose a group $\Gamma$ acts on the fields $\Phi$ and leaves the classical
+action $S[\Phi]$ invariant. In the quantum theory we examine the generating
+functional, the path integral $Z$ regarded as a function of the background
+fields. For example, $Z_F[A]$ depends on the background gauge field $A$.
+There is an \newterm{anomaly} under $\Gamma$ if no definition of the quantum
+theory makes its generating functional invariant under $\Gamma$.
 \emph{Operational test:} integrate out the fermions
 \unpack{do the $\psi,\bar\psi$ path integral with $A$ held fixed} in a background field
 $A$ to get $Z_F[A]=\tenaDet\Dslash_A$ (suitably regularised). Transform the
@@ -632,8 +632,12 @@ can be lifted to $\Spin(n)$ with the cocycle condition
 intact.
 \emph{Test:} compute the \newterm{Stiefel--Whitney classes}
 $w_1(TM),w_2(TM)\in H^*(M;\Z_2)$
-\unpack{obstruction classes with coefficients in $\Z_2=\{0,1\}$, where $1+1=0$. $w_1$ detects failure to give all frames one handedness, $w_2$ detects failure to fix the signs of the lifts consistently}. The manifold is orientable iff $w_1=0$, and
-an orientable manifold is spin iff also $w_2=0$. (Formally, $w_2$ is the
+with coefficients in $\Z_2=\{0,1\}$, where $1+1=0$. The first
+class measures the obstruction to choosing frames of consistent handedness:
+the manifold is orientable precisely when $w_1=0$. On an orientable
+manifold, the second class measures the obstruction to choosing the signs
+of all the lifts consistently. A spin structure exists precisely when this
+second obstruction also vanishes, $w_2=0$. (Formally, $w_2$ is the
 $\Z_2$-valued \v Cech cocycle $\tilde h_{\alpha\beta}\tilde h_{\beta\gamma}\tilde h_{\gamma\alpha}=\pm\mathbf1$.)
 \end{workdef}
 
@@ -3030,7 +3034,7 @@ invariant; we do that computation next.
 \begin{recap}
 \begin{itemize}
   \item Along a gauge orbit, $\tfrac{\dd}{\dd t}\ln Z_F=\langle\int f^aD_\mu J^{a\mu}\rangle$: the determinant
-        is gauge invariant iff the gauge current is conserved in the quantum theory.
+        is gauge invariant precisely when the gauge current is conserved in the quantum theory.
   \item QED$_2$: $\Pi^{\mu\nu}=\mathsf a\eta^{\mu\nu}-\mathsf bq^\mu q^\nu/q^2$ with $\mathsf b=e^2/\pi$ finite. Vector
         conservation needs $\mathsf a=\mathsf b$, axial needs $\mathsf a=0$. Gauge invariance wins:
         $\partial_\mu j^\mu_5=\tfrac{e}{2\pi}\epsilon^{\mu\nu}F_{\mu\nu}$, and $m_\gamma^2=e^2/\pi$.
@@ -4703,7 +4707,7 @@ $\tr_{\Lambda^2}e^{sX}=\tfrac12[(\tr e^{sX})^2-\tr e^{2sX}]$. Expanding to order
 \begin{explain}
   \item $(\tr e^{sX})^2=(N+\tfrac{s^2}2\tr X^2+\tfrac{s^3}6\tr X^3+\dots)^2$ has $s^3$ coefficient $2N\cdot\tfrac16\tr X^3$; and
         $\tr e^{2sX}$ has $s^3$ coefficient $\tfrac{8}{6}\tr X^3$.
-  \item Simplify.
+  \item Factor out $\tr X^3/6$. Its coefficient is $(2N-8)/2=N-4$.
 \end{explain}
 The same computation with a plus sign gives $A(\operatorname{Sym}^2\mathbf N)=N+4$ \qftref{(22.7.39)}. For the $\SU(5)$
 grand unified theory, one generation is $\bar{\mathbf5}\oplus\mathbf{10}$ (left-handed), with $\mathbf{10}=\Lambda^2\mathbf5$:
@@ -5186,7 +5190,7 @@ The first holds because $\ker O$ is exactly the orthogonal complement of $\opera
    \iff v\perp\operatorname{Range}O^* ,
 \end{align*}
 \begin{explain}
-  \item A vector is zero iff it is orthogonal to everything.
+  \item A vector is zero precisely when it is orthogonal to everything.
   \item Definition of the adjoint.
 \end{explain}
 and the second is the same statement for $O^*$. Next, top powers of direct sums factorise:
@@ -5289,15 +5293,21 @@ and $[V\oplus U]-[W\oplus U]=[V]-[W]$ is the only freedom in the representative.
 and \eqref{10a:eq:detline} says that the chiral determinant $\tenaDet D^+_A$ is a \emph{section} of this line bundle.
 
 \begin{workdef}[determinant line bundle]\label{10a:def:detbundle}
-The \newterm{determinant line bundle} of a family of Fredholm operators $\{O_y\}_{y\in Y}$
-\unpack{operators that can have zero modes, i.e.\ nonzero solutions $\psi\neq0$ of $O_y\psi=0$. How many independent zero modes there are can change as $y$ varies}
-is the line bundle over $Y$ \unpack{a copy of $\C$ attached to each point $y$}
-whose fibre at $y$ is $(\Lambda^{\max}\ker O_y)^*\otimes\Lambda^{\max}\ker O_y^*$
-\unpack{the line at $y$ where $\det O_y$ lives. Every such line looks like $\C$, but only when $O_y$ has no zero modes is there a natural way to read $\det O_y$ as an ordinary number},
-glued across jumps of the kernels as in \cref{10a:ex:jump}. The determinant $y\mapsto\tenaDet O_y$ is a section
-\unpack{it picks one point from each of these copies}, vanishing exactly where $O_y$ has zero modes.
-\emph{To test for an anomaly:} compute $c_1$ \unpack{an integer measuring how much the copies of $\C$ twist as one goes around $Y$} with the families index theorem
-below. If $c_1\ne0$, no nowhere-vanishing section compatible with the gauge identifications exists, so the determinant
+Let $\{O_y\}_{y\in Y}$ be a family of Fredholm operators. A zero mode
+is a nonzero solution of $O_y\psi=0$, and the number of independent
+solutions can change with $y$. At each $y$ form the complex line
+$(\Lambda^{\max}\ker O_y)^*\otimes\Lambda^{\max}\ker O_y^*$. These lines
+fit together even where the kernel dimension jumps, by the construction
+in \cref{10a:ex:jump}. Together they form the \newterm{determinant line bundle}
+over $Y$.
+
+The determinant $y\mapsto\tenaDet O_y$ is a section: it assigns an element
+of the corresponding line to each $y$. At an invertible operator the line
+is naturally identified with $\C$ and the determinant can be read as a
+number. The determinant section vanishes where zero modes occur.
+To test for an anomaly, use the families index theorem below to compute
+the first Chern class $c_1$, which measures the twisting of the lines over
+$Y$. If $c_1\ne0$, no nowhere-vanishing section compatible with the gauge identifications exists, so the determinant
 cannot be made gauge invariant.
 \end{workdef}
 
@@ -5462,8 +5472,8 @@ $A_0+s(A_1-A_0)$ is a connection for all $s$), hence contractible. So:
         \newterm{multiplier} $\chi$. This is how a line bundle over the quotient $\cA/\cG$ is described upstairs, exactly as
         theta functions describe line bundles over a torus by their multipliers under the lattice.
   \item $\dd_g\ln\chi$ is $\mu_1$. Changing the trivialisation upstairs (multiplying $\tenaDet D^+_A$ by a nowhere-zero function
-        $e^{\Phi(A)}$) changes $\mu_1$ by the exact form $\dd\Phi$. The bundle downstairs is trivial iff $\chi$ can be made $\equiv1$, i.e.\ iff
-        $\mu_1$ is exact.
+        $e^{\Phi(A)}$) changes $\mu_1$ by the exact form $\dd\Phi$. The bundle downstairs is trivial precisely when this change can make
+        $\chi$ identically one. Equivalently, $\mu_1$ must be exact.
 \end{enumerate}
 In topological language this is the isomorphism $\pi_1(\cG)\cong\pi_2(\cA/\cG)$ from the exact homotopy sequence of
 $\cG\to\cA\to\cA/\cG$ with $\cA$ contractible (so $\cA/\cG=B\cG$, the classifying space): a loop in $\cG$ is the ``equator'' of a
@@ -5575,7 +5585,7 @@ the $\ch_{m+1}$ that computes $c_1$ in (10.30) is exactly the polynomial that se
 \begin{itemize}
   \item $T_g=\Dslash_A^*\Dslash_{A_g}$ is elliptic (symbol $|p|^2\mathbf 1$) but not positive; its zeta determinant multiplies in the
         finitely many stray eigenvalues. On $S^1$: $\lambda_n=(n+a)(n+a+k)$, $k$ negative eigenvalues, sign $(-1)^k$.
-  \item $\mu_1=\dd\ln\tenaDet T_g$ is the consistent anomaly as a closed $1$-form on $\cG$; it is exact iff $\tenaDet$ has no winding
+  \item $\mu_1=\dd\ln\tenaDet T_g$ is the consistent anomaly as a closed $1$-form on $\cG$; it is exact precisely when $\tenaDet$ has no winding
         round loops of $\cG$; $\pi_1(\cG)=\pi_{2m+1}(G)$; $\pi_5(\U(N))=0,\Z_2,\Z$.
   \item The determinant of $O:V\to W$ lives in $(\Lambda^{\max}\ker O)^*\otimes\Lambda^{\max}\ker O^*$; kernels jump, the line does not.
   \item For the Dirac family: $\tenaDet\tenaIndex\Dslash$ over $\cA/\cG$, $c_1(\tenaDet\tenaIndex)=\int_M[\ch(\mathcal E)\Ahat]_{(n+2)}$; on $T^2$ with flat
@@ -6958,7 +6968,7 @@ function,
         because the ghosts are fermions.
 \end{explain}
 In the language of \cref{10b:sec:weyl-scalar}: the total central charge is
-$c_{\mathrm{tot}}=d-26$, and the Liouville field decouples iff $d=26$.
+$c_{\mathrm{tot}}=d-26$, and the Liouville field decouples precisely when $d=26$.
 
 % ----------------------------------------------------------------------
 \subsection{Two cross-checks physicists use every day}\label{10b:sec:cross-checks}
@@ -7231,7 +7241,7 @@ higher-genus generalisation of $\eta$.
         with $\tenbdbar_Y=\tenbdbar_{K^*-(d/2)I}$ over $\tenbMet/\tenbWeyl$;
         powers of determinants are tensor powers, i.e.\ multiples in $K$-theory.
   \item Families index theorem with $\td=1+\frac x2+\frac{x^2}{12}$:
-        $c_1=\frac{26-d}{24}\kappa_1$. The anomaly vanishes iff $d=26$.
+        $c_1=\frac{26-d}{24}\kappa_1$. The anomaly vanishes precisely when $d=26$.
   \item The degree-0 part of the same computation is Riemann--Roch and
         gives $\dim_\C\cM_p=3p-3$.
   \item Mumford's polynomial $\frac{6j^2-6j+1}{12}$ gives the ghost
@@ -7441,7 +7451,7 @@ classes of maps $S^4\to G$ (Nash (10.44)):
 \begin{equation}\label{10b:eq:pi0}
   \pi_0(\cG)=\pi_0\bigl(\Omega^{2m}G\bigr)=\pi_{2m}(G),\qquad M=S^{2m}.
 \end{equation}
-Two gauge transformations are in the same component iff one can be
+Two gauge transformations are in the same component precisely when one can be
 deformed into the other; that is exactly a homotopy of maps of spheres.
 
 \paragraph{$\SU(2)$ is the 3-sphere.}
@@ -12018,7 +12028,7 @@ $\widehat G'(X)=\widehat G(X)+\alpha(X)$ with $\alpha(X)=\alpha(A;X)$ linear in 
         $[\widehat G(X),f]=L_Xf$.
   \item $\widehat G([X,Y])=\widehat G'([X,Y])-\alpha([X,Y])$.
 \end{explain}
-So $c$ can be removed iff $c=-(\delta\alpha)$ with
+So $c$ can be removed precisely when $c=-(\delta\alpha)$ with
 $(\delta\alpha)(X,Y)=L_X\alpha(Y)-L_Y\alpha(X)-\alpha([X,Y])$. The anomaly
 is the class of $c$ in this cohomology. Nash's obstruction, the class in
 $H^2(\cG)$ which transgresses to $H^3(\cA/\cG;\Z)$

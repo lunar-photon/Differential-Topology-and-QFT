@@ -212,10 +212,11 @@ There are two ways to make the physics independent of the metric, and this
 chapter uses both.
 
 \begin{workdef}[Schwarz-type and Witten-type TQFTs]
-A quantum field theory is \newterm{topological} if its correlation functions
-(including the partition function) do not change when the metric is varied
-\unpack{the answers depend only on the shape of the manifold up to smooth deformation, not on any lengths or angles}.
-\emph{Test:} vary $g_{\mu\nu}$ inside a correlator and show the answer is zero.
+A quantum field theory is \newterm{topological} if varying the metric leaves
+its partition function and correlation functions unchanged. Thus changing
+lengths and angles on the same smooth manifold preserves these quantities.
+To test this for a correlator, vary $g_{\mu\nu}$ and show that the resulting
+variation of the correlator vanishes.
 \begin{itemize}
   \item \newterm{Schwarz type}: the action contains no metric at all, so
         $T_{\mu\nu}=0$ identically
@@ -3224,7 +3225,7 @@ Then
 \end{align*}
 \begin{explain}
   \item There is no $C_3$, so $H_2$ is the kernel; $\partial(x a_1+y a_2)
-        =(x-y)s$ vanishes iff $x=y$.
+        =(x-y)s$ vanishes precisely when $x=y$.
   \item $\partial s=0$, and $\Img\partial|_{C_2}=\Z s$.
   \item $\partial s=0$, so nothing in $C_0$ is a boundary.
 \end{explain}
@@ -11179,8 +11180,9 @@ With $\Delta$ in its symmetric (Conway) normalisation,
   \Delta_{L_0}(t),\qquad \Delta_{\rm unknot}=1 .
   \label{12b:eq:conway}
 \end{equation}
-It is convenient to write $z=t^{1/2}-t^{-1/2}$; then $\Delta$ becomes a
-polynomial in $z$, the \newterm{Conway polynomial} $\nabla(z)$.
+The factor multiplying the smoothed link is $z=t^{1/2}-t^{-1/2}$.
+Written in this variable, $\Delta$ is a polynomial, the
+\newterm{Conway polynomial} $\nabla(z)$.
 \end{keyidea}
 
 \emph{Why these two rules determine $\Delta$ for every link.} Pick a
@@ -15084,24 +15086,22 @@ From now on $G=\SU(2)$. Everything we need from the CFT side fits in one box.
 
 \begin{workdef}[$\SU(2)_k$ modular data]
 \begin{itemize}
-  \item \emph{Labels.} The integrable representations
-        \unpack{the only spins that give consistent primary fields at level $k$}
-        of the level-$k$
-        current algebra are the spins $j=0,\tfrac12,1,\dots,\tfrac k2$. There
-        are $k+1$ of them. Nash labels them by $i=2j\in\{0,1,\dots,k\}$, so
+  \item \emph{Labels.} At level $k$, the spins that give consistent primary
+        fields are $j=0,\tfrac12,1,\dots,\tfrac k2$. These label the
+        integrable representations of the current algebra. There are $k+1$ of them. Nash labels them by $i=2j\in\{0,1,\dots,k\}$, so
         $i=0$ is the trivial representation and $i=1$ the defining
         (2-dimensional) one.
-  \item \emph{Conformal weights}
-        \unpack{$\phi_j(z)$ picks up a factor $\lambda^{-h_j}$ under $z\to\lambda z$}
-        of the primary fields, and the central charge $c$:
+  \item \emph{Conformal weights.} Under $z\to\lambda z$, the primary
+        field $\phi_j$ picks up a factor $\lambda^{-h_j}$. Its conformal
+        weight $h_j$ and the central charge $c$ are
         \[
           h_j=\frac{j(j+1)}{k+2}=\frac{i(i+2)}{4(k+2)} ,\qquad
           c=\frac{3k}{k+2}.
         \]
         (Sugawara: $h=C_2(j)/(k+h^\vee)$ with $C_2(j)=j(j+1)$, $h^\vee=2$.)
-  \item \emph{Fusion rules}
-        \unpack{which spins $j$ can appear when $\phi_{j_1}$ and $\phi_{j_2}$ are brought together}.
-        $j_1\times j_2=\sum_j j$ where $j$ runs in
+  \item \emph{Fusion rules.} When $\phi_{j_1}$ and $\phi_{j_2}$ approach
+        one another, the allowed spins are given by $j_1\times j_2=\sum_j j$,
+        where $j$ runs in
         integer steps from $|j_1-j_2|$ to $\min(j_1+j_2,\;k-j_1-j_2)$. The
         lower limit is the Clebsch--Gordan rule; the upper limit is the
         level-$k$ truncation.

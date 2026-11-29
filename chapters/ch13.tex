@@ -165,16 +165,16 @@ Two remarks keep us out of trouble later.
 \end{itemize}
 
 \begin{workdef}[mass gap]\label{13a:def:gap}
-A quantum system has a \newterm{mass gap} $\Delta>0$ if, in infinite volume,
-the spectrum of its Hamiltonian $H$
-\unpack{the list of energies $E$ for which $H\ket\psi=E\ket\psi$ has a solution}
-consists of the vacuum energy $E_0$
-\unpack{the lowest energy, carried by one state or by finitely many states that no local measurement can tell apart energetically}
-and then nothing in the open interval $(E_0,E_0+\Delta)$
-\unpack{no state at all, whether one particle, many particles or a continuum, has energy strictly between $E_0$ and $E_0+\Delta$}.
-The largest such $\Delta$ is the gap. In a Lorentz-invariant theory it equals
-the smallest invariant mass $m$ of any state other than the vacuum
-\unpack{the mass of the lightest thing that can be created, massless particles included}.
+Consider the spectrum of the Hamiltonian $H$ in infinite volume. It includes discrete eigenvalues, for which $H\ket\psi=E\ket\psi$, as
+well as any continuous spectrum. Its lowest energy $E_0$ is the vacuum
+energy. It may belong to a single state
+or to finitely many degenerate vacuum states that no local energy
+measurement distinguishes. A \newterm{mass gap} exists if some $\Delta>0$
+leaves the open interval $(E_0,E_0+\Delta)$ empty of spectrum. This excludes
+one-particle levels, many-particle levels and continuous spectrum throughout
+that interval. The gap is the largest such $\Delta$. In a Lorentz-invariant
+theory it equals the smallest invariant mass $m$ above the vacuum. A
+massless excitation therefore rules out a positive gap.
 \emph{To test for a gap:} put the system in a box of size $L$, discard the
 finitely many lowest levels whose splitting from $E_0$ shrinks exponentially
 in $L$, and check that the next level stays at least $\Delta$ above $E_0$ as
@@ -2450,8 +2450,9 @@ topological effect.
   \item Each monopole inserts $e^{\pm i\sigma}$, which breaks $\U(1)_{\rm top}$
         explicitly. The dilute gas generates $-2\zeta\cos\sigma$, and
         $m_\gamma^2=8\pi^2Ke^{-S_0}/e^2$.
-  \item The same cosine squeezes electric flux into tubes of tension
-        $T=2e^2m_\gamma/\pi^2$: linear confinement.
+  \item The cosine potential also confines electric flux to a tube of
+        tension $T=2e^2m_\gamma/\pi^2$. Separating two charges lengthens
+        the tube, so its energy grows linearly with their separation.
 \end{enumerate}
 \end{keyidea}
 
@@ -2581,16 +2582,15 @@ appear in a theory that breaks parity and time reversal. This is the price of
 the mechanism.
 
 \begin{workdef}[topological mass]\label{13a:def:topmass}
-A $2+1$ dimensional gauge field has a \newterm{topological mass} when its
-action contains, besides the Maxwell term $-\frac1{4e^2}F^2$, a Chern--Simons
-term $\frac{k}{4\pi}\int A\wedge\dd A$
-\unpack{a term built from $A$ and $\dd A$ only, with no metric, so it contributes no energy of its own}.
-The photon then has mass $m=|k|e^2/2\pi$
-\unpack{the only mass that can be made from $e^2$, which carries units of mass in $2+1$ dimensions, and the pure number $k$},
-while gauge invariance is kept
-\unpack{the action changes only by a boundary term under $A\to A+\dd\alpha$}
-and no field condenses
-\unpack{there is no Higgs scalar and no vacuum expectation value}.
+In $2+1$ dimensions, add the Chern--Simons term
+$\frac{k}{4\pi}\int A\wedge\dd A$ to the Maxwell theory with kinetic term
+$-\frac1{4e^2}F^2$. The Chern--Simons term depends only on $A$ and $\dd A$.
+It uses no metric and contributes no energy of its own, yet it changes the
+field equation. The photon acquires a \newterm{topological mass}
+$m=|k|e^2/2\pi$. Here $k$ is dimensionless and $e^2$ supplies the mass
+scale. Under $A\to A+\dd\alpha$ the action changes only by a boundary term,
+so gauge invariance is preserved. This mechanism requires no Higgs scalar,
+condensate or vacuum expectation value.
 \emph{To test for it:} the photon propagator has a single pole at $p^2=m^2$,
 the static field of a charge $Q$ decays as $e^{-mr}$, and the charge carries
 magnetic flux $2\pi Q/k$.

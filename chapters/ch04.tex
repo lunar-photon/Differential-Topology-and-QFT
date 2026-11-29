@@ -110,8 +110,8 @@ Let $A\colon V\to W$ be a linear map between vector spaces.
   \item The \newterm{image} $\Img A=\{Av : v\in V\}\subset W$ is the set
     of right-hand sides $f$ for which $Au=f$ can be solved.
   \item The \newterm{cokernel} $\Coker A = W/\Img A$
-    \unpack{two vectors of $W$ count as the same if they differ by some $Av$} measures what is
-    missing from the image. Its dimension counts independent
+    records what is missing from the image. Two right-hand sides represent
+    the same element of the cokernel if their difference is $Av$ for some $v$. Its dimension counts independent
     \emph{obstructions} to solving $Au=f$.
 \end{itemize}
 \emph{Operational test.} Write $A$ as a matrix. Then $\dim\Ker A$ is the
@@ -870,7 +870,7 @@ $\bar a_0=\frac1{2\pi}\int_0^{2\pi}a\,\dd x$ be its average. Solve $u'+au=0$:
   \item Separation of variables: $u'/u=-a$.
   \item Put $x=2\pi$ and use the definition of the average.
 \end{explain}
-So a periodic solution exists iff $e^{-2\pi\bar a_0}=1$, i.e.\
+So a periodic solution exists precisely when $e^{-2\pi\bar a_0}=1$, i.e.\
 $\bar a_0\in\mathrm{i}\Z$. The adjoint $D^*=-\dd/\dd x+\bar a(x)$ has
 solutions $\chi=C\exp(\int_0^x\bar a)$, periodic iff
 $e^{2\pi\overline{\bar a_0}}=1$: the same condition. Again
@@ -1815,8 +1815,8 @@ with $\alpha,\beta$ built from $e^2,\dots,e^n$ only. Then
   \item Substitute $k=|k|e^1$ and the splitting of $\omega$.
   \item $e^1\wedge e^1=0$.
 \end{explain}
-which vanishes iff $\beta=0$, i.e.\ iff $\omega=e^1\wedge\alpha=
-k\wedge(\alpha/|k|)$. So $\Ker(k\wedge)=\Img(k\wedge)$: exact. This is
+which vanishes precisely when $\beta=0$. Such forms are exactly those
+of the form $\omega=e^1\wedge\alpha=k\wedge(\alpha/|k|)$. So $\Ker(k\wedge)=\Img(k\wedge)$: exact. This is
 Nash's ``$k\wedge v=0\Rightarrow v=k\wedge w$'' (p.~94).
 \end{example}
 
@@ -2042,7 +2042,9 @@ manifold harmonic is the same as ``closed and co-closed'':
   \item Definition of the adjoint, $\langle e,d^*de\rangle=\langle
         de,de\rangle$; no boundary terms because $X$ is closed.
 \end{explain}
-so $d_ie=0$ and $d_{i-1}^*e=0$; the converse is obvious. Nash writes this as
+so both squared norms vanish and $d_ie=0$ and $d_{i-1}^*e=0$.
+Conversely, if both vanish, each term in the definition of $\Delta_i e$
+vanishes. Nash writes this as
 $\Delta_ie_i=0\iff d_ie_i=d_{i-1}^*e_i=0$.
 
 Now compute $D^*D$ on $E^+$. Its $E^0$ component and its $E^2$ component
@@ -3488,13 +3490,14 @@ point; the normalisation on the point then forces $\mathrm{ind}^X(u)=m=
 \subsubsection{The topological index satisfies the axioms}
 
 (A0) and (A1) are immediate from the definition (for a point, see
-\cref{4a:ex:ind-t-point}). For (A2) one needs that shriek maps compose,
-$(i'\circ i)_!=i'_!\circ i_!$: embedding $X$ in $Y$ and then $Y$ in
-$\R^n$ is the same as embedding $X$ in $\R^n$, and the Thom classes
-multiply (the normal bundle of $X$ in $\R^n$ is the normal bundle of $X$
-in $Y$ plus the normal bundle of $Y$, restricted to $X$; the Thom class of
-a direct sum is the product of Thom classes, as we saw for
-$\lambda_{\C^2}=\beta\boxtimes\beta$ in \cref{4a:ex:koszul}). Then
+\cref{4a:ex:ind-t-point}). For (A2) we need the composition rule for shriek maps,
+$(i'\circ i)_!=i'_!\circ i_!$. Embed $X$ in $Y$ and $Y$ in $\R^n$.
+The normal bundle of the composite embedding splits into the normal bundle
+of $X$ in $Y$ and the restriction to $X$ of the normal bundle of $Y$ in
+$\R^n$. The Thom class of this direct sum is the product of the two Thom
+classes. This is why the two successive shriek maps give the shriek map of
+the composite, as in the example $\lambda_{\C^2}=\beta\boxtimes\beta$
+in \cref{4a:ex:koszul}. Then
 $\mathrm{ind}_t^Y(i_!u)=(j_!)^{-1}i'_!i_!u=(j_!)^{-1}(i'\circ i)_!u=
 \mathrm{ind}_t^X(u)$ (with $i'\colon Y\hookrightarrow\R^n$). The only real work is the independence of the
 choices (embedding, tubular neighbourhood), mentioned at the end of
@@ -8511,11 +8514,14 @@ $g_{ij}(x)\in\Or(n)$; these are the \newterm{transition functions} of the
 tangent bundle, and they satisfy $g_{ij}g_{jk}g_{ki}=1$ on triple overlaps.
 
 \begin{workdef}[Orientation, spin structure, $w_1$, $w_2$]
-\emph{Orientation.} The signs $\det g_{ij}=\pm1$ form a $\Z_2$-valued
-\v{C}ech 1-cocycle \unpack{a sign on each overlap, with product $+1$ around every triple overlap}. Its class
-\unpack{two such sign assignments count as the same if they differ by flipping the frames on some charts} is the \newterm{first Stiefel--Whitney class}
-$w_1(X)\in H^1(X;\Z_2)$. $X$ is orientable iff we can flip frames so that all
-$\det g_{ij}=+1$, iff $w_1(X)=0$. Then $g_{ij}\in\SO(n)$.
+\emph{Orientation.} Each overlap carries a sign $\det g_{ij}=\pm1$.
+On a triple overlap the product of the three signs is $+1$, so these signs
+form a $\Z_2$-valued \v{C}ech 1-cocycle. Flipping the frames on some
+charts changes the signs but preserves their cohomology class. This is the
+\newterm{first Stiefel--Whitney class} $w_1(X)\in H^1(X;\Z_2)$. Its
+vanishing means that we can choose frames with $\det g_{ij}=+1$ on every
+overlap. This is precisely the condition for orientability, and the
+transition functions then belong to $\SO(n)$.
 
 \emph{Spin structure.} Choose, for every overlap, one of the two lifts
 \unpack{$\Spin(n)\to\SO(n)$ is two-to-one, so each $g_{ij}$ has exactly two preimages $\pm\tilde g_{ij}$}
@@ -8646,7 +8652,7 @@ hyperplane class (the Euler sequence; the case $n=2$ was used in
   \item The rule $w_2=c_1\bmod2$ for complex manifolds.
   \item The degree-2 part of $(1+h)^{n+1}$ is $(n+1)h$.
 \end{explain}
-and $h\bmod2$ generates $H^2(\CP^n;\Z_2)$. So $\CP^n$ is spin iff $n$ is
+and $h\bmod2$ generates $H^2(\CP^n;\Z_2)$. So $\CP^n$ is spin precisely when $n$ is
 odd, as Nash says: $\CP^1=S^2$ and $\CP^3$ are spin, $\CP^2$ and $\CP^4$ are
 not. Being simply connected, the spin ones have exactly one spin structure.
 We shall see in \cref{4b:ex:ahat-CP2} that the index theorem itself
@@ -10110,7 +10116,7 @@ which Nash does not discuss in this section.
 \begin{itemize}
   \item Spinors need a spin structure: consistent lifts of the frame transition
         functions to $\Spin(n)$; obstruction $w_2(X)$; choices form a torsor
-        over $H^1(X;\Z_2)$. $\CP^n$ is spin iff $n$ is odd.
+        over $H^1(X;\Z_2)$. $\CP^n$ is spin precisely when $n$ is odd.
   \item Nash's gammas: $\{\gamma_a,\gamma_b\}=-2\delta_{ab}$,
         $\gamma_5=i^{n(n+1)/2}\gamma_1\cdots\gamma_n=\prod_j(-i\gamma_{2j-1}\gamma_{2j})$;
         $S=S^+\oplus S^-$ of dimensions $2^{n/2-1}$ each.
@@ -14049,7 +14055,7 @@ fixed point where $\dd g=R(\alpha)$ in the oriented tangent plane:
   \item Atiyah--Bott with numerator $\tr\phi_0-\tr\phi_1$ and denominator
         from \cref{4c:ex:lefschetz-signs}.
   \item $e^{ix}-e^{-ix}=2i\sin x$ and $1-\cos\alpha=2\sin^2(\alpha/2)$.
-  \item Cancel.
+  \item Cancel the common factor $2\sin(\alpha/2)$ in the numerator and denominator.
 \end{explain}
 At the north pole the rotation is $R(\alpha)$ in the outward orientation;
 at the south pole it is $R(-\alpha)$. So the total is
@@ -14201,7 +14207,7 @@ Try $u=r^\alpha e^{im\theta}$:
 \begin{explain}
   \item Each $\partial_r$ lowers the power of $r$ by one; $\partial_\theta^2$
         brings down $-m^2$.
-  \item Simplify.
+  \item Expanding the radial contribution gives $\alpha(\alpha-1)+\alpha=\alpha^2$.
 \end{explain}
 So $\alpha=\pm|m|$. Only $\alpha=+|m|$ is regular at the centre (and for
 $m=0$ the second solution is $\log r$, also singular). Hence every harmonic

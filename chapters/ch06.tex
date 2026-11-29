@@ -196,16 +196,16 @@ representations.
 
 A finite-dimensional Lie group is a manifold, so we can talk about curves in
 it, tangent vectors and a Lie algebra. To do the same for $\Map(X,G)$ we
-need a notion of an infinite-dimensional manifold. The idea is the obvious
-one.
+need a notion of an infinite-dimensional manifold.
 
 \begin{workdef}[infinite-dimensional manifold]
-An \newterm{infinite-dimensional manifold} $M$ \newterm{modelled on} a
-topological vector space $E$
-\unpack{a vector space, here usually of functions, in which it makes sense to say that two vectors are close} is a space covered by open sets, each of which
-is identified (by a chart) with an open set of $E$, such that the changes of
-chart are smooth maps between open subsets of $E$
-\unpack{where two charts overlap, converting one chart's coordinates into the other's is a smooth map}.
+An \newterm{infinite-dimensional manifold} $M$ has charts just as a
+finite-dimensional manifold does. Here the coordinates take values in a
+topological vector space $E$, usually a space of functions. Its topology
+specifies what it means for two such functions to be close. To say that $M$
+is \newterm{modelled on} $E$ means that charts cover $M$, each identifying
+an open region of $M$ with an open subset of $E$. On an overlap, the change
+from one chart's coordinates to the other's must be smooth.
 \emph{Operationally:} near every point you can describe $M$ by ``coordinates''
 that are elements of $E$, and small moves in $M$ are small vectors in $E$.
 \end{workdef}
@@ -1552,13 +1552,16 @@ conjugation, $\phi\mapsto t^{-1}\phi t$, rather than by multiplication.
 \[
   \bar\cG=\Gamma(X,\mathrm{Ad}P),\qquad \mathrm{Ad}P=P\times_{\mathrm{Ad}}G .
 \]
-\unpack{$\Gamma$ denotes sections, a smooth choice of one point $\phi(x)$ in the fibre over each $x\in X$}
-\emph{Operationally:} a gauge transformation is a collection of functions
-$\phi_i:U_i\to G$, one per patch, related on overlaps by
-$\phi_j=t_{ij}^{-1}\phi_it_{ij}$
-\unpack{$t_{ij}$ is the transition function, $s_j=s_it_{ij}$ on the overlap $U_i\cap U_j$}. If $G$ is abelian, conjugation does
-nothing, $\mathrm{Ad}P=X\times G$, and $\bar\cG=\Map(X,G)$ whatever $P$ is.
-If $P$ is trivial \unpack{$P=X\times G$, so a single section covers all of $X$}, one patch suffices and again $\bar\cG=\Map(X,G)$.
+Here $\Gamma$ denotes sections. A section chooses a point $\phi(x)$
+smoothly in the fibre over each $x\in X$. On a patch $U_i$ it is represented
+by a function $\phi_i:U_i\to G$. If the local bundle sections satisfy
+$s_j=s_it_{ij}$ on an overlap, the functions representing the same gauge
+transformation satisfy $\phi_j=t_{ij}^{-1}\phi_it_{ij}$ there.
+
+For abelian $G$ conjugation acts trivially, so $\mathrm{Ad}P=X\times G$
+and $\bar\cG=\Map(X,G)$ for every $P$. The same conclusion holds for a
+trivial bundle $P=X\times G$ even when $G$ is non-abelian, since a global
+section lets us use one function on all of $X$.
 \end{workdef}
 
 \subsubsection*{The product is still pointwise}
@@ -2859,7 +2862,7 @@ $\lie{su}(2)$
   \Omega(U,V,W)\propto\tr\bigl(U[V,W]\bigr),
 \]
 the unique invariant antisymmetric trilinear form. In contrast
-$H^1=H^2=0$: a left-invariant 1-form $\lambda$ is closed iff
+$H^1=H^2=0$: a left-invariant 1-form $\lambda$ is closed precisely when
 $\lambda([U,V])=0$ for all $U,V$, but $[\lie g,\lie g]=\lie g$ for semisimple
 $\lie g$, so $\lambda=0$; and $H^2=0$ is Whitehead's lemma
 (\cref{6a:ex:whitehead}). These agree with $H^*(S^3)$: nonzero only in
@@ -3232,7 +3235,7 @@ therefore at most two-dimensional. Two solutions are easy to verify:
   &\qquad\eqby{2} \bigl(k^4+2k^3m-2km^3-m^4\bigr)-k^4-2k^3m+2km^3+m^4=0 .
 \end{align*}
 \begin{explain}
-  \item Expand.
+  \item Use the difference of squares for the first product. The terms in $k^2$, $km$ and $m^2$ then cancel in pairs.
   \item $(k-m)(k+m)^3=(k-m)(k^3+3k^2m+3km^2+m^3)=k^4+2k^3m-2km^3-m^4$.
 \end{explain}
 They are independent, so the general solution is
@@ -3339,16 +3342,17 @@ must be normal ordered.
 
 \subsubsection*{A lemma we use three times}
 
-Suppose operators $A_m$ on a Hilbert space satisfy:
-(i) the space is spanned by polynomials in some ``building block''
-operators acting on a vacuum $\ket0$ (a \emph{cyclic} vacuum);
-(ii) an operator $D$ commutes with all the building blocks;
-(iii) there is a grading operator $L_0\ge0$ with $L_0\ket0=0$, whose
-eigenvalue-$0$ space is spanned by $\ket0$, and $[L_0,D]=-q\,D$.
-Then $D=\bra0D\ket0\,\mathbb 1$ if $q=0$, and $D\ket0=0$ if $q>0$. Indeed
-$D\,P\ket0=P\,D\ket0$ for any polynomial $P$ in the building blocks, so $D$
-is fixed by $D\ket0$; and $D\ket0$ has $L_0$-eigenvalue $-q$, which forces
-$D\ket0=0$ for $q>0$ and $D\ket0\propto\ket0$ for $q=0$. We use this to
+Let the operators $A_m$ generate a Hilbert space from a vacuum $\ket0$:
+polynomials $P$ in the $A_m$ acting on $\ket0$ span the space. Such a vacuum
+is called \emph{cyclic}. Suppose $D$ commutes with every $A_m$, and let
+$L_0\ge0$ grade the space. Assume that $\ket0$ spans its zero eigenspace and
+that $[L_0,D]=-q\,D$.
+
+Since $D\,P\ket0=P\,D\ket0$, knowing $D\ket0$ determines $D$ on the whole
+span. The commutator and $L_0\ket0=0$ give $L_0D\ket0=-qD\ket0$.
+For $q>0$, positivity of $L_0$ forces $D\ket0=0$. For $q=0$, $D\ket0$
+belongs to the one-dimensional vacuum space, so $D$ acts by the same
+scalar on every $P\ket0$. Thus $D=\bra0D\ket0\,\mathbb 1$. We use this to
 reduce ``compute a commutator'' to ``compute one vacuum expectation value''.
 
 \subsubsection*{The free boson: $c=1$}
@@ -4833,7 +4837,7 @@ $\SU(2)$ and $\U(1)$ examples are added.
   finite-dimensional $\lie g$: $H^2=0$ (Whitehead).
 \item Loop algebra: $\omega_k(\xi,\eta)=\frac{k}{\pi i}\oint\tr(\xi'\eta)$ gives
   $km\delta^{ab}\delta_{m+n,0}$; the cocycle identity is Stokes on $S^1$.
-  Group extension exists iff $[\omega/2\pi]$ is integral: the level is
+  Group extension exists precisely when $[\omega/2\pi]$ is integral: the level is
   quantised, $N=2k\in\Z$.
 \item Witt algebra: the Jacobi identity allows only $am^3+bm$; $bm$ is a
   shift of $L_0$; $c/12\,(m^3-m)$ remains. Free boson $c=1$, Majorana fermion
@@ -7294,7 +7298,7 @@ on the right by the torus:
   \item Right multiplication by a diagonal matrix scales the columns.
 \end{explain}
 The second column goes to $e^{-i\phi}u$: right multiplication by $T$ is the
-overall phase rotation of $u\in S^3$. Two elements are in the same orbit iff
+overall phase rotation of $u\in S^3$. Two elements are in the same orbit precisely when
 their second columns are proportional, so the orbit is labelled by the ratio
 \[
   \pi(g)=[u_1:u_2]\in\CP^1,\qquad z\defeq \frac{u_1}{u_2}\in\C\cup\{\infty\}.

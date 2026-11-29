@@ -134,8 +134,9 @@ A point $p\in M$ is a \newterm{critical point} of $f$ if
   \partial_1 f(p)=\partial_2 f(p)=\dots=\partial_n f(p)=0
   \label{7a:eq:df0}
 \end{equation}
-in any (hence every) coordinate chart around $p$
-\unpack{if all $n$ first partials vanish in one chart, they vanish in every other chart} \nashref{p.~193, (7.2)}.
+in a coordinate chart around $p$. By the chain rule, the first
+derivatives in any other chart are linear combinations of these derivatives,
+so it suffices to check one chart \nashref{p.~193, (7.2)}.
 The value $f(p)$ is then a \newterm{critical value}.
 \emph{Operational test:} write $f$ in coordinates and solve the $n$
 equations $\partial_i f=0$.
@@ -2025,10 +2026,11 @@ we preview it.
 
 \begin{workdef}[Morse complex, over $\Z_2$]
 Let $C_i$ be the $\Z_2$-vector space with one basis vector $\langle p\rangle$
-for each critical point of index $i$. For generic metric
-\unpack{all Riemannian metrics except a thin set, the metric being needed to define $\nabla f$}, the flow lines of
-$-\nabla f$ \unpack{curves $\gamma(s)$ with $\dot\gamma=-\nabla f$, leaving $p$ as $s\to-\infty$ and arriving at $q$ as $s\to+\infty$} from a critical point $p$ of index $i$ to a critical point $q$ of
-index $i-1$ are finite in number. Define
+for each critical point of index $i$. Choose a generic Riemannian metric to define the gradient $\nabla f$.
+Consider a flow line $\gamma$ satisfying $\dot\gamma=-\nabla f$ that
+approaches $p$ as $s\to-\infty$ and $q$ as $s\to+\infty$. When $p$ has
+index $i$ and $q$ has index $i-1$, there are finitely many such trajectories
+up to translation of $s$. The boundary counts them modulo two,
 \[
   \bdry\langle p\rangle=\sum_{\lambda_q=i-1}
   \bigl(\#\text{flow lines }p\to q\bmod 2\bigr)\,\langle q\rangle .
@@ -7784,8 +7786,10 @@ diffeomorphic to it. It is an \newterm{exotic sphere}.
 
 \begin{tryit}
 For which odd $k$ does the test fail to detect anything? \emph{Answer:}
-$(45+4k^2)/7\in\Z$ iff $4k^2\equiv-45\equiv4\pmod 7$ iff $k^2\equiv1\pmod7$ iff
-$k\equiv\pm1\pmod7$. So $k=1,13,15,\dots$ pass the test, and $k=3,5,7,9,11$ are all
+For $(45+4k^2)/7$ to be an integer, the numerator must be divisible
+by seven. This requires $4k^2\equiv-45\equiv4\pmod 7$. Cancelling four
+gives $k^2\equiv1\pmod7$. Since seven is prime, it must divide $k-1$ or
+$k+1$, and either condition suffices. Thus $k\equiv\pm1\pmod7$. So $k=1,13,15,\dots$ pass the test, and $k=3,5,7,9,11$ are all
 exotic. (Milnor's finer invariant, $\lambda(M_k)\equiv k^2-1\pmod 7$, is the same
 calculation packaged as an invariant of $M_k$ alone.)
 \end{tryit}
@@ -7994,14 +7998,16 @@ geodesic polygons, $\Map_n(S^1,S^k)$, and the passage $n\to\infty$
 that replacing $S^k$ by a Lie group $G$ and studying $\Omega G$ is Bott's route to
 periodicity (\cref{7a:subsec:bott-periodicity}).
 
-What we added: the second variation and the Hessian of $E$
-\eqref{7a:eq:second-variation}, Jacobi fields, conjugate points and the Morse index
-theorem \eqref{7a:eq:index-theorem}, the explicit index count on $S^n$ and the
-Poincar\'e series of $\Omega S^n$ \eqref{7a:eq:P-omega-sphere}, the Palais--Smale
-condition that makes infinite-dimensional Morse theory legitimate, the explicit
-time-slicing model, the free loop space fibration and the index growth of iterated
-closed geodesics, the full Morse-theoretic proof of complex Bott periodicity, and the
-Reeb--Milnor--Smale applications that Nash lists on p.~192 but does not discuss.
+The second variation gives the Hessian of $E$
+\eqref{7a:eq:second-variation}. Jacobi fields and conjugate points relate
+this Hessian to the Morse index theorem \eqref{7a:eq:index-theorem}.
+On $S^n$ the explicit index count gives the Poincar\'e series of
+$\Omega S^n$ \eqref{7a:eq:P-omega-sphere}. For infinite-dimensional Morse
+theory we explain the role of the Palais--Smale condition and construct
+a time-slicing model. The free loop space fibration and the growth of the
+index under iteration describe closed geodesics. The section also gives a
+Morse-theoretic proof of complex Bott periodicity and develops the
+Reeb--Milnor--Smale applications listed by Nash on p.~192.
 
 Two remarks on Nash's wording. His sentence that one ``eventually deduces \dots\ the
 existence of an infinite number of closed geodesics on $S^k$'' should be read as
@@ -11764,7 +11770,7 @@ of steepest descent (7.83), $\dd\gamma/\dd\sigma=-\operatorname{grad}f(\gamma)$.
 only if $f(b)>f(a)$: the path must go \emph{downhill}. For a path going
 uphill, from $a$ to $b$, complete the square the other way,
 $\tfrac12\abs{\dot x-t\nabla f}^2+t\langle\dot x,\nabla f\rangle$, and get
-$S_B\ge t\,(f(b)-f(a))$ again, with equality iff $\dot x=+t\nabla f$: an
+$S_B\ge t\,(f(b)-f(a))$ again, with equality precisely when $\dot x=+t\nabla f$: an
 ascending flow line. This is Nash's remark ``by changing $f$ to $-f$, if
 necessary, we can assume that the inner product $-\langle\dd x/\dd s,
 \partial f/\partial x\rangle$ is positive''. Either way,
@@ -12757,7 +12763,7 @@ and $T_a^-M$ \unpack{top-degree forms, such as $\dd x^1\wedge\dots\wedge\dd x^{p
         $T_b^-M=T_b\gamma_{ab}\oplus O_b$.
   \item Orient the $p$-dimensional $O_b$ by the $p$-form
         $\interior_v\omega_b=\omega_b(v,\,\cdot\,,\dots,\,\cdot\,)$: a basis
-        $(w_1,\dots,w_p)$ of $O_b$ is positive iff
+        $(w_1,\dots,w_p)$ of $O_b$ is positive precisely when
         $\omega_b(v,w_1,\dots,w_p)>0$.
   \item Transport $(w_1,\dots,w_p)$ along $\gamma$ with the linearised flow
         \unpack{the derivative of the flow map, carrying a tangent vector at one point of $\gamma$ to a tangent vector at a later point}.

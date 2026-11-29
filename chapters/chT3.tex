@@ -122,11 +122,12 @@ matrices and never leave them.
 \subsection{Symmetries as matrices}
 
 \begin{workdef}[group]
-A \newterm{group} is a set $G$ with a product $g\cdot h$ such that
-(i)~the product of two elements is again in $G$, (ii)~there is an identity
-$e$ with $e\cdot g=g\cdot e=g$, (iii)~every $g$ has an inverse $g^{-1}$ with
-$g\,g^{-1}=g^{-1}g=e$, and (iv)~the product is associative
-\unpack{$(g\cdot h)\cdot k=g\cdot(h\cdot k)$, so a long product needs no brackets}.
+A \newterm{group} is a set $G$ with a product $g\cdot h$ satisfying
+four conditions. The product of any two elements belongs to $G$. There is
+an identity $e$ with $e\cdot g=g\cdot e=g$. Each element $g$ has an inverse
+$g^{-1}$ with $g\,g^{-1}=g^{-1}g=e$. Finally, the product is associative,
+$(g\cdot h)\cdot k=g\cdot(h\cdot k)$, so changing the brackets in a
+product leaves its value unchanged.
 \emph{Operational test for a set of matrices:} check that it contains
 $\mathbb{1}$, and that it is closed under matrix multiplication and matrix
 inversion. Associativity is automatic for matrices.
@@ -635,13 +636,18 @@ which gives instantons.}
 \label{T3:tab:topology}
 \end{table}
 
-Three entries can be understood right now. $\pi_1(\U(1))=\Z$: a loop
-$\alpha\mapsto e^{in\alpha}$ in the circle winds $n$ times, and loops with
-different $n$ cannot be deformed into each other. $\pi_1(\SU(2))=0$ and
-$\pi_3(\SU(2))=\Z$: $\SU(2)$ is $S^3$, loops on $S^3$ shrink, and maps
-$S^3\to S^3$ have an integer degree (we compute it with an integral in
-\cref{T3:sec:mc}). $\pi_1(\U(n))=\Z$: the map $\det:\U(n)\to\U(1)$ sends a loop
-in $\U(n)$ to a loop in the circle, and its winding number is the invariant.
+For $\U(1)$ we can read the invariant directly from the loop.
+The map $\alpha\mapsto e^{in\alpha}$ winds $n$ times around the circle,
+and loops with different winding numbers cannot be deformed into one another.
+This gives $\pi_1(\U(1))=\Z$.
+
+For $\SU(2)$ we use its identification with $S^3$. Every loop on $S^3$
+contracts to a point, so $\pi_1(\SU(2))=0$. Maps $S^3\to S^3$, on the
+other hand, are classified by their integer degree, giving
+$\pi_3(\SU(2))=\Z$. We compute this degree by an integral in
+\cref{T3:sec:mc}. For a loop in $\U(n)$, taking the determinant gives a
+loop in $\U(1)$. Its winding number classifies the original loop, so
+$\pi_1(\U(n))=\Z$.
 The entry $\pi_1(\SO(3))=\Z_2$ is explained in \cref{T3:sec:adjoint}.
 
 \begin{tryit}[The Lorentz group has dimension 6]
@@ -2006,7 +2012,7 @@ $\vec x=-\sin\frac\theta2\,\hat n$:
   &\eqby{2} \cos\theta\,\delta_{ij}+(1-\cos\theta)\,n_in_j-\sin\theta\,\eps_{ijk}n_k .
 \end{align*}
 \begin{explain}
-  \item Substitute.
+  \item Insert $a=\cos(\theta/2)$ and $x_i=-\sin(\theta/2)n_i$ into each term of the rotation matrix.
   \item Double-angle formulas: $\cos^2-\sin^2=\cos\theta$,
         $2\sin^2\frac\theta2=1-\cos\theta$, $2\sin\frac\theta2\cos\frac\theta2=\sin\theta$.
 \end{explain}
@@ -2295,13 +2301,13 @@ $R^{(1\otimes2)}_a=R^{(1)}_a\otimes\mathbb1+\mathbb1\otimes R^{(2)}_a$
 $\vec J=\vec J^{(1)}+\vec J^{(2)}$'' from quantum mechanics.
 
 \begin{workdef}[irreducible representation]
-A representation is \newterm{irreducible} if no proper subspace
-$0\neq W\subsetneq V$ is mapped into itself by all $D(g)$
-\unpack{every $D(g)$ sends each vector of $W$ to a vector of $W$}.
-\emph{Operational test for unitary representations}
-\unpack{every $D(g)$ satisfies $D(g)^\dagger D(g)=\mathbb1$}: it is reducible
-exactly when some basis change puts all the $R_a$ simultaneously into the
-same block-diagonal form. For a compact group \unpack{a closed and bounded
+A subspace $W$ is invariant if every $D(g)$ maps every vector of
+$W$ back into $W$. A representation is \newterm{irreducible} when its only
+invariant subspaces are $0$ and $V$. For a unitary representation,
+$D(g)^\dagger D(g)=\mathbb1$, so the orthogonal complement of an invariant
+subspace is also invariant. In the generator description used here this
+gives a matrix test: the representation is reducible precisely when one
+basis puts all the $R_a$ into the same non-trivial block-diagonal form. For a compact group \unpack{a closed and bounded
 set of matrices, like $\SU(N)$ or $\SO(N)$} every representation can be
 made unitary (average an inner product over the group), and every
 representation is then a direct sum of irreducible ones.
@@ -4366,11 +4372,13 @@ $(D_\mu\psi)^\dagger D_\mu\psi$ is gauge invariant, because
 $(g^{-1}D\psi)^\dagger(g^{-1}D\psi)=(D\psi)^\dagger D\psi$ for unitary $g$.
 
 \begin{keyidea}[Gauge principle]
-Promoting a global symmetry $\psi\mapsto g^{-1}\psi$ to a local one forces
-the replacement $\dd\to D=\dd+A$, with $A$ a $\lie g$-valued 1-form
-transforming as $A\mapsto g^{-1}Ag+g^{-1}\dd g$. Then $D\psi\mapsto g^{-1}D\psi$,
-and any globally invariant Lagrangian built with $D$ in place of $\dd$ is
-locally invariant.
+Suppose the transformation $\psi\mapsto g^{-1}\psi$ is a symmetry for
+constant $g$. When $g$ varies with position, the derivative of the transformed
+field contains a term involving $\dd g$. To compensate for this term,
+introduce $D=\dd+A$, where the $\lie g$-valued 1-form $A$ transforms as
+$A\mapsto g^{-1}Ag+g^{-1}\dd g$. The covariant derivative then transforms
+like the field, $D\psi\mapsto g^{-1}D\psi$. Replacing $\dd$ by $D$ in a
+globally invariant Lagrangian makes it locally invariant.
 \end{keyidea}
 
 \begin{tryit}[The law is a right action]
@@ -7380,7 +7388,7 @@ action
   =-\tr\int_M\Bigl\{F\wedge\hodge F+\frac{\alpha}{8\pi^2}\Bigl(\dd A\wedge A+\tfrac23A\wedge A\wedge A\Bigr)\Bigr\}
 \]
 \nashref{p.~227, (8.60)--(8.62)}, with $TP_2(A)=-\frac1{8\pi^2}CS(A)$. Under $g$,
-$\alpha\int TP_2$ shifts by $-\alpha\,w(g)$, so $e^{iS}$ is gauge invariant iff
+$\alpha\int TP_2$ shifts by $-\alpha\,w(g)$, so $e^{iS}$ is gauge invariant precisely when
 $\alpha\in2\pi\Z$, his quantisation condition. (Note $\tr(\dd A\wedge A)=\tr(A\wedge\dd A)$.)
 The Chern--Simons term gives the gauge field a mass without a Higgs field, and
 the mass is quantised in units set by the Yang--Mills coupling; this is why

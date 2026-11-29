@@ -5484,11 +5484,11 @@ $\mathbb F_t=Y+C+s\,\vartheta^2$. The terms of $P_3(\mathbb A,\mathbb F_t,\mathb
 \]
 (For $P_3(B,Y,C)$: of the six orderings, three are cyclically equal to $\tr(BYC)$
 and three to $\tr(BCY)$, all with sign $+$ because $Y$ and $C$ are even; the
-$\frac16$ of the symmetrisation and the factor 2 combine to 1.) Every trace
-can be brought to the form $\tr(\vartheta\,W)$ with $W$ a 4-form built from $B$ and
-$F_B$: moving a block of degree $a$ from the back to the front past a block of
-degree $b$ costs $(-1)^{ab}$, and one checks that every move needed here has
-$ab$ even. Collecting by monomials:
+$\frac16$ of the symmetrisation and the factor 2 combine to 1.) We can now write every trace in the form $\tr(\vartheta\,W)$, with $W$
+a 4-form built from $B$ and $F_B$. Moving a block of degree $a$ cyclically
+past the remaining block of degree $b$ gives the sign $(-1)^{ab}$. Since
+$a+b=5$, one degree is even and the sign is always positive. Grouping the
+terms with the same monomial gives the following table.
 \begin{center}
 \renewcommand{\arraystretch}{1.3}
 \begin{tabular}{@{}lccc@{}}
@@ -6149,7 +6149,7 @@ transformation $g(t)=e^{2\pi int/T}$ has
   \item For $\U(1)$, $A^g=A+g^{-1}\dd g$.
   \item $g^{-1}\dd g=\frac{2\pi in}{T}\dd t$.
 \end{explain}
-so $e^{i\alpha\int TP_1}$ changes by $e^{-i\alpha n}$ and is invariant iff
+so $e^{i\alpha\int TP_1}$ changes by $e^{-i\alpha n}$ and is invariant precisely when
 $\alpha\in2\pi\Z$, i.e.\ $q\in\Z$. \emph{Quantisation of the level in one dimension is
 quantisation of electric charge}: a Wilson loop $e^{iq\oint a}$ is gauge invariant under
 all gauge transformations on a circle only for integer $q$. The three-dimensional
@@ -6355,7 +6355,7 @@ $\alpha=2\pi n$ is \eqref{8a:eq:alpha-quant}. The ``quantised mass'' is
         $\mu_{2j-1}$ and $\nu_{2j}$ are exact or non-exact together.
   \item \emph{Chern--Simons theory in 3d.} $S=\norm F^2+\alpha\int TP_2$; large gauge
         transformations shift $\int TP_2$ by the winding number, so $e^{iS}$ is
-        invariant iff $\alpha=2\pi k$; the gauge field gets the quantised topological
+        invariant precisely when $\alpha=2\pi k$; the gauge field gets the quantised topological
         mass $m=g^2k/4\pi$.
 \end{itemize}
 \end{recap}
@@ -7368,7 +7368,7 @@ For every connection with instanton number $k$,
 \end{equation}
 with equality if and only if $F^-=0$ (self-dual, $F=\hodge F$, possible when
 $k\ge0$) or $F^+=0$ (anti-self-dual, $F=-\hodge F$, possible when $k\le0$).
-\emph{Why:} for real numbers $a^2+b^2\ge|a^2-b^2|$, with equality iff $a=0$
+\emph{Why:} for real numbers $a^2+b^2\ge|a^2-b^2|$, with equality precisely when $a=0$
 or $b=0$. Apply it to $a=\norm{F^+}$, $b=\norm{F^-}$ in \eqref{8b:eq:k-S}.
 \end{keyidea}
 
@@ -7421,7 +7421,7 @@ square. Since $\hodge$ is an isometry on 2-forms ($\norm{\hodge F}=\norm F$),
   &\eqby{5} 2S-16\pi^2k .
 \end{align*}
 \begin{explain}
-  \item A norm squared is non-negative; it is zero iff $F=\hodge F$.
+  \item A norm squared is non-negative; it is zero precisely when $F=\hodge F$.
   \item Expand the square.
   \item $\norm{\hodge F}^2=\norm F^2=S$, and
         $\langle F,\hodge F\rangle=-\int\tr(F\wedge\hodge\hodge F)$ by
@@ -7429,8 +7429,8 @@ square. Since $\hodge$ is an isometry on 2-forms ($\norm{\hodge F}=\norm F$),
   \item $\hodge\hodge=1$ on 2-forms.
   \item Definition \eqref{8b:eq:k-def} of $k$.
 \end{explain}
-So $S\ge 8\pi^2k$, with equality iff $F$ is SD. Replacing $F-\hodge F$ by
-$F+\hodge F$ gives $S\ge-8\pi^2k$, with equality iff $F$ is ASD. Together:
+So $S\ge 8\pi^2k$, with equality precisely when $F$ is SD. Replacing $F-\hodge F$ by
+$F+\hodge F$ gives $S\ge-8\pi^2k$, with equality precisely when $F$ is ASD. Together:
 $S\ge8\pi^2|k|$.
 \end{example}
 
@@ -9885,7 +9885,7 @@ $E_j=f_{j4}$ and $B_j=\tfrac12\eps_{jkl}f_{kl}$ as in \cref{8b:sec:selfdual},
   \item Invert the basis \eqref{8b:eq:sd-basis}: $\omega^\pm_j=\pm\dd x^{j4}+\tfrac12\eps_{jkl}\dd x^{kl}$,
         so $\dd x^{j4}=\tfrac12(\omega^+_j-\omega^-_j)$ and
         $\tfrac12\eps_{jkl}\dd x^{kl}=\tfrac12(\omega^+_j+\omega^-_j)$.
-  \item Collect.
+  \item Group the terms multiplying $\omega^+_j$ and $\omega^-_j$ separately. The electric term changes sign between the two groups.
 \end{explain}
 So $\dd^-a=\tfrac12\sum_j(B_j-E_j)\,\omega^-_j$, and the linearised
 self-duality equation is $\vect E=\vect B$ for the perturbation: three
@@ -9970,9 +9970,10 @@ operators we have met fit into a sequence:
   \Omega^2_-(M,\operatorname{ad}P)\longrightarrow0 .
   \label{8b:eq:def-complex}
 \end{equation}
-Reading from left to right: infinitesimal gauge transformations $f$;
-perturbations $a$ of the connection; perturbations of the ASD part of the
-curvature. It is a \newterm{complex}: two successive maps compose to zero,
+An infinitesimal gauge transformation $f$ changes the connection by
+$\dd_A f$. The middle space contains all perturbations $a$ of the connection.
+The second map takes such a perturbation to the resulting first-order change
+in the anti-self-dual part of the curvature. It is a \newterm{complex}: two successive maps compose to zero,
 \eqref{8b:eq:complex-property}. It is \newterm{elliptic}: at the level of
 symbols, the sequence is exact (\cref{8b:ex:symbol-exact}).
 \end{keyidea}
@@ -10230,7 +10231,7 @@ $\dd^-a$ along $\omega^-_l$ (\cref{8b:ex:dminus-EB}). So
 the zero modes of a flat-space instanton problem are the solutions of a
 quaternionic Cauchy--Riemann equation. The analogy with complex analysis is
 exact: $\partial_{\bar z}=\tfrac12(\partial_x+i\partial_y)$, and a function
-of $z$ is holomorphic iff it is killed by $\partial_{\bar z}$.
+of $z$ is holomorphic precisely when it is killed by $\partial_{\bar z}$.
 
 The Fueter operator is elliptic: its symbol $i(\xi_4+e_j\xi_j)$ is $i$ times
 a quaternion of length $|\xi|$, invertible for $\xi\ne0$. And it squares to
@@ -10932,7 +10933,7 @@ Hence
 \begin{explain}
   \item The two factors just computed.
   \item Keep degree $\le4$: $(-2)(-\tfrac1{12}p_1)=\tfrac16p_1$.
-  \item Collect.
+  \item The two coefficients of $p_1$ add to $-1/6$. Factor out $1/2$ from the terms of degree four.
 \end{explain}
 Integrating, $\int_Me=\chi(M)$ (Gauss--Bonnet) and $\int_M\tfrac13p_1=\tau(M)$
 (the Hirzebruch signature theorem, \cref{ch:index}). So the 4-form part
@@ -12413,7 +12414,7 @@ Count real parameters in the canonical form:
         each with three imaginary components. Finally divide by
         $\Or(k)$, of dimension $k(k-1)/2$ (it acts freely on non-degenerate data).
   \item $3k(k-1)/2+k(k-1)/2=2k(k-1)=2k^2-2k$.
-  \item Collect.
+  \item The quadratic terms cancel. The three linear terms contribute $4k+2k+2k=8k$.
 \end{explain}
 Quotienting by the framing $\Sp(1)$ removes $3$ more: $\dim\cM_k=8k-3$. The
 purely algebraic count agrees with the index theorem of
@@ -13093,7 +13094,7 @@ $\deg T\Sigma=\chi(\Sigma)=2-2p$ (Gauss--Bonnet or Poincar\'e--Hopf). So
 \begin{explain}
   \item Riemann--Roch for $L=T\Sigma$.
   \item $\deg T\Sigma=2-2p$.
-  \item Collect.
+  \item The constant terms add to three and the genus terms add to $-3p$.
 \end{explain}
 For $p\ge2$, $T\Sigma$ has negative degree, so it has no holomorphic sections:
 $h^0=0$ (no continuous symmetries), and $\dim_\C\cM_p=h^1=3p-3$, i.e.\ $6p-6$ real
@@ -13354,7 +13355,7 @@ appears.
   \item Donaldson: for $M$ simply connected with $q>0$, $\cM_1$ is a
         5-manifold with a collar end $\cong M\times(0,\eps)$ and $m$ cones on
         $\CP^2$, $m=\#\{\pm e:q(e,e)=1\}$. Cobordism and $\tau(\partial W)=0$ give
-        $r\le m$; algebra gives $m\le r$ with equality iff $q$ is diagonal.
+        $r\le m$; algebra gives $m\le r$ with equality precisely when $q$ is diagonal.
   \item Teichm\"uller analogy: the same $H^0/H^1/H^2$ bookkeeping, linear for
         Riemann surfaces ($\dim_\C\cM_p=3p-3$), non-linear for instantons.
   \item Atiyah--Jones: $\cA_k/\cG_0\simeq\Omega^3_kS^3$ with $\pi_i=\pi_{i+3}(S^3)$,
@@ -17174,22 +17175,27 @@ It is closed trivially (constant coefficients).
 \subsubsection{Three complex structures: the quaternions}
 
 \begin{workdef}[hyperkähler manifold]
-A Riemannian manifold $(M,g)$ is \newterm{hyperkähler} if it carries three complex
-structures \unpack{maps $I$ of each tangent space to itself with $I^2=-1$, like multiplication by $i$} $I,J,K$ satisfying the quaternion relations, Nash's (8.195),
+On a \newterm{hyperkähler} manifold $(M,g)$ each tangent space carries
+three complex structures $I,J,K$. Each acts like multiplication by $i$,
+and together they satisfy the quaternion relations of Nash's (8.195),
 \begin{equation}
   I^2=J^2=K^2=IJK=-1 ,
   \label{8c:eq:quaternion-rel}
 \end{equation}
-such that $g$ is Hermitian for each \unpack{$g(IX,IY)=g(X,Y)$, and likewise for $J$ and $K$}, and the three Kähler forms, Nash's (8.196),
+and the metric must be Hermitian for all three. Thus $g(IX,IY)=g(X,Y)$,
+with the same condition for $J$ and $K$. The three 2-forms of Nash's
+(8.196),
 \begin{equation}
   \omega_I(X,Y)=g(IX,Y),\qquad\omega_J(X,Y)=g(JX,Y),\qquad\omega_K(X,Y)=g(KX,Y)
   \label{8c:eq:three-forms}
 \end{equation}
-are all closed. \emph{How to test it:} exhibit the three 2-forms and check $\dd\omega=0$
-for each. (Equivalently: the holonomy group of $g$
-\unpack{the rotations of a tangent space produced by parallel transport around loops} lies in $\Sp(n)$
-\unpack{the length-preserving $n\times n$ quaternionic matrices, with $\dim M=4n$}, and such metrics
-are automatically Ricci-flat \unpack{$\mathrm{Ric}=0$, the vacuum Einstein equations}.)
+must all be closed. Once the
+quaternion relations and metric compatibility hold, one can test this by
+computing $\dd\omega$ for each form. Equivalently, in dimension $4n$ the
+holonomy of $g$ must lie in $\Sp(n)$: parallel transport around loops acts
+on a tangent space by length-preserving quaternionic matrices. Such a
+metric is Ricci-flat, $\mathrm{Ric}=0$, so it satisfies the vacuum Einstein
+equations.
 \end{workdef}
 
 From \eqref{8c:eq:quaternion-rel} follow the familiar rules $IJ=K=-JI$, $JK=I=-KJ$, $KI=J=-IK$. For
@@ -18265,12 +18271,14 @@ function satisfies the \newterm{Palais--Smale condition} (Palais and Smale's
 the point runs off to infinity. If you find one, the condition fails.
 \end{workdef}
 
-The theorem of Palais and Smale (the ``infinite-dimensional generalisation'' Nash
-cites) is: \emph{a smooth function on a complete Hilbert manifold that is bounded below
-and satisfies condition (C), whose critical points are non-degenerate with finite
-index, obeys the Morse inequalities.} The proof is the finite-dimensional one: the
-gradient flow deforms sublevel sets, and condition (C) is exactly what stops the
-flow from running off to infinity without reaching a critical point.
+The infinite-dimensional generalisation cited by Nash is the theorem
+of Palais and Smale. Let the manifold be a complete Hilbert manifold, and
+let the function be smooth, bounded below, and satisfy condition (C).
+\emph{If all its critical points are non-degenerate and have finite index,
+the Morse inequalities hold.} As in finite dimensions, the proof uses the
+gradient flow to deform sublevel sets. Condition (C) prevents a sequence
+of points along which the gradient tends to zero at bounded energy from
+escaping without a subsequence converging to a critical point.
 
 \begin{example}[Two ways to fail condition (C)]
 \label{8c:ex:ps-fail}
@@ -19012,7 +19020,7 @@ into traceless and central parts. Then
   \item Cauchy--Schwarz: $(\int|f|)^2\le\mathcal A_\Sigma\int|f|^2$.
   \item $\int\tr\Phi\,\mathrm{vol}=\int\tr F=-2\pi i d$.
 \end{explain}
-Equality holds iff $\Phi_0=0$ and $\tr\Phi$ is constant: the projectively flat connections,
+Equality holds precisely when $\Phi_0=0$ and $\tr\Phi$ is constant: the projectively flat connections,
 with $r=1$ summand in the key idea. This is the absolute minimum. Every other
 Yang--Mills connection (a genuine splitting with unequal slopes) has larger
 action; for example on a rank-2, degree-0 bundle the splitting into degrees
@@ -19593,7 +19601,7 @@ $x^1,x^2$ on the domain), and degree $N=\tfrac1{4\pi}\int\vect n\cdot(\partial_1
         $\partial_1\vect n\cdot(\vect n\times\partial_2\vect n)=\vect n\cdot(\partial_2\vect n\times\partial_1\vect n)=-\vect n\cdot(\partial_1\vect n\times\partial_2\vect n)$.
   \item Definition of $N$.
 \end{explain}
-So $E\ge4\pi|N|$, with equality iff $\partial_1\vect n=\mp\vect n\times\partial_2\vect n$: the Cauchy--Riemann equations for $\vect n$
+So $E\ge4\pi|N|$, with equality precisely when $\partial_1\vect n=\mp\vect n\times\partial_2\vect n$: the Cauchy--Riemann equations for $\vect n$
 viewed (by stereographic projection) as a function $w(z)$. Holomorphic maps (rational
 functions of degree $N$) and antiholomorphic maps are the absolute minima: the
 exact analogue of instantons and of BPS monopoles.

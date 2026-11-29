@@ -321,8 +321,9 @@ $M$ the pullback is a top-degree form on $U$, so it is a single function
 times $\dd u^1\wedge\dots\wedge\dd u^p$.
 
 \begin{workdef}[integral of a $p$-form]
-To integrate a $p$-form $\alpha$ over an oriented $p$-surface $S$
-\unpack{a surface on which one order of the coordinate directions has been declared positive}:
+Let $S$ be an oriented $p$-surface. Its orientation specifies which
+orderings of coordinate directions count as positive. We integrate a
+$p$-form $\alpha$ over $S$ in the following steps.
 \begin{enumerate}[nosep]
   \item Choose a parametrisation $\varphi:U\to S$ whose coordinate order
         $(u^1,\dots,u^p)$ agrees with the orientation of $S$.
@@ -501,10 +502,11 @@ we normalise instanton numbers in \cref{ch:instantons}.
 Every formula above needed an orientation. We now say what that is.
 
 \begin{workdef}[orientation]
-An \newterm{orientation} of an $n$-manifold $M$ is a choice of
-nowhere-vanishing $n$-form $\mathrm{vol}$
-\unpack{locally $h\,\dd x^1\wedge\dots\wedge\dd x^n$ with $h\neq0$ at every point}, where two choices that differ by a
-positive function count as the same. A chart $(x^1,\dots,x^n)$ is
+Choose a nowhere-vanishing $n$-form $\mathrm{vol}$ on an $n$-manifold
+$M$. In local coordinates it has the form $h\,\dd x^1\wedge\dots\wedge\dd x^n$
+with $h$ nonzero everywhere in the chart. This choice fixes an
+\newterm{orientation}. Multiplying the form by a positive function gives
+the same orientation. A chart $(x^1,\dots,x^n)$ is
 \emph{positively oriented} if $\dd x^1\wedge\dots\wedge\dd x^n=f\,\mathrm{vol}$
 with $f>0$. \emph{Operational test:} $M$ is orientable if you can cover it
 by charts whose pairwise Jacobians
@@ -2649,7 +2651,7 @@ working physicist's version of those five equations.
         $\dd\theta$, $\dd\phi$, $\dd\theta\wedge\dd\phi$. Fourier: cohomology
         is the zero mode $\dd$ cannot reach.
   \item $\chi=\sum(-1)^pb_p=V-E+F$, by rank--nullity; $\chi(\Sigma_g)=2-2g$.
-  \item de Rham: a closed form is exact iff all periods vanish.
+  \item de Rham: a closed form is exact precisely when all periods vanish.
   \item Hodge: one harmonic form per class; $b_p=\dim\Ker\Delta_p$ (zero modes
         count topology).
 \end{itemize}
@@ -4171,10 +4173,11 @@ Levi-Civita connection \drayref{(18.41)--(18.42)}. So
 \[
   K=\kappa_1\kappa_2=\det S .
 \]
-The Gaussian curvature, defined extrinsically as the product of the
-principal curvatures, depends only on the metric of the surface. An ant
-that can only measure lengths on the surface can determine $K$; it cannot
-determine $\kappa_1$ and $\kappa_2$ separately.
+The principal curvatures $\kappa_1$ and $\kappa_2$ describe how the
+surface bends in the surrounding space. Gauss's theorem says that their
+product $K$ depends only on the surface metric. An ant confined to the
+surface could therefore determine $K$ by measuring lengths, even though
+those measurements cannot determine the two principal curvatures separately.
 \end{keyidea}
 That is why a sheet of paper can be rolled into a cylinder ($\kappa_1\kappa_2=0$
 before and after) but not wrapped smoothly around a sphere without

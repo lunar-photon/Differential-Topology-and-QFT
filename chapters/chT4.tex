@@ -438,13 +438,14 @@ have variable coefficients and lower-order terms. What survives of Dirac's
 computation is the \emph{leading} part. We need a way to talk about it.
 
 \begin{workdef}[principal symbol]
-Let $P=\sum_{|\alpha|\le k}A^\alpha(x)\,\partial_\alpha$
-\unpack{$\alpha$ lists which partial derivatives are taken, and $|\alpha|$ counts them, so $\partial_\alpha=\partial_1\partial_1\partial_3$ has $|\alpha|=3$}
-be a differential
-operator of order $k$ acting on vector-valued functions, with matrix
-coefficients $A^\alpha$. Its \newterm{principal symbol} at the covector
-$\xi=\xi_\mu\dd x^\mu$ \unpack{one number $\xi_\mu$ per coordinate, playing the role of the wave vector $k_\mu$ of $e^{ik\cdot x}$} is obtained by keeping only the $k$-th order terms and
-replacing each $\partial_\mu$ by $i\xi_\mu$:
+Let $P=\sum_{|\alpha|\le k}A^\alpha(x)\,\partial_\alpha$ be an operator
+of order $k$ acting on vector-valued functions. The coefficients $A^\alpha$
+are matrices. The multi-index $\alpha$ specifies the derivatives in a term,
+and $|\alpha|$ counts them. For example, $\partial_1\partial_1\partial_3$
+has order three. Now choose a covector $\xi=\xi_\mu\dd x^\mu$. Its components
+play the role of the wave vector $k_\mu$ in $e^{ik\cdot x}$. To obtain the
+\newterm{principal symbol} at $\xi$, keep only terms of order $k$ and
+replace each $\partial_\mu$ by $i\xi_\mu$.
 \[
   \sigma_P(x,\xi) = \sum_{|\alpha|=k} A^\alpha(x)\,(i\xi)^\alpha .
 \]
@@ -3929,7 +3930,7 @@ concrete: \eqref{T4:eq:eps-cocycle} is the $w_2$ cocycle, \cref{T4:ex:spin-S1} a
         $T^2$: four; genus $g$: $2^{2g}$; $S^n$ ($n\ge2$): one.
   \item Over a 2-sphere the test is the parity of a winding number:
         $TS^2$ winds twice (spin), $T\CP^2|_{\CP^1}$ three times (not spin).
-        $\CP^n$ is spin iff $n$ is odd.
+        $\CP^n$ is spin precisely when $n$ is odd.
   \item The circle bounding a disc inherits the antiperiodic (NS) structure.
   \item The spinor bundle carries a Hermitian metric, Clifford multiplication
         by vectors, and (in even dimensions) a chiral splitting $S=S^+\oplus S^-$.
@@ -4086,7 +4087,7 @@ Try $\nabla=\dd+\Omega$ with an unknown matrix-valued 1-form $\Omega$. Then
         \eqref{T4:eq:omega-def}.
   \item The $\dd Y$ and $\dd\psi$ terms cancel; what is left is a commutator.
 \end{explain}
-So \eqref{T4:eq:clifford-leibniz} holds iff $[\Omega,\gamma_c]=\omega_{ac}\gamma_a$ for
+So \eqref{T4:eq:clifford-leibniz} holds precisely when $[\Omega,\gamma_c]=\omega_{ac}\gamma_a$ for
 every $c$: \emph{conjugation by $\Omega$ must rotate the gammas by the
 infinitesimal rotation $\omega$}. That is precisely the property
 \eqref{T4:eq:rho-star} of $\tfrac14A_{ab}\gamma_a\gamma_b$, with $A=\omega$ and $x=e_c$:
@@ -4942,12 +4943,13 @@ parts gives $\int\bar f(-\partial_a^2f)=\int|\partial f|^2\ge0$. For sections of
 with a connection there is a direct analogue.
 
 \begin{workdef}[connection Laplacian]
-Let $E\to M$ be a bundle with a Hermitian metric
-\unpack{an inner product $\langle\psi,\chi\rangle$ on the components at each point}
-and a metric connection $\nabla$
-\unpack{one that obeys $\partial_X\langle\psi,\chi\rangle=\langle\nabla_X\psi,\chi\rangle+\langle\psi,\nabla_X\chi\rangle$}
-(for us: spinors with the spin connection, or spinors tensored with a gauge
-bundle). The \newterm{connection Laplacian} (or \newterm{rough Laplacian}) is
+Let $E\to M$ be a bundle with a Hermitian inner product
+$\langle\psi,\chi\rangle$ on each fibre. A metric connection $\nabla$
+differentiates this inner product by the product rule,
+$\partial_X\langle\psi,\chi\rangle=\langle\nabla_X\psi,\chi\rangle+
+\langle\psi,\nabla_X\chi\rangle$. Our examples are the spin bundle with
+its spin connection and the spin bundle tensored with a gauge bundle.
+The \newterm{connection Laplacian} (or \newterm{rough Laplacian}) is
 the operator $\nabla^*\nabla$ defined by
 \[
   (\nabla^*\nabla\psi,\chi)=(\nabla\psi,\nabla\chi)\defeq\int_M\sum_a\langle\nabla_a\psi,\nabla_a\chi\rangle\,\mathrm{vol}
@@ -6567,7 +6569,7 @@ $\dd+\dd^*$ the zero modes turn out to be cohomology classes.
 A form $h$ on a closed manifold
 \unpack{compact and without boundary, so integration by parts produces no boundary terms}
 is \newterm{harmonic} if $\Delta h=0$ \unpack{$\Delta=\dd\dd^*+\dd^*\dd$, the Hodge Laplacian}. \emph{Test:}
-$h$ is harmonic iff it is both closed and coclosed,
+$h$ is harmonic precisely when it is both closed and coclosed,
 \[
   \Delta h=0\iff(\dd+\dd^*)h=0\iff\dd h=0\ \text{and}\ \dd^*h=0 .
 \]
@@ -7504,7 +7506,7 @@ so $\bar\partial^*(g\,\dd\bar z)=-2\partial_zg$. In the orthonormal basis ($g=h/
 \end{equation}
 \begin{explain}
   \item $\bar\partial f=\partial_{\bar z}f\,\dd\bar z=\sqrt2\,\partial_{\bar z}f\cdot(\dd\bar z/\sqrt2)$, and the $\bar\partial^*$ just computed.
-  \item Collect.
+  \item Collect the coefficients of $h$ in the first component and of $f$ in the second to obtain the off-diagonal matrix entries.
 \end{explain}
 Compare with our Dirac operator with $\gamma_1=\sigma_1$, $\gamma_2=\sigma_2$:
 $D=-i(\sigma_1\partial_x+\sigma_2\partial_y)=\bigl(\begin{smallmatrix}0&-2i\partial_z\\-2i\partial_{\bar z}&0\end{smallmatrix}\bigr)$. With the constant unitary $U=\mathrm{diag}(1,i)$,
@@ -7606,7 +7608,7 @@ On a K\"ahler manifold of complex dimension $m$,
 \end{equation}
 and under this isomorphism $D$ is the Dolbeault--Dirac operator $\sqrt2(\bar\partial+\bar\partial^*)$ acting on
 $(0,q)$-forms with values in $K^{1/2}$. \emph{Spin structures are the same thing as holomorphic
-square roots $K^{1/2}$ of $K$}; one exists iff $c_1(K)$ is even, which is $w_2=0$ for a complex
+square roots $K^{1/2}$ of $K$}; one exists precisely when $c_1(K)$ is even, which is $w_2=0$ for a complex
 manifold. Harmonic spinors of positive chirality are holomorphic sections of $K^{1/2}$ (in real
 dimension two; in general, $\bar\partial$-cohomology of $K^{1/2}$).
 \end{keyidea}

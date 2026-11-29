@@ -99,12 +99,13 @@ $\epsilon>0$ there is a $\delta>0$ with $|y-x|<\delta\Rightarrow
 around it that is still inside $U$. Then:
 
 \begin{workdef}[continuous map]
-A map $f:X\to Y$ is \newterm{continuous} if the preimage $f^{-1}(V)$
-\unpack{the set of all points of $X$ that $f$ sends into $V$} of every
-open set $V\subset Y$ is open in $X$. \emph{Operational test in practice:} if
-$X$ and $Y$ sit inside Euclidean spaces and $f$ is given by formulas, check
-that small changes in the input produce small changes in the output (no jumps,
-no tearing). Compositions of continuous maps are continuous; polynomials,
+To test a map $f:X\to Y$ for continuity, start with an open set $V$ in
+the target. Its preimage $f^{-1}(V)$ consists of all the points of $X$
+that $f$ sends into $V$. The map is \newterm{continuous} if this preimage
+is open in $X$ for every open $V\subset Y$. For maps given by formulas
+between subsets of Euclidean spaces, this means that we can keep the output
+as close as we wish to its value at a point by keeping the input sufficiently
+close to that point. Compositions of continuous maps are continuous; polynomials,
 $\sin$, $\exp$, $\sqrt{\;}$ on its domain, and quotients with nonvanishing
 denominators are continuous.
 \end{workdef}
@@ -1118,7 +1119,7 @@ of maps from $X$ to $Y$ is written
 \end{equation}
 The class of a map $\alpha$ is written $[\alpha]$. \emph{Physics reading:}
 $[X,Y]$ is the set of \emph{topological sectors} of field configurations
-$X\to Y$: two configurations are in the same sector iff one can be
+$X\to Y$: two configurations are in the same sector precisely when one can be
 continuously deformed into the other.
 \end{workdef}
 
@@ -2179,7 +2180,7 @@ such loops,
   \pi_1(X) \defeq [S^1,X]_0 .
   \label{1a:eq:pi1}
 \end{equation}
-Two loops define the same element iff one can be deformed into the other
+Two loops define the same element precisely when one can be deformed into the other
 through loops at $x_0$, keeping the base point pinned at all times.
 \emph{Operational test:} to show $[\alpha]=[\beta]$, write down
 $F(s,t)$ with $F(0,t)=\alpha(t)$, $F(1,t)=\beta(t)$ and $F(s,0)=F(s,1)=x_0$;
@@ -2545,7 +2546,7 @@ Let $\alpha_n(t)=e^{2\pi i n t}$, $n\in\Z$. Then
 \begin{explain}
   \item Formula \eqref{1a:eq:winding-integral} with
         $\dot\alpha_n=2\pi i n\,e^{2\pi i n t}$.
-  \item Cancel.
+  \item The exponential in the derivative cancels the one in the denominator. The factor $2\pi i$ cancels the normalisation, leaving the constant $n$.
 \end{explain}
 Equivalently, the lift is $\tilde\theta(t)=2\pi n t$, which climbs $n$ storeys.
 For $n<0$ the loop runs clockwise.
@@ -3892,7 +3893,8 @@ same number seen by a counter, by an integrator, and by a topologist.
           \deg f = \sum_{x\in f^{-1}(y)} \sgn\det(\dd f_x) .
           \label{1a:eq:degree-count}
         \end{equation}
-        \unpack{each preimage counts $+1$ if $f$ keeps orientation near it, $-1$ if it reverses it}
+        Each preimage contributes $+1$ if the map preserves orientation there
+        and $-1$ if it reverses orientation.
   \item \emph{Integrating.} Let $\omega$ be any $n$-form
         \unpack{an integrand $\rho(y)\,\dd y^1\cdots\dd y^n$ in local coordinates} on the target with
         $\int_{S^n}\omega=1$ (for instance the normalised volume form). Then
@@ -8047,7 +8049,7 @@ because Nash uses them freely later: Poincar\'e duality in the definition of the
   \item de Rham: forms and $\dd$. Homology: chains and $\bdry$, computed by integer boundary matrices
         (torus: $\bdry_2=(1,1,-1)^T$ twice, $\bdry_1=0$). Cochains: transpose. Torsion ($\RP^2$) sits in
         $H_1$ but in $H^2$.
-  \item de Rham's theorem: $\Hdr p(X)\homeo H^p(X;\R)$; a closed form is exact iff all periods vanish.
+  \item de Rham's theorem: $\Hdr p(X)\homeo H^p(X;\R)$; a closed form is exact precisely when all periods vanish.
   \item Mayer--Vietoris glues: it gives $H^*(S^n)$ in three lines, and its connecting map is the
         monopole's patching.
   \item Cup product $=$ wedge; Poincar\'e duality $b_p=b_{n-p}$ and intersection numbers; K\"unneth
@@ -10275,7 +10277,7 @@ $\le k$ is the \newterm{$k$-skeleton} $M^{(k)}$. We build the section one skelet
         path in $F$ joining them. Possible for every edge if $F$ is path-connected, $\pi_0(F)=0$.
   \item \emph{$k$-cells.} Over each cell $e^k$ the bundle is trivial ($e^k$ is contractible), so a section over $e^k$ is a
         map $e^k\to F$. The section is already defined on the boundary $\bdry e^k\homeo S^{k-1}$. That boundary map
-        $S^{k-1}\to F$ extends over the disc iff it is null-homotopic, that is, iff its class in $\pi_{k-1}(F)$ vanishes.
+        $S^{k-1}\to F$ extends over the disc precisely when it is null-homotopic. Equivalently, its class in $\pi_{k-1}(F)$ vanishes.
 \end{itemize}
 
 \begin{workdef}[obstruction cocycle and obstruction class]
@@ -10304,7 +10306,7 @@ Two facts make this practical.
         (\cref{1b:sec:classifying}).
   \item \emph{Counting answers.} Two sections that agree on the $(n-1)$-skeleton differ on each $n$-cell by an element of
         $\pi_n(F)$ (glue the two discs along their common boundary to get an $n$-sphere in $F$). This \newterm{difference
-        cochain} is an $n$-cochain with values in $\pi_n(F)$, and the two sections are homotopic iff its class in
+        cochain} is an $n$-cochain with values in $\pi_n(F)$, and the two sections are homotopic precisely when its class in
         $H^n(M;\pi_n(F))$ vanishes. When $F$ has a single homotopy group $\pi_n(F)$, that is when $F=K(\pi,n)$
         (\cref{1b:sec:KGn}), homotopy classes of lifts, if there are any, are counted exactly by $H^n(M;\pi_n(F))$
         \nashref{p.~21, (1.66)}.
@@ -10746,11 +10748,13 @@ The table (oriented counts) shows how odd dimension $4$ is. For $S^4$ nobody kno
 that is the \emph{smooth $4$-dimensional Poincar\'e conjecture}, still open. For $\R^4$ there are uncountably many
 (\cref{1b:sec:exoticR4}). In every other dimension $\R^n$ has exactly one.
 
-Finally, PL and DIFF agree in low dimension: by the work of Kirby--Siebenmann and Kuiper cited by Nash
-\nashref{p.~23}, and in fact because $\pi_k(PL/\Or)=0$ for all $k\le6$, a PL manifold of dimension $\le6$ has a unique
-smooth structure. (Nash states the bijection for $\dim M\le3$; it holds in dimension $4$ too, by Cerf's theorem, which
-is why Nash says a PL $4$-manifold has a unique smooth structure.) So in dimension $4$ the only gap is between TOP and
-PL$=$DIFF, and that is where we now go.
+A PL manifold of dimension $\le6$ has a unique smooth structure.
+Nash cites the work of Kirby--Siebenmann and Kuiper \nashref{p.~23}.
+In terms of obstruction groups, the reason is that $\pi_k(PL/\Or)=0$
+for all $k\le6$. Nash states the bijection between PL and smooth structures
+for $\dim M\le3$. In dimension four he also notes that a PL structure
+determines a unique smooth structure, by Cerf's theorem. The distinction
+that remains in dimension four is therefore between TOP and PL$=$DIFF.
 
 \begin{nashsays}[pp.~19--23, (1.59)--(1.71)]
 Nash introduces $TOP_n$, $PL_n$, $DIFF_n$ and their direct limits in half a page (1.59), and the classifying spaces and
@@ -11094,7 +11098,7 @@ If $M$ is a closed, smooth, simply connected $4$-manifold with even intersection
 
 For simply connected $M$, ``$q$ even'' is the same as ``$M$ is spin'' ($w_2=0$, \cref{1b:ex:obsspin}). Indeed Wu's formula
 says $w_2\cup x=x\cup x$ mod $2$ for every $x\in H^2(M;\Z_2)$, so $w_2$ is the mod-$2$ reduction of a characteristic
-vector, and it vanishes iff $0$ is characteristic, i.e.\ iff $q$ is even. The purely algebraic bound
+vector, and it vanishes precisely when $0$ is characteristic. This is the condition that $q$ be even. The purely algebraic bound
 \eqref{1b:eq:vanderblij} gives $8\mid\sigma$; smoothness buys one more factor of $2$. There is a beautiful physicist's
 explanation, through the index of the Dirac operator.
 

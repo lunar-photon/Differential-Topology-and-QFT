@@ -193,11 +193,12 @@ described by the same kind of Hamiltonian with new couplings $(K',h')$.}
 \end{figure}
 
 \begin{workdef}[RG transformation]
-The \newterm{couplings} $\{K_1,K_2,\dots\}$
-\unpack{the numbers in the Boltzmann weight: nearest-neighbour coupling, four-spin coupling, field}
-specify a statistical system. An \newterm{RG transformation} $R_b$
-\unpack{one step of zooming out by a factor $b$} is the rule
-$\{K_i\}\mapsto\{K'_i\}$ obtained by
+The \newterm{couplings} $\{K_1,K_2,\dots\}$ specify the Boltzmann weight
+of a statistical system. They include, for example, the strength of a
+nearest-neighbour interaction, a four-spin interaction and an external field.
+An \newterm{RG transformation} $R_b$ describes the system at a length
+scale larger by a factor of $b$. We obtain the new couplings
+$\{K_i\}\mapsto\{K'_i\}$ by
 \begin{enumerate}[nosep]
   \item summing the Boltzmann weight over the degrees of freedom on length
         scales between $a$ and $ba$ \unpack{the spins inside each block of \cref{T5:fig:block}},
@@ -579,11 +580,12 @@ A general Wilsonian action \unpack{the action that reproduces all physics below 
 \[
   S_\Lambda[\varphi] = \sum_i g_i(\Lambda)\int\dd^dx\;\mathcal O_i(x).
 \]
-The \newterm{theory space} \unpack{one axis for each coupling $g_i$, so one point for each possible action}
-is the space of coupling vectors $\{g_i\}$. Lowering the cutoff moves the
-point. The \newterm{RG flow} \unpack{an arrow at every point saying where it moves as we zoom out}
-is this vector field. We parametrise it by the \newterm{RG time}
-\unpack{the number of $e$-folds by which we have zoomed out}
+The couplings $\{g_i\}$ are coordinates on \newterm{theory space}.
+Each axis corresponds to one coupling and each point specifies an action.
+Lowering the cutoff changes the couplings and traces a path through this
+space. The \newterm{RG flow} assigns to each point the vector tangent to
+that path. We parametrise the path by the \newterm{RG time}, which increases
+by one each time the cutoff falls by a factor of $e$. In these coordinates,
 \begin{equation}
   t = \ln\frac{\Lambda_0}{\Lambda},\qquad
   \frac{\dd\hat g_i}{\dd t} = \beta_i(\hat g) ,
@@ -3370,8 +3372,11 @@ Renormalised correlators obey
      +n\,\gamma(\lambda)\Bigr]G^{(n)}(x_1,\dots,x_n;\mu,\lambda)=0 .
   \label{T5:eq:cs}
 \end{equation}
-A change of the arbitrary scale $\mu$ is compensated by a change of the
-coupling (rate $\beta$) and of the normalisation of each field (rate $\gamma$).
+As the arbitrary scale $\mu$ varies, the coupling changes at rate
+$\beta$ and the normalisation of each field changes at rate $\gamma$.
+There are $n$ field insertions, which accounts for the factor $n$ in the
+last term. Together these changes compensate for the explicit dependence
+of the correlator on $\mu$.
 \end{keyidea}
 
 What does \eqref{T5:eq:cs} say physically? Combine it with dimensional
@@ -6565,9 +6570,10 @@ Chern--Simons level shift & $\eta(A)=\eta(0)+8h^\vee\mathrm{CS}(A)+$ integer, so
 Two uses deserve a sentence each. In \cref{ch:morse} the RG reappears as a
 gradient flow: in two dimensions $\beta^i=-\mathsf G^{ij}\partial_j(C/6\pi^2)$, and the
 Morse index of $C$ at a fixed point is its number of relevant operators
-(\cref{11rg:subsec:gradient}). In \cref{ch:tqft} a gapped phase is described
-at long distances by a topological theory; Chern--Simons theory is the
-infrared end of three-dimensional Yang--Mills with a Chern--Simons term (the
-Yang--Mills coupling $1/g^2$ has negative mass dimension there, so it is
-irrelevant), and the famous shift of the level $k\to k+2$ for $\SU(2)$ is a
-one-loop renormalisation of a quantised coupling (\cref{T5:subsec:cs-shift}).
+(\cref{11rg:subsec:gradient}). In \cref{ch:tqft} a topological theory describes the long-distance
+behaviour of a gapped phase. Three-dimensional Yang--Mills theory with a
+Chern--Simons term gives an example. The coefficient $1/g^2$ of the
+Yang--Mills term has negative mass dimension, making that term irrelevant
+at long distances. The infrared theory is therefore Chern--Simons theory.
+For $\SU(2)$, the level shift $k\to k+2$ is the one-loop renormalisation
+of its quantised coupling (\cref{T5:subsec:cs-shift}).

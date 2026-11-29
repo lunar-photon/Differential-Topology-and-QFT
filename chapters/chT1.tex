@@ -127,13 +127,14 @@ single patch can see.
 \subsection{Charts: coordinate patches}
 
 \begin{workdef}[chart, or coordinate patch]
-A \newterm{chart} on a space $M$ is an open region $U\subset M$ \unpack{with each of its points, $U$ also contains all sufficiently nearby points of $M$} together with
-$n$ functions $x^1,\dots,x^n$ on $U$ that label the points of $U$ one-to-one
-and continuously by points of an open region of $\R^n$. We write
-$\varphi:U\to\R^n$, $\varphi(p)=(x^1(p),\dots,x^n(p))$.
-\emph{Operational test:} nearby points get nearby labels, distinct points get
-distinct labels, and every label near a used label is also used (the image
-is open).
+Choose an open region $U\subset M$, so that each point of $U$ has a
+neighbourhood contained in $U$. A \newterm{chart} assigns coordinates
+$x^1,\dots,x^n$ to the points of this region. The coordinate map is
+$\varphi:U\to\R^n$, $\varphi(p)=(x^1(p),\dots,x^n(p))$. It is a
+continuous bijection onto an open region of $\R^n$ and has a continuous
+inverse. Thus distinct points have distinct labels, nearby points have
+nearby labels, and nearby labels represent nearby points. The open image
+ensures that all labels sufficiently close to a used label are also used.
 \end{workdef}
 
 The last condition is the one people forget. The usual polar angle
@@ -380,7 +381,9 @@ The inverse map is also useful:
 \[
   x=\frac{2u}{1+u^2},\qquad y=\frac{u^2-1}{u^2+1},
 \]
-which one checks by substituting into $x^2+y^2$ and into $x/(1-y)$.
+where substitution gives $x^2+y^2=1$, so the point lies on the circle.
+It also gives $1-y=2/(1+u^2)$, so the chart assigns this point its original
+coordinate $x/(1-y)=u$.
 This is the rational parametrisation of the circle behind the ``$t=\tan(\theta/2)$''
 substitution of integral calculus.
 \end{example}
@@ -1079,12 +1082,13 @@ $\dd\vec r=\dd r\,\hat r+r\,\dd\phi\,\hat\phi$ \drayref{(13.68)}.
 \end{example}
 
 \begin{pitfall}[Is $\dd x$ small or not?]
-In calculus $\dd x$ is ``an infinitesimal change''. Here $\dd x$ is a linear
-map with $\dd x(\partial_x)=1$, not small at all. Both are right \drayref{\S13.9}:
-the 1-form lives at a single point (as zoomed-in as one can get), and at that
-point it behaves like a unit object. A line integral $\int_\gamma\alpha$
-feeds the 1-form the velocity $\dot\gamma$ and multiplies by $\dd t$; the
-smallness lives in $\dd t$.
+In elementary calculus $\dd x$ denotes an infinitesimal change in the
+coordinate. As a 1-form at a point, $\dd x$ is a linear map normalised by
+$\dd x(\partial_x)=1$. A line integral shows how the two descriptions fit
+together \drayref{\S13.9}. To integrate $\alpha$ along $\gamma$, we evaluate
+it on the velocity $\dot\gamma$ and multiply by the parameter differential
+$\dd t$. In particular, $\dd x(\dot\gamma)$ is the rate of change of the
+coordinate, and $\dd x(\dot\gamma)\,\dd t$ is its differential along the curve.
 \end{pitfall}
 
 \begin{nashsays}[p.~15 and p.~40]
@@ -3752,9 +3756,9 @@ it makes sense without any metric at all. The other pair needs $\hodge_3$
 (to make the flux $\hodge_3 E$ from the 1-form $E$, and the 1-form $B$ from
 the flux $\mathcal B$). In a material these two stars are replaced by the
 constitutive relations $\vec D=\epsilon\vec E$ and $\vec H=\vec B/\mu$.
-In four dimensions this separation becomes the cleanest statement in the
-subject: $\dd F=0$ is metric-free; $\dd\hodge F=\hodge J$ is where the
-metric lives.
+The same distinction holds in four dimensions. The equation $\dd F=0$
+requires no metric. The equation $\dd\hodge F=\hodge J$ uses the metric
+through the Hodge star.
 \end{keyidea}
 
 \subsection{Splitting space-time forms into space and time}
@@ -6006,7 +6010,7 @@ Write $f=u+\mathrm iv$. Then
   \item Multiply out; $\mathrm i^2=-1$ turns $\mathrm i\partial_y(\mathrm iv)$ into $-v_y$.
 \end{explain}
 So $\bar\partial f=0$ is exactly the pair of Cauchy--Riemann equations
-$u_x=v_y$, $u_y=-v_x$: \emph{$f$ is holomorphic iff it does not depend on
+$u_x=v_y$, $u_y=-v_x$: \emph{$f$ is holomorphic precisely when it does not depend on
 $\bar z$}. For holomorphic $f$, $\dd f=f'(z)\,\dd z$, and $\partial_zf$ is
 the complex derivative $f'$. This is Nash's remark after (3.25): ``the
 familiar Cauchy--Riemann equations for a holomorphic function $f$ are, of
@@ -6400,7 +6404,8 @@ function that tends to zero at infinity is bounded, hence constant
 
 \emph{Holomorphic vector fields on $\CP^1$.} Now take $v(z)\,\partial_z$ with
 $v$ entire. In the south chart it is $-w^2v(1/w)\,\partial_w$, which is
-regular at $w=0$ iff $v(z)=O(z^2)$ at infinity, i.e.\ iff $v$ is a polynomial
+regular at $w=0$ precisely when $v(z)=O(z^2)$ at infinity. Since $v$
+is entire, this growth condition is equivalent to $v$ being a polynomial
 of degree at most $2$:
 \[
   v(z)\,\partial_z\in\operatorname{span}_\C\{\partial_z,\ z\,\partial_z,\ z^2\partial_z\}.
@@ -6468,8 +6473,8 @@ $\delta\mu=2\partial_{\bar z}V^z$ (5.72); as he says, the factor 2 is not
 significant. Two conclusions:
 \begin{itemize}
   \item $V$ is a conformal Killing vector ($\Lie_Vg\propto g$) iff
-        $\partial_{\bar z}V^z=0$, i.e.\ iff $V^z\partial_z$ is a
-        \emph{holomorphic} vector field. On the plane there are infinitely
+        $\partial_{\bar z}V^z=0$. This is exactly the condition for
+        $V^z\partial_z$ to be a \emph{holomorphic} vector field. On the plane there are infinitely
         many ($V^z=z^n$ for all $n\geq0$; with the poles allowed at $0$ these
         generate the Witt algebra of conformal field theory, \cref{ch:cft}).
         On $\CP^1$ there are three and on $T^2$ one

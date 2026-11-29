@@ -159,9 +159,9 @@ The one tool behind everything in this chapter is the Fourier transform. We
 recall it now and fix conventions.
 
 \begin{workdef}[Fourier transform]
-For a function $u(x)$ on $\R^n$ that decays fast enough
-\unpack{fast enough for the integral below to converge, e.g.\ $\int\abs u\,\dd^nx<\infty$}, its \newterm{Fourier
-transform} is
+Let $u(x)$ be a function on $\R^n$ for which the integral below converges.
+For example, absolute integrability, $\int\abs u\,\dd^nx<\infty$, suffices.
+Its \newterm{Fourier transform} is
 \begin{equation}
   \hat u(p) \;=\; \mathcal F(u)(p) \;=\; \frac{1}{(2\pi)^{n/2}}\int_{\R^n}
   e^{-ip\cdot x}\,u(x)\,\dd^n x ,
@@ -1424,13 +1424,17 @@ The zero set of the principal symbol has a direct meaning in position space, and
 explains the word ``characteristic'' that we have been using.
 
 \begin{workdef}[characteristic covector and hypersurface]
-A nonzero covector \unpack{a list of $n$ numbers, like a momentum $p$ or a gradient $\partial_i\varphi$} $\xi=(\xi_1,\dots,\xi_n)$ at a point $x$ is
-\newterm{characteristic} for $L$ if the principal symbol
-\unpack{the second-order part only, $\sigma_2(L)(x,\xi)=\sum_{ij}a_{ij}(x)\xi_i\xi_j$} vanishes on it,
-$\sigma_2(L)(x,\xi)=0$. A hypersurface \unpack{a surface of dimension $n-1$ in $\R^n$} $S=\{\varphi(x)=0\}$ is a
-\newterm{characteristic surface} if its normal covector
-$\dd\varphi=(\partial_1\varphi,\dots,\partial_n\varphi)$ is characteristic at every point of
-$S$. \emph{Test for ellipticity:} $L$ is elliptic exactly when it has \emph{no real
+At a point $x$, choose a nonzero covector $\xi=(\xi_1,\dots,\xi_n)$.
+Its components are like those of a momentum or of the differential of a
+function. To decide whether $\xi$ is \newterm{characteristic} for $L$,
+evaluate the principal symbol on it. For a second-order operator only
+the terms $\sigma_2(L)(x,\xi)=\sum_{ij}a_{ij}(x)\xi_i\xi_j$ enter.
+The covector is characteristic exactly when this sum vanishes.
+
+A hypersurface $S=\{\varphi(x)=0\}$ has dimension $n-1$ in $\R^n$.
+At each point of $S$, apply the same test to its normal covector
+$\dd\varphi=(\partial_1\varphi,\dots,\partial_n\varphi)$. If the symbol
+vanishes at every such normal, $S$ is a \newterm{characteristic surface}. \emph{Test for ellipticity:} $L$ is elliptic exactly when it has \emph{no real
 characteristic covectors}, hence no characteristic surfaces.
 \end{workdef}
 
@@ -5323,7 +5327,7 @@ property). This is one reason Nash now turns to analysis.
 $\dd\theta^2$. On functions $\Delta_0 f=-f''$, and on 1-forms
 $\Delta_1(f\,\dd\theta)=-f''\,\dd\theta$. Expanding
 $f=\sum_{n\in\Z}c_ne^{in\theta}$ gives
-$\Delta_0 f=\sum_n n^2c_ne^{in\theta}$, which vanishes iff only $c_0\neq0$. So
+$\Delta_0 f=\sum_n n^2c_ne^{in\theta}$, which vanishes precisely when all the coefficients with $n\ne0$ vanish. The constant coefficient $c_0$ is unrestricted. So
 $\Ker\Delta_0=\{\text{constants}\}$ and $\Ker\Delta_1=\{c\,\dd\theta\}$:
 $b_0=b_1=1$.
 
@@ -6260,10 +6264,12 @@ The symbol of $PQ$ is
   \partial_\xi^\gamma\sigma_P(x,\xi)\;D_x^\gamma\sigma_Q(x,\xi),
   \qquad D_x=-i\partial_x .
 \end{equation}
-For differential $P$ the sum is finite and exact. For general
-$P\in S^m$, $Q\in S^{m'}$ it is an asymptotic series: the $\gamma$-th term is
-in $S^{m+m'-\abs\gamma}$ (each $\partial_\xi$ lowers the order by one and
-$D_x$ does not raise it), and truncating after $\abs\gamma<N$ leaves an
+If $P$ is a differential operator, its symbol is a polynomial in
+$\xi$. After finitely many derivatives with respect to $\xi$ the terms
+vanish, so the finite sum is exact. For general $P\in S^m$ and
+$Q\in S^{m'}$ the series is asymptotic. Each $\partial_\xi$ lowers the
+order by one, while $D_x$ does not raise it. The term indexed by $\gamma$
+therefore belongs to $S^{m+m'-\abs\gamma}$, and truncating after $\abs\gamma<N$ leaves an
 error in $S^{m+m'-N}$. In particular $PQ$ has order $m+m'$ and
 \begin{equation}\label{2b:eq:principal-mult}
   \sigma_{m+m'}(PQ)=\sigma_m(P)\,\sigma_{m'}(Q).
@@ -6357,7 +6363,7 @@ $\int u^\dagger v$ for vector-valued functions), the formal adjoint $P^*$ has sy
   \qquad\text{so}\qquad \sigma_m(P^*)=\sigma_m(P)^\dagger ,
 \end{equation}
 which is Nash's (2.47). The principal symbol of the adjoint is the
-conjugate-transpose matrix, so \emph{$P$ is elliptic iff $P^*$ is elliptic}.
+conjugate-transpose matrix, so \emph{$P$ is elliptic precisely when $P^*$ is elliptic}.
 This small fact will give us finite cokernels.
 
 \begin{example}[Adjoint of a first-order operator]
@@ -8205,7 +8211,7 @@ On $S^1$, for $u=\sum c_ne^{in\theta}\in H^1(S^1)$,
 Since the Fourier series converges absolutely and uniformly, its sum is
 continuous. On the torus $T^n$ the same argument needs
 $\sum_{k\in\Z^n}(1+\abs k^2)^{-s}<\infty$, which (comparing the lattice sum with the
-integral \eqref{2b:eq:power-counting}) holds iff $2s>n$. On $T^2$, $H^1$ is \emph{not}
+integral \eqref{2b:eq:power-counting}) holds precisely when $2s>n$. On $T^2$, $H^1$ is \emph{not}
 enough for continuity: $\sum_{k\in\Z^2}(1+\abs k^2)^{-1}$ diverges logarithmically,
 like $\int\rho\,\dd\rho/\rho^2$. The next example shows the divergence is real.
 \end{example}
@@ -9425,7 +9431,7 @@ boxes add a uniform ``neutralising background'' $-Q/\mathrm{Vol}$, and why the G
 a compact manifold solves $\Delta G=\delta-1/\mathrm{Vol}$ rather than $\Delta G=\delta$.
 
 \emph{On the circle, explicitly.} Solve $-u''=\cos\theta+b$. In modes, $n^2c_n(u)=c_n(f)$. For $n=\pm1$:
-$c_{\pm1}(u)=\frac12$; for $n=0$: $0=b$. So a solution exists iff $b=0$, and then
+$c_{\pm1}(u)=\frac12$; for $n=0$: $0=b$. So a solution exists precisely when $b=0$, and then
 $u=\cos\theta+c$ with $c$ arbitrary.
 \end{example}
 
@@ -9654,7 +9660,7 @@ $\chi(2\pi)=2\pi\bar a-2\pi\bar a=0$. For any $v$,
   \item $\chi'=a-\bar a$.
 \end{explain}
 So $D+a(\theta)=e^{-i\chi}(D+\bar a)e^{i\chi}$: conjugate to the constant case. The spectrum is $n+\bar a$,
-and a zero mode exists iff the holonomy $e^{-2\pi i\bar a}$ is $1$. Only the gauge-invariant
+and a zero mode exists precisely when the holonomy $e^{-2\pi i\bar a}$ is $1$. Only the gauge-invariant
 flux $\bar a$ matters, as it must.
 \end{example}
 
@@ -9836,7 +9842,7 @@ genus $g$ (here $g=1$), which we meet in \cref{ch:alggeom}.
 
 \emph{Twisting.} For a constant $c\in\C$ (a flat connection on the trivial line bundle), $\bar\partial+c$
 multiplies $e_k$ by $\frac i2(k_1+ik_2)+c$, so it has a zero mode iff
-$c=-\frac i2(k_1+ik_2)=\frac12(k_2-ik_1)$ for some $k\in\Z^2$, i.e.\ iff $c$ lies on the lattice $\frac12(\Z+i\Z)$. Off
+$c=-\frac i2(k_1+ik_2)=\frac12(k_2-ik_1)$ for some $k\in\Z^2$. The allowed values of $c$ therefore form the lattice $\frac12(\Z+i\Z)$. Off
 the lattice there are no zero modes of either $\bar\partial+c$ or its adjoint; on it, one of each.
 The index is $0$ throughout, as it must be since $c$ is a compact (order $0<1$) perturbation.
 \end{example}

@@ -153,10 +153,9 @@ parameters, rescaling lengths must map the theory to itself, provided each
 field is rescaled by the appropriate power of $\lambda$.
 
 \begin{workdef}[scaling dimension]
-A local field $A(x)$ has \newterm{scaling dimension} $d_A$ (also written
-$\Delta_A$) if the unitary operator $U(\lambda)$ implementing dilations
-\unpack{the operator on the space of states that carries out $x\mapsto\lambda x$}
-acts as
+Let $U(\lambda)$ be the unitary operator on the space of states that
+implements the dilation $x\mapsto\lambda x$. A local field $A(x)$ has
+\newterm{scaling dimension} $d_A$ (also written $\Delta_A$) if it obeys
 \begin{equation}
   U(\lambda)\,A(x)\,U(\lambda)^{-1} = \lambda^{d_A}\,A(\lambda x).
   \label{11a:eq:scaling-dim}
@@ -1088,17 +1087,17 @@ the geometry, and the whole effect was just a change of coordinates. That is
 precisely the conformal case.
 
 \begin{workdef}[Weyl rescaling, and when it is conformal]\label{11a:weyl:def:weyl}
-A \newterm{Weyl rescaling} is the replacement $g_{\mu\nu}(x)\mapsto\Omega(x)^2
-g_{\mu\nu}(x)$ with $\Omega>0$
-\unpack{every point stays where it is, and a short step $\dd x$ at $x$ that
-used to measure $\ell$ now measures $\Omega(x)\,\ell$},
-made together with $\phi(x)\mapsto\Omega(x)^{-\Delta}\phi(x)$ for each field
-of scaling dimension $\Delta$
-\unpack{a field that carries $\Delta$ powers of inverse length is re-expressed
-in the new local unit of length}.
-It is \newterm{conformal} when $\Omega^2g$ is \newterm{diffeomorphic} to $g$
-\unpack{some smooth relabelling of the points, $x\mapsto x'=f(x)$, makes the
-new rulers read exactly like the old ones}, that is, when
+A \newterm{Weyl rescaling} leaves each point $x$ fixed and replaces
+$g_{\mu\nu}(x)$ by $\Omega(x)^2g_{\mu\nu}(x)$, where $\Omega>0$. A short
+step $\dd x$ of length $\ell$ at that point now has length $\Omega(x)\ell$.
+A field of scaling dimension $\Delta$ carries $\Delta$ inverse powers of
+length, so in the new local units $\phi(x)$ becomes
+$\Omega(x)^{-\Delta}\phi(x)$.
+
+When can a change of coordinates produce the same rescaling? It can do
+so when $\Omega^2g$ is \newterm{diffeomorphic} to $g$. This makes the
+rescaling \newterm{conformal}: there must be a smooth relabelling
+$x'=f(x)$ whose pullback metric satisfies
 \begin{equation}
   (f^*g)_{\mu\nu}(x)\defeq g_{\rho\sigma}\bigl(f(x)\bigr)\,
   \frac{\partial f^\rho}{\partial x^\mu}\frac{\partial f^\sigma}{\partial x^\nu}
@@ -6751,8 +6750,12 @@ Two facts make \eqref{11a:eq:kac} plausible without the full proof.
 \emph{Degree.} For large $h$, the diagonal entry for $L_{-I}\ket h$ with $k$
 factors grows like $h^k$ and dominates its row, so $\det M^{(N)}$ is a
 polynomial in $h$ of degree $\sum_{I\vdash N}k(I)$ (the total number of parts
-in all partitions of $N$). One checks that this equals $\sum_{rs\le N}p(N-rs)$,
-the degree of the right-hand side. \emph{Zeros.} Each zero $h_{r,s}$ comes
+in all partitions of $N$). To count those parts, fix a part size $r$. A partition
+containing $r$ at least $s$ times corresponds to a partition of $N-rs$:
+remove $s$ copies of $r$, or insert them to reverse the construction. A
+partition containing $r$ exactly $k$ times is thus counted once for each
+$s=1,\dots,k$. Summing over $r$ and $s$ counts every part once and gives
+$\sum_{rs\le N}p(N-rs)$, the degree of the right-hand side. \emph{Zeros.} Each zero $h_{r,s}$ comes
 with a singular vector at level $rs$, whose descendants account for the
 multiplicity $p(N-rs)$. The location of the zeros is the hard part. Kac
 obtained it by exhibiting the singular vectors in free-field (Coulomb gas)
@@ -17142,12 +17145,13 @@ conformal field theory: it runs downhill.
 Integrating out throws information away (\cref{T5:subsec:block}), so one
 expects a long-distance theory to have ``fewer degrees of freedom'' than the
 short-distance theory it came from. For a two-dimensional CFT there is a
-natural count of degrees of freedom: the central charge. A free boson has
-$c=1$ and a free Majorana fermion $c=\tfrac12$ (\cref{11a:subsec:tt-ope}); $n$
-decoupled copies of anything have $n$ times the central charge; and $c$ fixes
-the Casimir energy $-\pi c/6L$ of a system on a circle of length $L$ and the
-growth of the number of high-energy states (Cardy's formula, $\ln\rho(E)\simeq
-2\pi\sqrt{cLE/6\pi}$ at large $E$, \cref{11b:sec:cardy}). Zamolodchikov (1986)
+natural count of degrees of freedom: the central charge. For a free boson $c=1$, and for a free Majorana fermion $c=\tfrac12$
+(\cref{11a:subsec:tt-ope}). Central charges add, so $n$ decoupled copies
+of a theory have central charge $nc$. On a circle of length $L$, the
+central charge fixes the Casimir energy $-\pi c/6L$. It also determines
+how rapidly the density of states grows at high energy through Cardy's
+formula, $\ln\rho(E)\simeq 2\pi\sqrt{cLE/6\pi}$ for large $E$
+(\cref{11b:sec:cardy}). Zamolodchikov (1986)
 turned the expectation into a theorem: there is a function on theory space
 that equals $c$ at every fixed point and decreases along every RG flow.
 Sources: Nakayama (arXiv:1302.0884, \S5.1) for the construction,

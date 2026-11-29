@@ -156,16 +156,19 @@ them.
 Anything with these three properties is a presheaf.
 
 \begin{workdef}[presheaf]
-A \newterm{presheaf} $\mathcal F$ of abelian groups on $M$ assigns
+A \newterm{presheaf} $\mathcal F$ of abelian groups on $M$ specifies
+local objects and a rule for restricting them.
 \begin{itemize}
-  \item to every open set $U\subset M$ an abelian group $\mathcal F(U)$
-        \unpack{the allowed local objects on $U$, which can be added, like the smooth functions on $U$}, whose
-        elements are called \newterm{sections of $\mathcal F$ over $U$};
-  \item to every pair of open sets $U\subset V$ a group homomorphism
-        \unpack{a map that respects addition, $r(s+t)=r(s)+r(t)$}
-        $r^V_U:\mathcal F(V)\to\mathcal F(U)$, called \newterm{restriction},
+  \item Each open set $U\subset M$ has an abelian group $\mathcal F(U)$.
+        Its elements are the \newterm{sections of $\mathcal F$ over $U$}.
+        Smooth functions on $U$ under addition are one example.
+  \item For each inclusion $U\subset V$, the \newterm{restriction} map
+        $r^V_U:\mathcal F(V)\to\mathcal F(U)$ takes a section on $V$ to
+        one on $U$. It is a group homomorphism, so $r(s+t)=r(s)+r(t)$.
 \end{itemize}
-such that
+Restricting to the same set leaves a section unchanged. Restricting first
+to an intermediate set and then to the smallest set gives the same result
+as restricting directly. In symbols,
 \begin{equation}\label{3a:eq:presheaf}
   r^U_U=\id,\qquad r^W_U=r^V_U\circ r^W_V\quad\text{whenever }U\subset V\subset W .
 \end{equation}
@@ -4434,7 +4437,7 @@ of the coefficients, this is the same as $\bar\partial\omega=0$:
   \Omega^p=\mathcal Z^{p,0}\defeq\Ker\bigl(\bar\partial:\mathcal E^{p,0}\to\mathcal E^{p,1}\bigr),
   \qquad \Omega^0=\mathcal O .
 \end{equation}
-For example $f(z)\,\dd z$ on $\C$ is holomorphic iff
+For example $f(z)\,\dd z$ on $\C$ is holomorphic precisely when
 $\bar\partial(f\dd z)=\partial_{\bar z}f\,\dd\bar z\wedge\dd z=0$ iff $f$ is
 holomorphic. Note that a holomorphic $1$-form is automatically $\dd$-closed in
 one variable: $\dd(f\,\dd z)=\partial_{\bar z}f\,\dd\bar z\wedge\dd z=0$. That
@@ -7437,7 +7440,7 @@ bad matrices:
   \item The $k\times m$ matrices of rank $r$ form a space of dimension
         $r(k+m-r)$ (choose the $r$-dimensional row space, $r(m-r)$
         parameters, then $k$ rows in it, $kr$ parameters); take $r=k-1$.
-  \item Simplify.
+  \item With $r=k-1$, the factor $k+m-r$ reduces to $m+1$.
 \end{explain}
 A generic $n$-parameter family of matrices $S(x)$ misses a set of
 codimension $m-k+1$ as soon as $m-k+1>n$, i.e.\ $m\ge n+k$. So generic
@@ -9712,9 +9715,9 @@ kind of $\Z$, is to compare real and complex bundles.
 \begin{workdef}[complexification, realification, conjugation]
 \begin{itemize}
   \item \newterm{Complexification} $c:KO(X)\to KU(X)$
-        \unpack{K-groups built from real, respectively complex, bundles}, $[E]\mapsto
-        [E\otimes_\R\C]$. Transition functions: the same real matrices,
-        now regarded as complex.
+        takes the real bundle class $[E]$ to the class
+        $[E\otimes_\R\C]$ of a complex bundle. The transition matrices
+        have the same entries, now acting on complex vectors.
   \item \newterm{Realification} $r:KU(X)\to KO(X)$, $[F]\mapsto[F_\R]$:
         forget the complex structure \unpack{the rule for multiplying fibre vectors by $i$}. A complex rank-$k$ bundle becomes a
         real rank-$2k$ bundle; a transition function $A+iB$ becomes the
@@ -14726,10 +14729,12 @@ of them.
 The one fact about compact operators we shall use is the \newterm{Fredholm
 alternative} (Riesz): \emph{if $K$ is compact, then $1+K$ has a
 finite-dimensional kernel, a closed image and a cokernel of the same
-dimension as its kernel.} For diagonal $K$ this is plain to see: $1+K$ multiplies
-$e_n$ by $1+\lambda_n$, which vanishes for at most finitely many $n$ (since
-$\lambda_n\to0$), and those same finitely many $e_n$ span both the kernel and the
-cokernel.
+dimension as its kernel.} For diagonal $K$, apply $1+K$ to a basis vector $e_n$.
+The multiplier $1+\lambda_n$ vanishes only when $\lambda_n=-1$. Since
+$\lambda_n\to0$, this happens at only finitely many indices. The corresponding
+basis vectors span the kernel. In the remaining directions the multipliers
+are bounded away from zero, so their closed span is the image. The missing
+directions therefore also give a basis of the cokernel.
 
 % ------------------------------------------------------------
 \subsection{Fredholm operators and the index}

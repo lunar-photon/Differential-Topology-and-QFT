@@ -960,11 +960,14 @@ Write a metric in real coordinates $(x,y)$ and in terms of $z=x+iy$:
   \dd s^2 = A\,\dd x^2+2B\,\dd x\,\dd y+C\,\dd y^2
   \;=\;\lambda\,\abs{\dd z+\mu\,\dd\bar z}^2 ,\qquad \lambda>0,\ \abs\mu<1 .
 \end{equation}
-The complex function $\mu$ is the \newterm{Beltrami coefficient}; it depends
-only on the conformal class \unpack{the metric up to multiplication by a positive function, $g\sim e^{2\omega}g$}, while $\lambda$ carries the scale. A coordinate
-$w$ is \emph{holomorphic} for this metric \unpack{rotating by $+90^\circ$ in this metric is multiplying $\dd w$ by $i$} iff $\dd w\propto \dd z+\mu\,\dd\bar z$,
-that is iff it solves the \newterm{Beltrami equation}
-$\partial_{\bar z}w=\mu\,\partial_z w$. In such a coordinate
+The scale factor is $\lambda$. Multiplying the metric by a positive
+function changes this factor but leaves the \newterm{Beltrami coefficient}
+$\mu$ unchanged, so $\mu$ depends only on the conformal class
+$g\sim e^{2\omega}g$. A coordinate $w$ is \emph{holomorphic} for the metric
+when a rotation through $+90^\circ$ acts on $\dd w$ by multiplication by
+$i$. Equivalently, $\dd w$ must be proportional to $\dd z+\mu\,\dd\bar z$.
+Comparing coefficients of $\dd z$ and $\dd\bar z$ gives the
+\newterm{Beltrami equation} $\partial_{\bar z}w=\mu\,\partial_z w$. In such a coordinate
 $\dd s^2=\lambda'\abs{\dd w}^2$.
 \end{workdef}
 
@@ -1642,19 +1645,23 @@ $s$ is large enough that the terms decay fast; and then we can try to continue
 it to $s=0$.
 
 \begin{workdef}[Zeta function and zeta-regularised determinant]
-Let $P$ be a positive elliptic operator (such as $\Delta_g$)
-\unpack{its eigenvalues are real, $\ge0$ and discrete, and they grow without bound}
-on a compact
-manifold, with non-zero eigenvalues $0<\lambda_1\le\lambda_2\le\cdots$ listed
-with multiplicity \unpack{an eigenvalue with $k$ independent eigenfunctions appears $k$ times}. Its \newterm{zeta function} is
+Let $P$ be a non-negative self-adjoint elliptic operator of positive
+order on a compact manifold, such as $\Delta_g$. Its eigenvalues form a
+discrete sequence tending to infinity. Omit the zero modes and list the
+remaining eigenvalues as $0<\lambda_1\le\lambda_2\le\cdots$, repeating
+each value according to the dimension of its eigenspace. The
+\newterm{zeta function} of $P$ is
 \begin{equation}\label{9a:eq:zeta-def}
   \zeta_P(s)=\sum_{n\ge1}\lambda_n^{-s}.
 \end{equation}
-The sum converges for $\operatorname{Re}s>\frac{\dim M}{\mathrm{ord}\,P}$ \unpack{$\mathrm{ord}\,P$ is the number of derivatives in $P$, $2$ for $\Delta_g$} (for
-$\Delta_g$ on a surface: $\operatorname{Re}s>1$, by Weyl's law
-$\lambda_n\approx4\pi n/A$). It continues to a meromorphic function of $s$
-\unpack{there is exactly one function, analytic except at isolated poles, that equals the sum wherever the sum converges}
-that is regular at $s=0$. The \newterm{zeta-regularised determinant} is
+The sum converges for $\operatorname{Re}s>\frac{\dim M}{\mathrm{ord}\,P}$,
+where $\mathrm{ord}\,P$ counts the derivatives in the highest-order term.
+For the Laplacian on a surface this order is two, and Weyl's law
+$\lambda_n\approx4\pi n/A$ gives convergence for $\operatorname{Re}s>1$.
+To reach $s=0$, use the unique meromorphic continuation that agrees with
+the sum in its region of convergence. This continuation can have isolated
+poles, but it is regular at zero. Its derivative there defines the
+\newterm{zeta-regularised determinant},
 \begin{equation}\label{9a:eq:zeta-det}
   \det{}'P=\exp\bigl[-\zeta_P'(0)\bigr].
 \end{equation}
@@ -2828,9 +2835,11 @@ For a linear map $A:V\to W$ between inner product spaces, with adjoint $A^*$,
 \begin{equation}\label{9a:eq:range-ker}
   W=\operatorname{Range}A\;\oplus\;\Ker A^*,\qquad\text{orthogonally.}
 \end{equation}
-\emph{Why:} $w\perp\operatorname{Range}A$ iff $\langle w,Av\rangle=0$ for all $v$ iff
-$\langle A^*w,v\rangle=0$ for all $v$ iff $A^*w=0$. So $\Ker A^*$ is exactly the
-orthogonal complement of the range.
+A vector $w$ is perpendicular to the range precisely when
+$\langle w,Av\rangle=0$ for every $v$. By the definition of the adjoint,
+this inner product equals $\langle A^*w,v\rangle$. It vanishes for every
+$v$ precisely when $A^*w=0$. Thus $\Ker A^*$ is the orthogonal complement
+of the range.
 \end{keyidea}
 
 \begin{example}[A $3\times2$ matrix]
@@ -3839,12 +3848,13 @@ sense: $P_1$ maps between two different spaces).
 \subsection{The Jacobian is triangular}\label{9a:sec:triangular}
 
 Now compute the Jacobian of the change of variables $(\sigma,\alpha,t)\mapsto g$
-in \eqref{9a:eq:conf-gauge}. Because of the gauge invariance of the integrand, we
-only need it at $\alpha=\id$, $\sigma=0$, i.e.\ at the point $g=\hat g_t$ of the
-slice. (At other points it is obtained by transporting with the gauge group,
-which acts by isometries of $\langle\ ,\ \rangle_{\mathrm{met}}$,
-\cref{9a:ex:met-isometry}; we come back to the $\sigma$-dependence in the
-normalisation $N$ below.) First a finite-dimensional warm-up.
+in \eqref{9a:eq:conf-gauge}. Gauge invariance lets us calculate the Jacobian on the slice, at
+$\alpha=\id$ and $\sigma=0$, where $g=\hat g_t$. To obtain it elsewhere
+on the same orbit, we transport it by the gauge group, which acts by
+isometries of $\langle\ ,\ \rangle_{\mathrm{met}}$ as shown in
+\cref{9a:ex:met-isometry}. We account for the $\sigma$-dependence of the
+normalisation $N$ below. The following finite-dimensional example shows
+how the Jacobian arises.
 
 \begin{example}[A triangular Jacobian in $\R^3$]
 Let\label{9a:ex:triangular} $e_1=(1,0,0)$, $a=(c,r,0)$ and $b=(u,w,m)$ be three vectors in $\R^3$, and use
@@ -4419,7 +4429,8 @@ constant metric $\hat g_\tau$. The inverse of the matrix \eqref{9a:eq:ghat-tau} 
 \[
   \hat g_\tau^{-1}=\frac1{\tau_2}\begin{pmatrix}\abs\tau^2&-\tau_1\\ -\tau_1&1\end{pmatrix},
 \]
-as one checks by multiplying: the product is $\tau_2^{-2}\,\mathrm{diag}(\abs\tau^2-\tau_1^2,\abs\tau^2-\tau_1^2)=\mathbf 1$.
+as can be seen by multiplying the metric by this matrix. The off-diagonal
+terms cancel and the product is $\tau_2^{-2}\,\mathrm{diag}(\abs\tau^2-\tau_1^2,\abs\tau^2-\tau_1^2)=\mathbf 1$.
 Because the metric is constant, the Laplacian is $\Delta=-\hat g^{ab}\partial_a\partial_b$
 (no Christoffel symbols), and the periodic functions $f_{n,m}=e^{2\pi i(nx+my)}$,
 $(n,m)\in\Z^2$, are eigenfunctions:

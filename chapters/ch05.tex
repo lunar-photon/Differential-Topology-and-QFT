@@ -2778,9 +2778,9 @@ $z=0$. So
   \label{5a:eq:wp-ode}
 \end{equation}
 The map $z\mapsto[1:\wp(z):\wp'(z)]$ (with $0\mapsto[0:0:1]$) sends the torus
-into the cubic $Y^2Z=4X^3-g_2XZ^2-g_3Z^3$ in $\CP^2$, and one checks it is a
-bijection (Gathmann, Prop.~6.5.7): each value of $\wp$ is taken at two points
-$\pm z$, and $\wp'$, being odd, separates them.
+into the cubic $Y^2Z=4X^3-g_2XZ^2-g_3Z^3$ in $\CP^2$, and gives a bijection (Gathmann, Prop.~6.5.7). The preimages of a
+value of $\wp$ are the pair $\pm z$. When these points are distinct,
+the odd function $\wp'$ distinguishes them.
 \end{example}
 
 \begin{example}[From Weierstrass to Nash's Legendre form]\label{5a:ex:legendre-form}
@@ -6936,8 +6936,10 @@ each cohomology class has a unique harmonic representative:
   \Hdr{k}(M;\C)\cong\{\alpha\in A^k:\Delta_d\alpha=0\},\qquad
   H^{p,q}_{\bar\partial}(M)\cong\{\alpha\in A^{p,q}:\Delta_{\bar\partial}\alpha=0\}.
 \]
-Operationally, $\Delta\alpha=0$ is equivalent to the pair of first-order equations
-$\dd\alpha=0=\dd^*\alpha$ (resp.\ $\bar\partial\alpha=0=\bar\partial^*\alpha$), because
+For the de Rham Laplacian, $\Delta\alpha=0$ means that both
+$\dd\alpha$ and $\dd^*\alpha$ vanish. For the Dolbeault Laplacian the
+corresponding conditions are $\bar\partial\alpha=0$ and
+$\bar\partial^*\alpha=0$. To see the first equivalence, use
 $\langle\Delta\alpha,\alpha\rangle=\norm{\dd\alpha}^2+\norm{\dd^*\alpha}^2$.
 
 In words: a harmonic form is the ``most relaxed'' representative of its class. Among all closed
@@ -8893,16 +8895,19 @@ $\Gamma_\Sigma$ is the group of orientation-preserving diffeomorphisms of
 $\Sigma$ modulo those that can be continuously deformed to the identity.
 Its elements are the connected components of $\Diff^+(\Sigma)$, so it is a
 \emph{discrete} group.
-\unpack{no two different elements can be joined by a continuous path} \emph{Operational handle:} let a diffeomorphism act
-on the first homology $H_1(\Sigma;\Z)\cong\Z^{2p}$. This gives an integer
-$2p\times2p$ matrix preserving the intersection form of Nash's (5.15),
-\unpack{$(a,b)$, the signed count of crossings of two loops} i.e.\
-an element of $\Sp(2p,\Z)$.
-\unpack{integer matrices $M$ with $M^{T}JM=J$, where $J$ is the matrix of intersection numbers of the basis loops} For the torus this matrix determines the mapping
-class completely, and $\Gamma_{T^2}\cong\SL(2,\Z)$. For $p\ge2$ the map
-$\Gamma_\Sigma\to\Sp(2p,\Z)$ is onto, but it has a large kernel (the Torelli
-group)
-\unpack{mapping classes that send every loop to a homologous loop}, so the homology action does not see everything.
+Thus no continuous path in the mapping class group joins distinct elements.
+To detect a mapping class, let a representative act on first homology,
+$H_1(\Sigma;\Z)\cong\Z^{2p}$. The intersection number $(a,b)$ of two
+loops counts their signed crossings, so an orientation-preserving
+diffeomorphism preserves it. In a basis of loops, the induced integer
+matrix $M$ therefore satisfies $M^TJM=J$, where $J$ represents the
+intersection form of Nash's (5.15). In other words, $M\in\Sp(2p,\Z)$.
+
+On the torus the matrix determines the mapping class completely, and
+$\Gamma_{T^2}\cong\SL(2,\Z)$. For $p\ge2$ the map
+$\Gamma_\Sigma\to\Sp(2p,\Z)$ is still onto. Its kernel, the Torelli
+group, consists of the mapping classes that send every loop to a homologous
+loop. These can act non-trivially on the surface while fixing its homology.
 \end{workdef}
 
 The mapping class group acts on $\mathcal{T}_p$ by changing the marking. It
@@ -10498,7 +10503,7 @@ $\dd y$ in terms of $\dd z,\dd\bar z$:
 \end{align*}
 \begin{explain}
   \item From $z = x+\tau y$ and $\bar z = x+\bar\tau y$: $z-\bar z = (\tau-\bar\tau)y$.
-  \item Substitute.
+  \item Insert the expression for $\dd y$ from the first line and group the terms in $\dd z$ and $\dd\bar z$.
   \item Divide by the coefficient of $\dd z$ to put the metric in the form
         $\lambda|\dd z+\mu\,\dd\bar z|^2$, and keep first order.
 \end{explain}
@@ -11132,7 +11137,7 @@ multiplicity. Then by \eqref{5b:eq:degree}
 \]
 So if $\deg E<0$ there is no such $s$: $H^0(\Sigma,\mathcal{O}(E)) = 0$.
 Moreover, if $\deg E = 0$ then a non-zero section has no zeros at all, so
-it trivialises $E$, and $h^0(E)\le1$ with equality iff $E$ is
+it trivialises $E$, and $h^0(E)\le1$ with equality precisely when $E$ is
 holomorphically trivial.
 
 \subsubsection{Why it is true in general: the Weitzenböck mechanism}
@@ -12764,7 +12769,7 @@ $\sum_j\lambda_j\omega_j$ vanishes to order $\ge p$ iff
   \sum_{j=1}^p\lambda_j\,h_j^{(k)}(z_0) = 0\quad\text{for }k = 0,1,\dots,p-1,
 \end{equation}
 where $h_j^{(k)}$ is the $k$-th derivative. This is $p$ equations in $p$
-unknowns; a non-zero solution exists iff the determinant vanishes. So
+unknowns; a non-zero solution exists precisely when the determinant vanishes. So
 \begin{equation}\label{5b:eq:weier-det}
   z_0\text{ is a Weierstrass point}\iff
   W(z_0)\defeq\det\begin{pmatrix}
