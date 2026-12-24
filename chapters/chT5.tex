@@ -185,8 +185,9 @@ Boltzmann weight $e^{-H'}$ for the block spins alone.
 \end{tikzpicture}
 \caption{One block-spin step with $b=2$. Left: a configuration of $36$ Ising
 spins; the dashed lines cut the lattice into $2\times2$ blocks. Right: each
-block is replaced by one spin, here by majority rule (a tie is broken
-upwards). The new lattice has spacing $2a$ and $9$ spins. The
+block is replaced by one spin, here by majority rule (a tie is drawn
+as up; to keep the up--down symmetry, a tie must give either sign with probability
+$\tfrac12$). The new lattice has spacing $2a$ and $9$ spins. The
 new picture has the same kind of variables as the old one, so it can be
 described by the same kind of Hamiltonian with new couplings $(K',h')$.}
 \label{T5:fig:block}
@@ -668,8 +669,8 @@ $d=2$ & $2$ & $2$ & $2$ & $2$\\
 \end{tabular}
 \end{center}
 In four dimensions the mass is relevant, $\varphi^4$ is marginal, and
-everything else is irrelevant: this is why $\lambda\varphi^4$ is the most
-general renormalisable scalar theory. In three dimensions $\varphi^4$ is
+every other interaction even in $\varphi$ is irrelevant: this is why $\lambda\varphi^4$ is the most
+general renormalisable scalar theory with the symmetry $\varphi\to-\varphi$. In three dimensions $\varphi^4$ is
 relevant (and $\varphi^6$ marginal). In two dimensions $[\varphi]=0$, every
 $\varphi^n$ is relevant, and the Gaussian counting is useless; this is one
 reason two-dimensional critical points need the exact methods of conformal
@@ -742,8 +743,8 @@ is exact at the leading order where the two schemes agree). Then
   \item $\Lambda=\Lambda_0e^{-t}$, so $\dd\Lambda/\dd t=-\Lambda$.
   \item $M=\Lambda$.
 \end{explain}
-So the two $\beta$'s differ by a sign. Relevant couplings have
-$\dd\hat g/\dd t>0$ here, and $M\,\dd g/\dd M<0$ in the other convention.
+So the two $\beta$'s differ by a sign. Relevant couplings grow in size,
+$\dd|\hat g|/\dd t>0$ here, and $M\,\dd|g|/\dd M<0$ in the other convention.
 For example, $\varphi^4$ in $d=4-\eps$ has $M\,\dd g/\dd M=-\eps g+3g^2/16\pi^2$
 (the form used in \cref{ch:cft}), which is $\dd g/\dd t=\eps g-3g^2/16\pi^2$
 here; this $\beta$-function is derived by a shell integration in
@@ -879,14 +880,14 @@ which is $1.22\,\Lambda$ in $d=4$: the removed modes sit near $|p|\approx\Lambda
   \addplot[form,dashed,domain=0:3,samples=100] {exp(-x^2/0.49)};
   \addlegendentry{$K(p^2/\Lambda'^2)$, $\Lambda'=0.7\Lambda$}
   \addplot[fibre,domain=0:3,samples=100] {0.5*2*x^3*exp(-x^2)*2/1.0};
-  \addlegendentry{$\Lambda^{4}\,|p|^{3}\Delta_\Lambda(p)$ (shell, $d=4$)}
+  \addlegendentry{$|p|^{3}\Delta_\Lambda(p)/\Lambda$ (shell, $d=4$)}
 \end{axis}
 \end{tikzpicture}
 \caption{The smooth cutoff $K(x)=e^{-x}$. Solid blue: the fraction of each
 mode kept at scale $\Lambda$. Dashed blue: the same at a lower scale
 $\Lambda'$; the modes between the two curves have been integrated out.
 Orange: the radial weight of the shell propagator in four dimensions,
-$\Lambda^4|p|^3\Delta_\Lambda=2(|p|/\Lambda)^3e^{-p^2/\Lambda^2}$. A
+$|p|^3\Delta_\Lambda/\Lambda=2(|p|/\Lambda)^3e^{-p^2/\Lambda^2}$. A
 thin RG step removes a smeared shell of modes centred near $|p|\approx\Lambda$,
 the smooth version of the annulus in \cref{T5:fig:shell}.}
 \label{T5:fig:cutoff}
@@ -1335,11 +1336,11 @@ partial derivatives commute), so they can be integrated like numbers:
 \end{explain}
 This is the first form of \eqref{T5:eq:erg-solution}: the ``diffusion time''
 is the propagator $C_{\Lambda_0}-C_\Lambda$. The second form is Fact 2
-\eqref{T5:eq:heat-operator} with $D=C_{\Lambda_0}-C_\Lambda$. So \emph{the Wilsonian interaction at scale $\Lambda$
-is the sum of all connected Feynman diagrams built from the bare vertices,
+\eqref{T5:eq:heat-operator} with $D=C_{\Lambda_0}-C_\Lambda$. So \emph{$-S^{\rm I}_\Lambda$
+is the sum of all connected Feynman diagrams built from the vertices of $-S^{\rm I}_{\Lambda_0}$,
 with internal lines $C_{\Lambda_0}-C_\Lambda$} (the propagator of the modes
 between $\Lambda$ and $\Lambda_0$) and with the slow field $\varphi$ on the
-external legs. The minus sign and the logarithm pick out the connected
+external legs. The logarithm picks out the connected
 diagrams, as always. Here is the simplest case, solved exactly.
 
 \begin{example}[A mass term as an exact solution]
@@ -1738,7 +1739,7 @@ $\eps=1$ ($d=3$), computed numerically; arrows point towards the infrared.
 Red: the critical line, the set of theories that flow into the Wilson--Fisher
 point (from the Gaussian point below and from large $u$ above). Thick blue:
 the relevant direction leaving the Wilson--Fisher point. Theories to the
-right of the red line flow to large positive $r$ (a massive, disordered
+right of the red line flow towards $(r,u)=(1,0)$ (a massive, disordered
 theory); theories to the left flow to negative $r$ (the ordered phase). What
 to see: the geometry of \cref{T5:fig:theory-space} in an honest
 calculation. (For $\eps=1$ the $O(\eps)$ formulas are only rough: the
@@ -1751,7 +1752,8 @@ $1.94$ and $-1.23$.)}
 The location $u^*=\eps/6$ depends on the cutoff function $K$ and on the
 truncation. In \cref{T5:sec:fixed} a different scheme (a sharp momentum
 shell, keeping only one-loop diagrams) gives $u^*=\eps/3$ in the same units,
-twice the LPA value, and dimensional regularisation gives yet another number.
+twice the LPA value. Dimensional regularisation gives the same leading $u^*$ as the
+sharp shell, but puts the fixed point at $r^*=0$.
 What does \emph{not} depend on the scheme are the eigenvalues of the
 stability matrix: a change of scheme is a smooth change of coordinates
 $g\mapsto\tilde g(g)$ on theory space, with Jacobian $J_{ij}=\partial\tilde g_i/\partial g_j$.
@@ -1915,8 +1917,8 @@ of \eqref{T5:eq:P84-xi-solution}:
 \begin{align*}
   \bigl|\lambda_6(\Lambda_R;\Lambda_0')-\lambda_6(\Lambda_R;\Lambda_0)\bigr|
   \eqby{1}|\xi_6(\Lambda_R)|
-  \eqby{2}|\xi_6(\Lambda_0)|\,\frac{\Lambda_R^2}{\Lambda_0^2}\,\bigl(1+O(\lambda)\bigr)
-  \eqby{3}O\Bigl(\frac{\Lambda_R^2}{\Lambda_0^2}\Bigr).
+  \eqby{2}|\xi_6(\Lambda_0)|\,\frac{\Lambda_R^2}{\Lambda_0^2}\times\text{logarithms}
+  \eqby{3}O\Bigl(\frac{\Lambda_R^2}{\Lambda_0^2}\Bigr)\times\text{logarithms}.
 \end{align*}
 \begin{explain}
   \item Both flows are trajectories of \eqref{T5:eq:P84-toy} passing through the
@@ -1924,14 +1926,15 @@ of \eqref{T5:eq:P84-xi-solution}:
         difference is small and the linear analysis applies (for a large
         change of cutoff, add up small steps).
   \item \eqref{T5:eq:P84-xi-solution} with $\Lambda=\Lambda_R$; at weak coupling
-        $\lambda$ the exponential and the ratio of $\beta_4$'s are $1+O(\lambda)$
-        up to slowly varying logarithms.
+        the exponential and the ratio of $\beta_4$'s are powers of
+        $\lambda_4(\Lambda_R)/\lambda_4(\Lambda_0)$, which changes only logarithmically
+        with $\Lambda_0/\Lambda_R$.
   \item At $\Lambda_0$ the first flow has $\lambda_6=0$, while the second has already
         run from $\Lambda_0'$ to $\Lambda_0$, so it has some $\lambda_6=O(1)$ in cutoff
         units. So $|\xi_6(\Lambda_0)|$ is a pure number of order one at most.
 \end{explain}
 So as $\Lambda_0\to\infty$ with $\Lambda_R$ and $\lambda_4^R$ held fixed, $\lambda_6(\Lambda_R)$
-approaches a limit, with corrections that are inverse powers of the cutoff.
+approaches a limit, with corrections that are inverse powers of the cutoff, up to logarithms.
 That is exactly the definition of a renormalisable theory: \emph{holding the
 renormalised couplings fixed, everything else has a limit as the cutoff goes
 to infinity}. The same statement can be packaged in a vector that
@@ -1949,7 +1952,7 @@ derivative $\Lambda_0\,\dd/\dd\Lambda_0$ acts both on the explicit $\Lambda_0$ a
 $\lambda_4^0$, on the bare coupling, and $\Lambda_0\,\partial\lambda_4^0/\partial\Lambda_0$ is fixed by
 demanding $v_4=0$.) By construction $v_4=0$, so $v$ is purely vertical, and
 $v_6(\Lambda)$ is the vertical distance computed above per unit change of
-$\ln\Lambda_0$: $v_6(\Lambda)=O(\Lambda^2/\Lambda_0^2)$. Now integrate over the cutoff,
+$\ln\Lambda_0$: $v_6(\Lambda)=O(\Lambda^2/\Lambda_0^2)$, up to logarithms. Now integrate over the cutoff,
 from $\Lambda_0$ to $\infty$, at $\Lambda=\Lambda_R$:
 \begin{align*}
   \bigl|\lambda_6(\Lambda_R;\infty)-\lambda_6(\Lambda_R;\Lambda_0)\bigr|
@@ -1959,10 +1962,11 @@ from $\Lambda_0$ to $\infty$, at $\Lambda=\Lambda_R$:
 \end{align*}
 \begin{explain}
   \item $\Lambda_0\,\dd\lambda_6/\dd\Lambda_0=v_6$, integrated in $\ln\Lambda_0$.
-  \item The bound on $v_6$, with $c$ a pure number.
+  \item The bound on $v_6$, with $c$ a pure number and the logarithms left out. They
+        do not change the power of $\Lambda_0$ after the integral.
   \item $\int_{\Lambda_0}^\infty x^{-3}\dd x=1/(2\Lambda_0^2)$.
 \end{explain}
-so the limit $\lambda_6(\Lambda_R;\infty)$ exists and is approached like $\Lambda_R^2/\Lambda_0^2$.
+so the limit $\lambda_6(\Lambda_R;\infty)$ exists and is approached like $\Lambda_R^2/\Lambda_0^2$, up to logarithms.
 
 The LPA flow provides a concrete toy of exactly this kind. Stay in $d=4$ and
 look at the sextic coupling $w$ of \eqref{T5:eq:lpa-couplings}, irrelevant
@@ -2015,10 +2019,14 @@ so $r=O(u)$, $w=O(u^2)$ and $w_8=O(u^3)$, and term by term
   \item $R=R_w+20u\beta_u$ with $R_w$ and $\beta_u$ from \eqref{T5:eq:slave-system}.
   \item Insert the orders of magnitude of $r$, $w$, $w_8$.
 \end{explain}
-Since $\delta=w+10u^2$, the bound gives, at the low scale $\Lambda_R$,
+The weight $e^{-2(t-s)}$ in step 1 of the solution keeps only values of $s$ within a few units
+of $t$. Over that range $u$ runs only logarithmically, so the integral is
+$O(u(\Lambda_R)^3)$ at the low scale $\Lambda_R$. The memory of the bare couplings inside $R$ decays at least
+like $e^{-2s}$, and its integral is at most of order $t\,e^{-2t}$ with
+$t=\ln(\Lambda_0/\Lambda_R)$. Since $\delta=w+10u^2$,
 \[
-  w(\Lambda_R) = -10\,u(\Lambda_R)^2 + O(u^3)
-    + O\Bigl(\frac{\Lambda_R^2}{\Lambda_0^2}\Bigr)\times(\text{bare data}).
+  w(\Lambda_R) = -10\,u(\Lambda_R)^2 + O\bigl(u(\Lambda_R)^3\bigr)
+    + O\Bigl(\frac{\Lambda_R^2}{\Lambda_0^2}\ln\frac{\Lambda_0}{\Lambda_R}\Bigr)\times(\text{bare data}).
 \]
 The first two terms are fixed by the marginal coupling $u$ at the low
 scale. All memory of the bare value $w(\Lambda_0)$ sits in the last term,
@@ -2161,7 +2169,7 @@ field and its momentum integral.
         $2m$ external legs sit on the first vertex gives
         $\frac{(2m)!}{(2l-1)!(2m+1-2l)!}=\binom{2m}{2l-1}$ distinct terms, and the
         factorials cancel against $1/(2m)!$. The shell line carries the momentum
-        $P$ equal to the sum of the momenta on the first vertex, by momentum
+        $P$ equal to minus the sum of the other momenta on the first vertex, by momentum
         conservation at that vertex. Both terms carry the prefactor $-\tfrac12$
         of \eqref{T5:eq:P84-18}.
 \end{itemize}
@@ -2375,8 +2383,10 @@ relevant parameters held fixed. By construction $V$ has no relevant
 component. Differentiating \eqref{T5:eq:P84-18} with respect to $\Lambda_0$
 gives an equation \emph{linear} in $V$: its left side is the operator
 $\Lambda\partial_\Lambda+4-2m$ of \eqref{T5:eq:P84-34} acting on $V_{2m}$, and its right
-side has one factor $V$ in each term (the other factor is an $A$, already
-bounded in step 1). The dimensionless $V_{2m}$ start at $\Lambda_0$ with values
+side has one factor $V$ in each term. The other factor is an $A$, already
+bounded in step 1, or a derivative $\partial L/\partial\rho_b(\Lambda)$. These derivatives
+enter because the $\rho_b(\Lambda)$ are held fixed at every $\Lambda$, and the same induction bounds
+them. The dimensionless $V_{2m}$ start at $\Lambda_0$ with values
 of order one (times powers of $\ell$). Running the same induction, the
 integrating factor $(\Lambda/\Lambda_0)^{2m-4}\le(\Lambda/\Lambda_0)^2$ for $m\ge3$ makes every
 component of $V$ at $\Lambda_R$ at most $\Lambda_R^{4-2m}(\Lambda_R/\Lambda_0)^2P(\ell)$ in
@@ -2727,7 +2737,8 @@ With $\Delta_\eps=d-y_t$ and $\Delta_\sigma=d-y_h$,
 \end{gather*}
 Six exponents from two numbers imply four \newterm{scaling relations}, for
 example $\alpha+2\beta+\gamma=2$ and $\gamma=\nu(2-\eta)$, which hold for every
-universality class. \Cref{ch:cft} uses this table with the exact
+universality class. One of the four, $d\,\nu=2-\alpha$, holds only up to the dimension
+above which the exponents are those of mean-field theory. \Cref{ch:cft} uses this table with the exact
 two-dimensional values $\Delta_\sigma=\tfrac18$, $\Delta_\eps=1$.
 \end{keyidea}
 
@@ -2744,7 +2755,10 @@ The four relations follow by inserting the table. Write $y_t=d-\Delta_\eps$:
   \item Put everything over the common denominator $y_t$: $\alpha=(2y_t-d)/y_t$.
   \item $\nu=1/y_t$ and $2-\eta=2-(2\Delta_\sigma+2-d)=d-2\Delta_\sigma$.
   \item $\delta-1=(d-2\Delta_\sigma)/\Delta_\sigma$ (Widom's relation).
-  \item Hyperscaling (Josephson's relation), which involves $d$ explicitly.
+  \item Hyperscaling (Josephson's relation), which involves $d$ explicitly. For $d>4$ a
+        magnet has the mean-field values $\nu=\tfrac12$ and $\alpha=0$, and the relation fails:
+        the free energy below $T_c$ is proportional to $1/\lambda$, so the irrelevant
+        quartic coupling $\lambda$ cannot be left out of \eqref{T5:eq:scaling-f}.
 \end{explain}
 As a check, the Gaussian fixed point in $d=4$ has $\Delta_\sigma=\Delta_\varphi=1$
 and $\Delta_\eps=\Delta_{\varphi^2}=2$, so $y_t=2$, which gives the mean-field values
@@ -3568,8 +3582,10 @@ so, with $e^{\eps\ell_x}=(\mu r)^{-\eps}$ and $b/\eps=1/\lambda^*$,
 \Cref{T5:fig:cs-running} plots it. As $r\to\infty$, $(\mu r)^{-\eps}\to0$ and $\bar\lambda_x\to\lambda^*$
 from either side, and \eqref{T5:eq:cs-fixed} applies: $G\propto r^{-2\Delta_\varphi}$ with
 $\Delta_\varphi=1-\frac\eps2+\gamma(\lambda^*)=1-\frac\eps2+\frac{\eps^2}{108}$, which is $\eta=2\gamma(\lambda^*)=\eps^2/54$ of
-\cref{T5:ex:sunset}. As $r\to0$, $\bar\lambda_x\approx\lambda(\mu r)^{\eps}\to0$: below four dimensions the
-theory is free at short distances. The crossover happens where the two terms
+\cref{T5:ex:sunset}. As $r\to0$ with $\lambda<\lambda^*$,
+$\bar\lambda_x\approx\frac{\lambda\lambda^*}{\lambda^*-\lambda}(\mu r)^{\eps}\to0$: below four dimensions the
+theory is free at short distances. For $\lambda>\lambda^*$ the denominator vanishes at
+$(\mu r)^\eps=1-\lambda^*/\lambda$, and the one-loop coupling cannot be followed to $r=0$. The crossover happens where the two terms
 in the denominator are equal; for $\lambda\ll\lambda^*$ this is at
 $\mu r_\times\approx(\lambda^*/\lambda)^{1/\eps}$. The approach to the fixed point is
 $\bar\lambda_x-\lambda^*\propto(\mu r)^{-\eps}$, the power $\beta'(\lambda^*)=-\eps+2b\lambda^*=\eps$, which is the
@@ -3865,7 +3881,7 @@ uses $\lambda'=\lambda+c\lambda^2+\cdots$, then
 \begin{align*}
   \beta'(\lambda')
   &\eqby{1} \mu\frac{\dd\lambda'}{\dd\mu}
-   \eqby{2} (1+2c\lambda)\,b\lambda^2+O(\lambda^4)
+   \eqby{2} (1+2c\lambda)\,b\lambda^2+O(\lambda^3)
    \eqby{3} b\lambda'^2+O(\lambda'^3) ,
 \end{align*}
 \begin{explain}
@@ -3878,7 +3894,8 @@ not, as the LPA showed, but its eigenvalues are).
 
 \begin{example}[The $\beta$-function from $\mu$-independence of the amplitude]
 \tfiveexlabel{T5:ex:mu-independence}
-Take $m=0$ and Euclidean momenta, so $s,t,u<0$ and every logarithm is real. From
+Take $m=0$ and Euclidean momenta, with the external legs off shell (on shell
+$s+t+u=0$), so $s,t,u<0$ and every logarithm is real. From
 \eqref{T5:eq:bubble}, $\int_0^1\dd x\ln\bigl(x(1-x)(-s)/\mu^2\bigr)=\ln(-s/\mu^2)-2$ (use
 $\int_0^1\ln x\,\dd x=-1$ twice). After the pole is removed, at $\eps\to0$,
 \[
@@ -3897,8 +3914,8 @@ A physical amplitude cannot depend on the bookkeeping scale $\mu$:
         $\lambda^2$ prefactor gives $O(\lambda^3)$.
   \item $6/32\pi^2=3/16\pi^2$.
 \end{explain}
-The same logarithms say what ``running'' means: at large momentum transfer
-$Q^2=-s$ the one-loop amplitude grows like $\lambda+\frac{3\lambda^2}{16\pi^2}\ln\frac Q\mu$, which is the
+The same logarithms say what ``running'' means: when $-s$, $-t$ and $-u$ are all of order
+$Q^2$, the one-loop $-\mathcal M$ grows like $\lambda+\frac{3\lambda^2}{16\pi^2}\ln\frac Q\mu$, which is the
 first term of $\bar\lambda(\ln\frac Q\mu)=\lambda/(1-\frac{3\lambda}{16\pi^2}\ln\frac Q\mu)$. For $\lambda=1$ at
 $\mu$ the Landau pole sits at $\ln(Q/\mu)=16\pi^2/3\approx52.6$, some $10^{22}$ times
 higher: harmless in practice, but a sign that $\varphi^4$ theory in $d=4$ needs new
@@ -3951,8 +3968,9 @@ in the $O(N)$ exponents, for example $\eta=(N+2)\eps^2/(2(N+8)^2)$ quoted after
 \label{T5:subsec:ym-beta}
 
 The $\beta$-function of Yang--Mills theory is the most consequential number
-in this chapter. Its sign decides that quarks are almost free at short
-distances and confined at long ones, it produces $\Lambda_{\rm QCD}$ by dimensional
+in this chapter. Its sign makes quarks almost free at short
+distances and lets the coupling grow at long ones, where quarks are observed to be
+confined. It produces $\Lambda_{\rm QCD}$ by dimensional
 transmutation (\cref{T5:ex:transmutation}), and it sets the size of the
 trace anomaly (\cref{T5:subsec:trace-beta}). We compute it with the
 \newterm{background-field method}, which reduces the problem to a single
@@ -4015,7 +4033,10 @@ $a\mapsto UaU^{-1}$, the total $A$ transforms as a gauge field, the action is
 invariant, and $\bar D_\mu a_\mu$ rotates covariantly, so the gauge-fixing term is invariant
 too. Hence the effective action $\Gamma[\bar A]$ obtained by integrating out $a$ is a
 gauge-invariant functional of $\bar A$. Its divergent part must be a local,
-gauge-invariant functional of dimension four, and there is only one:
+gauge-invariant functional of dimension four. There are two,
+$\int\bar F^a_{\mu\nu}\bar F^a_{\mu\nu}$ and
+$\int\epsilon_{\mu\nu\rho\sigma}\bar F^a_{\mu\nu}\bar F^a_{\rho\sigma}$. The second changes sign under
+parity, which the action, the gauge-fixing term and the measure respect, so only the first appears:
 \[
   \Gamma[\bar A]=\frac14\Bigl(\frac1{g_0^2}+\delta\Bigr)\int\bar F^a_{\mu\nu}\bar F^a_{\mu\nu}+(\text{finite}).
 \]
@@ -4323,7 +4344,8 @@ $b_0=7$. In terms of $\alpha_s=g^2/4\pi$,
   \item From \eqref{T5:eq:ym-beta-derive}, $\mu\,\dd(g^{-2})/\dd\mu=-2\beta/g^3=2b_0/16\pi^2$.
 \end{explain}
 Between $m_b$ and $m_t$ five quarks are light, $b_0=\frac{23}3$ and
-$b_0/2\pi=1.220$. Starting from the measured $\alpha_s(M_Z)=0.118$ at
+$b_0/2\pi=1.220$. Above $m_t\approx172.5\,$GeV all six are, $b_0=7$ and $b_0/2\pi=1.114$, so the
+run to $1\,$TeV has two parts, with logarithms $0.64$ and $1.76$. Starting from the measured $\alpha_s(M_Z)=0.118$ at
 $M_Z=91.2\,$GeV, so $1/\alpha_s=8.47$:
 \begin{center}
 \begin{tabular}{@{}lccc@{}}
@@ -4331,11 +4353,11 @@ $M_Z=91.2\,$GeV, so $1/\alpha_s=8.47$:
 $Q$ & $\ln(Q/M_Z)$ & $1/\alpha_s(Q)$ & $\alpha_s(Q)$\\
 \midrule
 $10\,$GeV & $-2.21$ & $8.47-2.70=5.77$ & $0.173$\\
-$1\,$TeV & $+2.39$ & $8.47+2.92=11.39$ & $0.088$\\
+$1\,$TeV & $+2.39$ & $8.47+0.78+1.96=11.21$ & $0.089$\\
 \bottomrule
 \end{tabular}
 \end{center}
-close to the measured $0.18$ and $0.088$. The coupling blows up where
+With the two-loop term of $\beta$ they become $0.178$ and $0.088$. The coupling blows up where
 $1/\alpha_s=0$, at $\Lambda=M_Z\exp(-2\pi/(b_0\alpha_s(M_Z)))=91.2\,{\rm GeV}\times e^{-6.95}\approx0.09\,$GeV.
 Two-loop running and quark thresholds move this to the familiar
 $\Lambda_{\rm QCD}\approx0.2\,$GeV, but the order of magnitude is already right.
@@ -4399,9 +4421,9 @@ Now raise \eqref{T5:eq:Lambda-YM} to the power $b_0$:
 The left side is the weight $e^{-S}$ of a Yang--Mills instanton, whose action
 is $8\pi^2/g^2$ in the normalisation \eqref{T5:eq:ym-action} (\cref{ch:instantons}).
 The coupling in it should be the one at the instanton's own scale, $\mu=1/\rho$
-for an instanton of size $\rho$. So the tunnelling amplitude of a size-$\rho$
-instanton is $(\rho\Lambda)^{b_0}$, which is $(\rho\Lambda)^{22/3}$ for pure $\SU(2)$: small instantons
-are exponentially rare, large ones are not suppressed at all, and the dilute
+for an instanton of size $\rho$. So in the theory without quarks the tunnelling amplitude of a size-$\rho$
+instanton goes as $(\rho\Lambda)^{b_0}$, which is $(\rho\Lambda)^{22/3}$ for $\SU(2)$: small instantons
+are suppressed by a power of $\rho\Lambda$, large ones are not suppressed at all, and the dilute
 instanton gas breaks down at $\rho\sim1/\Lambda$, the same scale at which the coupling
 becomes strong.
 \end{example}
@@ -5325,8 +5347,8 @@ $\mathrm{CFT}_{\rm UV}$; the RG trajectory leaves the UV fixed point along the
 relevant directions of \cref{T5:fig:linear-flow}.
 \end{workdef}
 
-Where does the trajectory end? There are only two possibilities for a
-unitary theory at long distances.
+Where does the trajectory end? A unitary theory whose flow reaches a fixed point at
+long distances has two possibilities.
 \begin{itemize}
   \item \emph{A gapped phase.} All correlations die exponentially beyond some
         length $\xi$. The infrared fixed point is ``empty'' (a trivial theory,
@@ -5337,8 +5359,9 @@ unitary theory at long distances.
         $\mathrm{CFT}_{\rm IR}$, which it approaches along its \emph{irrelevant}
         directions.
 \end{itemize}
-Limit cycles are excluded in two dimensions by the $c$-theorem, and in four
-by the $a$-theorem (\cref{11rg:sec:ctheorem} in \cref{ch:cft}).
+Limit cycles are excluded in two dimensions by the $c$-theorem. In four dimensions the
+$a$-theorem compares only the two ends of a flow between fixed points, so it excludes a
+flow from a fixed point back to the same one (\cref{11rg:sec:ctheorem} in \cref{ch:cft}).
 
 \begin{keyidea}[the RG definition of a quantum field theory]
 A renormalisable quantum field theory is a relevant (or marginally relevant)
