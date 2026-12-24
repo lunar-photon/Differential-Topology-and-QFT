@@ -1,6 +1,6 @@
 # Differential Topology and Quantum Field Theory
 
-Detailed notes, 3092 pages, that develop differential topology together with the quantum field theory in which it appears. They follow Charles Nash, *Differential Topology and Quantum Field Theory* (Academic Press, 1991), chapter by chapter, and carry out every step.
+Detailed notes, 3093 pages, that develop differential topology together with the quantum field theory in which it appears. They follow Charles Nash, *Differential Topology and Quantum Field Theory* (Academic Press, 1991), chapter by chapter, and carry out every step.
 
 **Chandra Prakash**, with Claude (Anthropic), under the author's supervision.
 

@@ -39,7 +39,7 @@ quantum field theories and conformal field theories
 sigma model with a curved target it is the Ricci tensor, so fixed points
 solve Einstein's vacuum equations and the flow is Ricci flow. For
 Chern--Simons theory the one-loop correction shifts the level $k$ to
-$k+h^\vee$ (\cref{T5:sec:geometric}). \Cref{T5:fig:roadmap} shows the logic
+$k+h^\vee\sgn(k)$ (\cref{T5:sec:geometric}). \Cref{T5:fig:roadmap} shows the logic
 and where each piece is used later.
 
 \begin{figure}[htbp]
@@ -4645,7 +4645,7 @@ other two kinds of vector field in
 vector; its current $T^{\mu\nu}v_\nu$ is conserved in every theory. Middle: the
 dilatation $v=x$; its current has divergence $T^\mu{}_\mu$. Right: the special
 conformal field $v=2(b\cdot x)x-x^2b$ with $b=(1,0)$, whose components are
-$(x^2-y^2,\,2xy)$: the holomorphic field $v(z)=z^2$. It stretches
+$(x^2-y^2,\,2xy)$: the holomorphic field $v(z)=z^2$. It stretches areas
 by the position-dependent amount $\partial\cdot v=4(b\cdot x)$, so its current has
 divergence $2(b\cdot x)T^\mu{}_\mu$. The middle and right fields
 rescale lengths, uniformly and non-uniformly; both are symmetries only if the
@@ -4687,15 +4687,20 @@ transformation. With $T^\mu{}_\mu=\partial_\mu K^\mu$,
   \item Product rule backwards: $\partial_\mu(2(b\cdot x)K^\mu)=2b_\mu K^\mu+2(b\cdot x)\partial_\mu K^\mu$.
 \end{explain}
 The first term can be moved into the current. The second, $-2b\cdot K$, can
-also be written as a divergence for every $b$ exactly when
-$K_\mu=\partial_\mu L$ for some local scalar $L$ (then $b\cdot K=\partial_\mu(b^\mu L)$).
-In that case $C^\mu_b=v_\nu T^{\mu\nu}-2(b\cdot x)K^\mu+2b^\mu L$ is conserved. So:
+also be written as a divergence for every $b$ when
+$K_\mu=\partial^\nu L_{\nu\mu}$ for some local symmetric tensor $L_{\nu\mu}$ (then
+$b\cdot K=\partial^\nu(L_{\nu\mu}b^\mu)$). In that case
+$C^\mu_b=v_\nu T^{\mu\nu}-2(b\cdot x)K^\mu+2L^{\mu\nu}b_\nu$ is conserved. The simplest
+case is $L_{\nu\mu}=\delta_{\nu\mu}L$ with a local scalar $L$. The virial current is
+then a gradient, $K_\mu=\partial_\mu L$. So:
 
 \begin{keyidea}[when scale invariance becomes conformal invariance]
-A scale-invariant theory with $T^\mu{}_\mu=\partial_\mu K^\mu$ is conformally
-invariant if and only if the virial current is a gradient, $K_\mu=\partial_\mu L$
+In $d\ge3$, a scale-invariant theory with $T^\mu{}_\mu=\partial_\mu K^\mu$ is conformally
+invariant if and only if $K_\mu=\partial^\nu L_{\nu\mu}$ with a local symmetric $L_{\nu\mu}$
 (up to a separately conserved current, which does not contribute to the
-trace). In that case the \newterm{improved} stress tensor
+trace). In $d=2$ the condition is a gradient, $K_\mu=\partial_\mu L$, and in a
+unitary theory in $d\ge3$ the gradient is the only case that can occur
+\tfiveref{Nakayama 2013}. For a gradient the \newterm{improved} stress tensor
 \begin{equation}
   \Theta_{\mu\nu} \defeq T_{\mu\nu}+\frac1{d-1}\bigl(\partial_\mu\partial_\nu-\delta_{\mu\nu}\partial^2\bigr)L
   \label{T5:eq:improvement}
@@ -4749,7 +4754,7 @@ Callan, Coleman and Jackiw. In $d=2$ the trace vanishes already, without any
 improvement.
 \end{example}
 
-\begin{example}[Free Maxwell theory in $d\ne4$: scale but not conformal]
+\begin{example}[Free Maxwell theory away from $d=4$: scale but not conformal]
 \tfiveexlabel{T5:ex:maxwell}
 Take $S=\tfrac14\int F_{\mu\nu}F^{\mu\nu}$ in $d$ dimensions. The recipe of
 \cref{T5:subsec:conformal-maps} applied to $A_\mu$ gives a tensor that is not gauge
@@ -4782,23 +4787,25 @@ invariant. On shell ($\partial_\mu F^{\mu\nu}=0$),
         equation of motion and the antisymmetry of $F^{\mu\nu}$.
 \end{explain}
 So the theory is scale invariant with virial current
-$K^\mu=\frac{4-d}2A_\nu F^{\mu\nu}$. Is it a gradient $\partial^\mu L$ of a local
-\emph{gauge-invariant} scalar? $T^\mu{}_\mu$ has dimension $d$, so $\partial_\mu K^\mu$ does
-too, $[K]=d-1$, and $L$ would need dimension $d-2$. But $[A]=\frac{d-2}2$ and $[F]=\frac d2$, and every
-gauge-invariant local scalar is built from $F$ and its derivatives, the
-lowest being $F^2$ of dimension $d$. There is none of dimension $d-2$. So for
-$d\ne4$ the virial current cannot be removed and the free Maxwell field is
-scale invariant but \emph{not} conformally invariant. For $d>4$ the
+$K^\mu=\frac{4-d}2A_\nu F^{\mu\nu}$. Is it of the form $\partial_\nu L^{\nu\mu}$ with a local
+\emph{gauge-invariant} $L^{\nu\mu}$? $T^\mu{}_\mu$ has dimension $d$, so $\partial_\mu K^\mu$ does
+too, $[K]=d-1$, and $L^{\nu\mu}$ would need dimension $d-2$. But $[A]=\frac{d-2}2$ and $[F]=\frac d2$, and every
+gauge-invariant local operator bilinear in the field is built from two
+factors of $F$ and derivatives, so its dimension is at least $d$. There is
+none of dimension $d-2$. So for $d\ge3$, $d\ne4$, the virial current cannot be
+removed and the free Maxwell field is scale invariant but \emph{not}
+conformally invariant. (In $d=2$ it has no propagating modes.) For $d>4$ the
 representation theory of the conformal group gives an independent check:
 in a unitary CFT a primary 2-form must have $\Delta\ge d-2$ (the unitarity
-bound, Mack 1977), and $\Delta_F=\frac d2<d-2$ when $d>4$. (In $d=3$ the photon
-is dual to a free scalar, $F_{\mu\nu}=\epsilon_{\mu\nu\rho}\partial^\rho\phi$, and the
+bound: Mack 1977 for $d=4$, Metsaev 1995 and Minwalla 1997 for general $d$), and
+$\Delta_F=\frac d2<d-2$ when $d>4$. (In $d=3$ the photon
+is dual to a free scalar, $F_{\mu\nu}=i\,\epsilon_{\mu\nu\rho}\partial^\rho\phi$ in Euclidean signature, and the
 theory sits inside the conformal free-scalar theory; the subtlety there is
 the gauge non-invariance of $K^\mu$, not unitarity.)
 \end{example}
 
 \begin{pitfall}[what the Maxwell example does and does not show]
-Maxwell theory in $d\neq4$ is unitary, so it shows that ``unitary + scale
+Maxwell theory in $d\ge3$, $d\neq4$, is unitary, so it shows that ``unitary + scale
 invariant $\Rightarrow$ conformal'' is false as stated in general dimension.
 The loophole is that its virial current is not gauge invariant, so it is not
 a genuine local operator of the theory. Theories that are scale but not
@@ -4806,7 +4813,8 @@ conformally invariant with a genuine virial current are known only when
 unitarity (reflection positivity) fails; the standard example is the
 Riva--Cardy theory of elasticity, $\int\bigl[\tfrac14(\partial_\mu v_\nu-\partial_\nu v_\mu)^2
 +\tfrac\alpha2(\partial\cdot v)^2\bigr]$ for a displacement vector $v_\mu$ with no gauge
-symmetry, which is conformal only for $\alpha=(d-4)/d$ (Riva and Cardy 2005).
+symmetry, which for $d\ge3$ is conformal only for $\alpha=(d-4)/d$ (Riva and
+Cardy 2005; El-Showk, Nakayama and Rychkov 2011 for general $d$).
 Scale invariance for every $\alpha$ is quick to see. Any Lagrangian $\mathcal L$
 quadratic in the first derivatives of free fields $v_\rho$ has the conserved
 canonical tensor $T_c^{\mu\nu}=\pi^{\mu\rho}\partial^\nu v_\rho-\delta^{\mu\nu}\mathcal L$, with
@@ -4826,7 +4834,7 @@ $\pi^{\mu\rho}\defeq\partial\mathcal L/\partial(\partial_\mu v_\rho)$, and on sh
 So $\partial_\mu(x_\nu T_c^{\mu\nu})=T_c{}^\mu{}_\mu$ is a total derivative, and a conserved
 dilatation current exists. (For the free scalar, $\pi^\mu=\partial^\mu\varphi$, this
 gives $\frac{2-d}4\partial^2\varphi^2$, as in \cref{T5:ex:scalar-improvement}.) Whether
-the virial current can be made a gradient is decided by the symmetric
+the virial current has the form $\partial^\nu L_{\nu\mu}$ is decided by the symmetric
 stress tensor, and that is where $\alpha$ matters.
 \end{pitfall}
 
@@ -5063,8 +5071,8 @@ The gluon condensate, the non-perturbative part of
 $\langle\frac{\alpha_s}\pi F_cF_c\rangle$, is about $0.012\ {\rm GeV}^4$ \tfiveref{Shifman, Vainshtein,
 Zakharov 1979}. With $n_f=3$ light flavours, $b_0=9$ and
 $\epsilon\approx-\frac9{32}\cdot0.012\ {\rm GeV}^4\approx-(0.24\ {\rm GeV})^4$. The confining vacuum lies
-below the perturbative one. This energy difference is the bag constant of
-bag models of hadrons.
+below the perturbative one. This energy difference plays the role of the bag
+constant of bag models of hadrons.
 \end{example}
 
 % ------------------------------------------------------------
@@ -5218,9 +5226,9 @@ infinite-dimensional (Virasoro) symmetry of two-dimensional CFT follows
   \node[lbl,bdryred,anchor=west] at (3.25,0) {$\tau=0$ (reflection plane)};
   \draw[->,faint] (-2.6,-2.4) -- (-2.6,2.5) node[above,black,lbl] {Euclidean time $\tau$};
   \fill[accent] (0,1.5) circle (2pt);
-  \node[lbl,anchor=west] at (0.15,1.5) {$\Theta(\tfrac\tau2)$};
+  \node[lbl,align=left,anchor=west] at (0.15,1.4) {$\Theta(\tfrac\tau2)$,\\ the mirror image};
   \fill[accent] (0,-1.5) circle (2pt);
-  \node[lbl,anchor=west] at (0.15,-1.5) {$\Theta(-\tfrac\tau2)$, the mirror image};
+  \node[lbl,anchor=west] at (0.15,-1.5) {$\Theta(-\tfrac\tau2)$};
   \draw[form,thick] (-1.4,0) -- (1.4,0);
   \node[lbl,formblue,anchor=south] at (-1.6,0.1) {states $\ket n$};
   \draw[->,tangentgreen,thick] (0,1.3) -- (0,0.15);
@@ -5229,7 +5237,7 @@ infinite-dimensional (Virasoro) symmetry of two-dimensional CFT follows
 \end{tikzpicture}
 \caption{Reflection positivity. A two-point function of a Hermitian operator
 at Euclidean times $\pm\tau/2$ is the norm of the state $e^{-H\tau/2}\Theta\ket0$
-that the upper operator creates on the slice $\tau=0$; the lower operator is
+that the lower operator creates on the slice $\tau=0$; the upper operator is
 its mirror image. Such a correlator is a sum of squares, so it
 can vanish only if the operator annihilates the vacuum. This is the step
 that needs unitarity, and it fails for the non-unitary Riva--Cardy theory.}
@@ -5243,9 +5251,9 @@ correlator of $\mathcal O$ with itself grows like $\ln r$ instead of being a
 power, and $F,G,H$ acquire powers of $\ln r$. Then $\dot F,\dot G,\dot H\neq0$,
 the conservation equations no longer force $H=0$, and the theorem fails
 (Nakayama 2013, \S5.3.1). This is not academic: the string
-worldsheet theory for a non-compact target space has such operators (and is
-not unitary either), which is why string theory must check conformal, not
-just scale, invariance \nashref{Ch.~9} (\cref{ch:strings}).
+worldsheet theory for a non-compact target space has such operators, and for
+a Lorentzian target it is not unitary either. This is why string theory must
+check conformal, not just scale, invariance \nashref{Ch.~9} (\cref{ch:strings}).
 
 \begin{figure}[htbp]
 \centering
@@ -5257,7 +5265,7 @@ just scale, invariance \nashref{Ch.~9} (\cref{ch:strings}).
   arr/.style={->,thick,accent}]
   \node[box] (fp) at (0,0) {RG fixed point\\ $\beta(g^*)=0$};
   \node[box] (sc) at (0,-1.7) {scale invariance\\ $T^\mu{}_\mu=\partial_\mu K^\mu$};
-  \node[box] (grad) at (0,-3.4) {virial current is a gradient $K_\mu=\partial_\mu L$};
+  \node[box] (grad) at (0,-3.4) {virial current $K_\mu=\partial^\nu L_{\nu\mu}$\\ (in $d=2$: $\partial_\mu L$)};
   \node[box] (cft) at (0,-5.7) {improved $\Theta_{\mu\nu}$ traceless:\\ conformal invariance};
   \node[box] (twod) at (5.2,-3.4) {$d=2$: automatic if unitary, discrete spectrum};
   \node[warn] (max) at (-5.2,-3.4) {can fail: Maxwell $d\ne4$ ($K$ not gauge invariant), Riva--Cardy (not unitary)};
@@ -5273,7 +5281,8 @@ just scale, invariance \nashref{Ch.~9} (\cref{ch:strings}).
 \cref{T5:subsec:currents}. The box on the right is the
 Zamolodchikov--Polchinski theorem; the red box on the left lists the ways the
 middle step can fail. The only non-trivial condition between a
-fixed point and a CFT is whether the virial current is a gradient.}
+fixed point and a CFT is whether the virial current has the form
+$\partial^\nu L_{\nu\mu}$, which in $d=2$ means a gradient $\partial_\mu L$.}
 \label{T5:fig:logic}
 \end{figure}
 
@@ -5289,10 +5298,10 @@ Wilson--Fisher points, minimal models) conformal invariance is established.
 ``A necessary, but insufficient, condition for a theory to possess conformal
 invariance is that the renormalisation group flow has a fixed point.'' The
 fixed point gives scale invariance. The extra condition is that the virial
-current be a gradient (\cref{T5:subsec:currents}), and in two dimensions,
-for the unitary theories with discrete spectra that Nash has in mind (critical
-statistical models, unitary minimal models), it is automatic
-(\cref{T5:subsec:2d-theorem}). So for Nash's purposes the ``insufficient''
+current be a gradient in two dimensions, or $\partial^\nu L_{\nu\mu}$ in higher ones
+(\cref{T5:subsec:currents}). For the unitary two-dimensional theories with
+discrete spectra that Nash has in mind (critical statistical models, unitary
+minimal models), it is automatic (\cref{T5:subsec:2d-theorem}). So for Nash's purposes the ``insufficient''
 condition is in fact sufficient; in string theory, where the worldsheet
 theory is not unitary, it is not.
 \end{nashsays}
@@ -5302,10 +5311,11 @@ theory is not unitary, it is not.
   \item For a vector field $v$, $\partial_\mu(T^{\mu\nu}v_\nu)=\tfrac12T^{\mu\nu}(\partial_\mu v_\nu+\partial_\nu v_\mu)$:
         dilatations and conformal maps see only the trace $T^\mu{}_\mu$.
   \item Scale invariance $\Leftrightarrow$ $T^\mu{}_\mu=\partial_\mu K^\mu$ (virial current).
-        Conformal invariance $\Leftrightarrow$ in addition $K_\mu=\partial_\mu L$; then
+        Conformal invariance in $d\ge3$ $\Leftrightarrow$ in addition $K_\mu=\partial^\nu L_{\nu\mu}$. In
+        $d=2$, and for unitary theories, this means $K_\mu=\partial_\mu L$; then
         $\Theta_{\mu\nu}=T_{\mu\nu}+\frac1{d-1}(\partial_\mu\partial_\nu-\delta_{\mu\nu}\partial^2)L$ is traceless.
   \item Free scalar: $L=\frac{2-d}4\varphi^2$, conformal in all $d$. Free Maxwell in
-        $d\ne4$: $K^\mu=\frac{4-d}2A_\nu F^{\mu\nu}$, scale but not conformal.
+        $d\ge3$, $d\ne4$: $K^\mu=\frac{4-d}2A_\nu F^{\mu\nu}$, scale but not conformal.
   \item In 2D, conservation gives $\dot F=-\dot G+3G$, $\dot G-G=-\dot H+2H$; scale
         invariance makes $F,G,H$ constant, so $G=H=0$; reflection positivity
         then forces $\Theta=0$.
@@ -5472,7 +5482,7 @@ $\Lambda_0$ with $g_0$:
 \end{explain}
 So the coupling blows up at $\Lambda=\Lambda_*$ (at one loop; in practice it becomes
 of order one near there), and every mass of the theory is a pure number times
-$\Lambda_*$. In QCD this is $\Lambda_{\rm QCD}\approx200\,$MeV, which sets the proton
+$\Lambda_*$. In QCD this is $\Lambda_{\rm QCD}$, a few hundred MeV, which sets the proton
 mass. A dimensionless parameter has been traded for a scale: this is
 \newterm{dimensional transmutation} (\qftref{\S15.9.4}).
 \end{example}
@@ -5650,7 +5660,8 @@ fields $X^\mu(\sigma)$ on it, the position of the string in space-time. In flat
 space-time they are free fields. In a curved space-time the flat metric is
 replaced by a metric $G_{\mu\nu}(X)$, and the theory is no longer free. Is it still
 scale invariant, as string theory requires? This subsection computes the
-answer: only if $G$ is Ricci flat, to first order in the curvature.
+answer: with no other background field, only if $G$ is Ricci flat, to first
+order in the curvature.
 
 \begin{workdef}[nonlinear sigma model]
 A \newterm{nonlinear sigma model} is a field theory whose field is a map
@@ -6025,8 +6036,8 @@ effect of $G$. Under $g\to e^{2\delta\omega}g$ in two dimensions $\sqrt g\,R^{(2
         $B$ and $\Phi$ corrections to it are of higher order.
 \end{explain}
 So the dilaton adds $-\nabla_\mu\nabla_\nu\Phi\,\partial X^\mu\partial X^\nu$ to $T^a{}_a$, which in the form \eqref{T5:eq:sigma-trace} is a
-shift $\beta^G_{\mu\nu}\to\beta^G_{\mu\nu}+2\alpha'\nabla_\mu\nabla_\nu\Phi$. The complete one-loop result has the same
-structure for all three fields.
+shift $\beta^G_{\mu\nu}\to\beta^G_{\mu\nu}+2\alpha'\nabla_\mu\nabla_\nu\Phi$. The complete result to order $\alpha'$ has the
+same structure for all three fields.
 
 \begin{keyidea}[the string's $\beta$-functions]
 With the conventions of \eqref{T5:eq:sigma-full} and $T^{ab}=(4\pi/\sqrt g)\,\delta S/\delta g_{ab}$,
@@ -6041,10 +6052,11 @@ and \tfiveref{Polchinski, (3.7.14)}
   \beta^\Phi&=\frac{D-26}6-\tfrac{\alpha'}2\nabla^2\Phi+\alpha'\nabla_\omega\Phi\nabla^\omega\Phi-\tfrac{\alpha'}{24}H_{\mu\nu\lambda}H^{\mu\nu\lambda}+O(\alpha'^2).
 \end{align*}
 Weyl invariance, $\beta^G=\beta^B=\beta^\Phi=0$, is Einstein's equation with sources, a
-Maxwell equation for $B$, and a condition that fixes the number of
-dimensions. The $R_{\mu\nu}$ and $\nabla\nabla\Phi$ terms are derived above; the $\frac{D-26}6$ is the flat-space
+Maxwell equation for $B$, and a condition that fixes $D=26$ when $\Phi$ is
+constant and $H=0$. The $R_{\mu\nu}$ and $\nabla\nabla\Phi$ terms are derived above; the $\frac{D-26}6$ is the flat-space
 conformal anomaly of $D$ scalars and the ghosts (\cref{ch:strings,ch:anomalies}); the $H$
-terms come from the same tadpole with the connection $\Gamma^\mu_{\nu\rho}\pm\frac12H^\mu{}_{\nu\rho}$.
+terms of $\beta^G$ and $\beta^B$ come from the same tadpole with the connection
+$\Gamma^\mu_{\nu\rho}\pm\frac12H^\mu{}_{\nu\rho}$, and the $H^2$ term of $\beta^\Phi$ is a two-loop term.
 \end{keyidea}
 
 \begin{example}[The linear dilaton: $D\neq26$ with a tilted string coupling]
@@ -6067,7 +6079,7 @@ missing central charge, $c=D+6\alpha'V^2=26$ \tfiveref{Polchinski, (3.7.18)}.
 At a fixed point with $B=0$ and constant $\Phi$, \eqref{T5:eq:sigma-beta} says $R_{\mu\nu}=0$: the
 target is Ricci flat. Flat tori are fixed points for every choice of radii,
 a whole manifold of fixed points (the radii are exactly marginal couplings).
-Curved Ricci-flat examples are the K3 surface and the Calabi--Yau spaces
+Curved examples, at one loop, are the K3 surface and the Calabi--Yau spaces
 of string compactification. Away from a fixed point, in the RG time
 $t=\ln(\mu_0/\mu)$ of \eqref{T5:eq:flow} that runs towards the infrared,
 \begin{equation}
@@ -6128,7 +6140,8 @@ $r^2(t)=r_0^2-\alpha'(n-2)t$ reaches zero at
   \item $t=\ln(\mu_0/\mu)$, and the formula for $\Lambda_{O(n)}$ in \cref{T5:ex:On-freedom}.
 \end{explain}
 The finite-time singularity of Ricci flow on a round sphere and the
-dynamically generated mass of the $O(n)$ model are the same event. For a
+dynamically generated mass of the $O(n)$ model are set by the same scale at one
+loop. For a
 two-dimensional target, $R_{\mu\nu}=KG_{\mu\nu}$ with $K$ the Gauss curvature, and the
 same computation with $n=3$ shows that the area $4\pi r^2$ decreases at the
 constant rate $4\pi\alpha'$: the rate is $\alpha'\int K\,\dd A=2\pi\alpha'\chi(S^2)$ by Gauss--Bonnet (\cref{ch:stokes}).
@@ -6137,13 +6150,13 @@ constant rate $4\pi\alpha'$: the rate is $\alpha'\int K\,\dd A=2\pi\alpha'\chi(S
 \begin{pitfall}[what is and is not fixed about $\beta^G$]
 \begin{itemize}
   \item $\beta^G$ is defined only up to a change of coordinates on the target. A
-        field redefinition $X^\mu\to X^\mu+\epsilon v^\mu(X)$ changes $G$ by $\nabla_\mu v_\nu+\nabla_\nu v_\mu$ and describes the
+        field redefinition $X^\mu\to X^\mu+\epsilon v^\mu(X)$ changes $G$ by $\epsilon(\nabla_\mu v_\nu+\nabla_\nu v_\mu)$ and describes the
         same theory, so $\beta^G_{\mu\nu}$ and $\beta^G_{\mu\nu}+\nabla_\mu v_\nu+\nabla_\nu v_\mu$ are equivalent flows. The dilaton term is of this
         form, $2\alpha'\nabla_\mu\nabla_\nu\Phi=\nabla_\mu v_\nu+\nabla_\nu v_\mu$ with $v=\alpha'\nabla\Phi$, which is why Perelman's version of Ricci
         flow carries an extra function that plays the role of the dilaton.
   \item Two signs are easy to lose when deriving \eqref{T5:eq:sigma-trace} in dimensional
         regularisation instead. In $d=2-\eps$, $\sqrt g\,g^{ab}\to e^{(d-2)\delta\omega}\sqrt g\,g^{ab}$, so the classical Weyl
-        variation is $-\eps\,\delta\omega$ times the action. And $\int\dd^d\sigma\,\partial X\partial X$ has mass dimension $-\eps$, so
+        variation is $-\eps\,\delta\omega$ times the action. And $\int\dd^d\sigma\,\partial X\partial X$ has mass dimension $\eps$, so
         the bare coupling $\lambda_0=G_0/\alpha'_0$ carries $\mu^{-\eps}$, $\lambda_0=\mu^{-\eps}(\lambda+\text{poles})$, which gives
         $\eps\lambda_0=\beta\,\partial\lambda_0/\partial\lambda$. Together, $T^a{}_a=-2\pi\eps\lambda_0\mathcal O=-2\pi\beta\,[\mathcal O]$, in agreement with
         \eqref{T5:eq:sigma-trace}. A derivative with respect to $g^{ab}$ instead of $g_{ab}$ in the
@@ -6180,7 +6193,7 @@ $N$-dimensional representation. This is the weight $e^{-ikS(A)/4\pi}$ of \cref{c
 since $2\pi/8\pi^2=1/4\pi$. A large gauge transformation changes $\mathrm{CS}(A)$ by an integer
 (\cref{ch:tqft}), so $e^{2\pi ik\,\mathrm{CS}}$ is gauge invariant only for integer $k$. The
 coupling $1/k$ is \emph{quantised}. It cannot run: a $\beta$-function would move it
-continuously. Yet every semiclassical formula of \cref{ch:tqft} for $\SU(2)$
+continuously. Yet every exact answer of \cref{ch:tqft} for $\SU(2)$
 contains $k+2$, not $k$. This subsection derives the shift
 $k\to k+h^\vee\,\sgn(k)$ from the phase of the one-loop determinant.
 
@@ -6191,11 +6204,13 @@ The \newterm{dual Coxeter number} $h^\vee$ of a simple Lie group is the number w
 \]
 where $\tr_{\rm adj}$ is the trace in the adjoint representation
 \unpack{the matrices by which $X$ acts on the Lie algebra itself, $Y\mapsto[X,Y]$, the representation of the gluons}
-and $\tr$ the trace in the fundamental one
-\unpack{the $N\times N$ matrices, the representation of the quarks}.
+and $\tr$ the trace normalised so that the long roots have length squared $2$.
+For $\SU(N)$ and $\Sp(N)$ this is the trace in the fundamental representation
+\unpack{for $\SU(N)$ the $N\times N$ matrices, the representation of the quarks},
+and for $\Spin(N)$, $N\ge5$, it is half the trace in the vector representation.
 It measures how strongly the gauge field acts on itself, compared with how
 strongly it acts on a quark. \emph{Recipe:} compute both traces for one
-generator and divide. For $\SU(N)$, $h^\vee=N$. The values for the other groups
+generator; their ratio is $2h^\vee$. For $\SU(N)$, $h^\vee=N$. The values for the other groups
 are in the table of \cref{ch:instantons}.
 \end{workdef}
 
@@ -6268,14 +6283,15 @@ below has the same shape, with slope $8h^\vee$.
     \addplot[very thick,formblue,domain=\m+0.02:\m+0.98,samples=2] {1-2*(x-\m)};
     \addplot[thick,bdryred,densely dashed] coordinates {(\m+1,-1) (\m+1,1)};
   }
-  \addplot[only marks,mark=*,mark size=1.6pt,bdryred] coordinates {(0,1) (1,1) (2,1)};
-  \addplot[only marks,mark=o,mark size=1.6pt,bdryred] coordinates {(0,-1) (1,-1) (2,-1)};
+  \addplot[only marks,mark=*,mark size=1.6pt,bdryred] coordinates {(0,0) (1,0) (2,0)};
+  \addplot[only marks,mark=o,mark size=1.6pt,bdryred] coordinates {(0,1) (1,1) (2,1) (0,-1) (1,-1) (2,-1)};
 \end{axis}
 \end{tikzpicture}
 \caption{Spectral asymmetry of $-i\,\dd/\dd x$ on a circle as the connection is
 changed. Between integers, $\eta=1-2\alpha$ falls linearly (blue): this is the part
 fixed by the local index density. At each integer one eigenvalue crosses
-zero and $\eta$ jumps up by $2$ (red dashes), which multiplies the phase $e^{i\pi\eta/4}$
+zero, where the spectrum is symmetric and $\eta=0$ (dots), and $\eta$ jumps up by $2$
+(red dashes), which multiplies the phase $e^{i\pi\eta/4}$
 by $i$. The Chern--Simons case has the same shape: a linear rise $8h^\vee\,\mathrm{CS}(A)$
 interrupted by jumps of $\pm2$.}
 \label{T5:fig:eta-saw}
@@ -6328,7 +6344,7 @@ $M$ carrying the trivial connection and $A$. Seen from inside, the normal at
 the right end points backwards in $t$, so the boundary operator there is $-D_A$
 and contributes $-\eta(A)$. The index density in between is local and integrates
 to a Chern--Simons functional. The index is an integer, so the difference of
-the two eta invariants is that local integral up to integers.}
+the two eta invariants is $-2$ times that local integral, up to an integer.}
 \label{T5:fig:cs-cylinder}
 \end{figure}
 
@@ -6414,7 +6430,13 @@ connection is
   k\ \longrightarrow\ k+h^\vee\sgn(k),\qquad k\to k+2\ \text{ for }\SU(2),\ k>0 .
 \]
 The shift is an integer, so the renormalised weight is still gauge invariant.
-The other two factors do not depend on the level. The integer bracket gives
+Its size belongs to the regularisation. The eta invariant gives $h^\vee\sgn(k)$, a
+Yang--Mills regulator gives the same, and dimensional reduction gives no
+shift \tfiveref{Chen, Semenoff and Wu 1992}. In the first two, $k$ in the action is
+the level of the current algebra of \cref{ch:cft}; in the third, the
+coefficient in the action has to be $k+h^\vee\sgn(k)$ for the same theory. In
+every regularisation the observables of the level-$k$ theory depend on
+$k+h^\vee\sgn(k)$. The other two factors depend on the level only through $\sgn(k)$. The integer bracket gives
 an eighth root of unity for each flat connection (Witten's spectral-flow
 phase). $\eta(0)$ does not depend on $A$ but depends on the metric of $M$; APS
 applied to a family of metrics shows that its variation is the
@@ -6424,8 +6446,8 @@ the framing dependence of \cref{ch:tqft} \tfiveref{Witten 1989, \S2}.
 
 \begin{example}[$\SU(2)$: the exact answers know about $k+2$]
 \tfiveexlabel{T5:ex:su2-shift}
-With $h^\vee=2$ the one-loop answer for $S^3$ is a function of $k+2$. The exact
-result of \cref{ch:tqft} is $Z(S^3)=\sqrt{2/(k+2)}\,\sin(\pi/(k+2))$. Expanding,
+For $S^3$ the exact result of \cref{ch:tqft} is
+$Z(S^3)=\sqrt{2/(k+2)}\,\sin(\pi/(k+2))$, a function of $k+h^\vee$ with $h^\vee=2$. Expanding,
 \[
   Z(S^3)\eqby{1}\sqrt{\frac2{k+2}}\Bigl(\frac\pi{k+2}+O\bigl((k+2)^{-3}\bigr)\Bigr)
   =\sqrt2\,\pi\,(k+2)^{-3/2}\bigl(1+O(k^{-2})\bigr) .
@@ -6434,8 +6456,11 @@ result of \cref{ch:tqft} is $Z(S^3)=\sqrt{2/(k+2)}\,\sin(\pi/(k+2))$. Expanding,
   \item $\sin x=x-x^3/6+\dots$ with $x=\pi/(k+2)$.
 \end{explain}
 The power $k^{-3/2}$ is the one-loop count of the three zero modes of the trivial
-connection, and the $+2$ is the level shift: at $k=10$ the exact value is $0.1057$,
-while $\sqrt2\pi(k+2)^{-3/2}=0.1069$ and $\sqrt2\pi k^{-3/2}=0.1405$. The same denominator appears in
+connection, and $\sqrt2\,\pi\,k^{-3/2}$ is the one-loop answer. Writing it with $k+2$
+absorbs the whole correction of relative order $1/k$, a two-loop effect: at $k=10$ the
+exact value is $0.1057$, while $\sqrt2\pi(k+2)^{-3/2}=0.1069$ and $\sqrt2\pi k^{-3/2}=0.1405$.
+The trivial connection is the only flat one on $S^3$, and it has $\mathrm{CS}=0$, so
+this value does not test the shift in the phase. The same denominator appears in
 the $\SU(2)_k$ WZW model of \cref{ch:cft}: the central charge $c=3k/(k+2)$ and the
 conformal weights $j(j+1)/(k+2)$ come from the Sugawara construction, whose
 normalisation is $k+h^\vee$.
@@ -6467,11 +6492,9 @@ heavy fields at all.
 
 \begin{pitfall}[which $\eta$, which power]
 Books write the one-loop phase as $e^{i\pi\eta/4}$, $e^{i\pi\eta/2}$ or $e^{-i\pi\eta/4}$, depending on whether
-$\eta$ is taken for $D$ on $\Omega^1\oplus\Omega^0$ (as here), for the operator on all odd forms, or for
-$\hodge\dd$ on 1-forms alone, and on the sign of the exponent. The statement that does
-not depend on these choices is the coefficient of $\mathrm{CS}(A)$ in the logarithm of the
-phase, $2\pi ih^\vee\sgn(k)$. A check of any convention: it must reproduce
-$\sqrt2\pi(k+2)^{-3/2}$ for $Z(S^3)$ at $G=\SU(2)$.
+$\eta$ counts each eigenvalue with weight $1$ (as here) or $\frac12$ (Witten), and on the sign
+of the exponent. In all of them the loop adds to the classical coefficient of $\mathrm{CS}(A)$ with
+the same sign, so $\abs k\to\abs k+h^\vee$.
 \end{pitfall}
 
 \begin{recap}
@@ -6577,7 +6600,7 @@ Wilson--Fisher point & $\bar u^*=\frac23\eps$, $\nu=\frac12+\frac\eps{12}$ & \cr
 Callan--Symanzik equation & $[\mu\partial_\mu+\beta\partial_\lambda+n\gamma]G^{(n)}=0$; at $\beta(\lambda^*)=0$, $\Delta=\Delta_{\rm cl}+\gamma(\lambda^*)$ & \cref{ch:cft} (power laws)\\
 one-loop $\varphi^4$ & $\beta=3\lambda^2/16\pi^2$ in $d=4$; $-\eps\lambda$ added gives Wilson--Fisher & \cref{ch:cft} (Ising exponents)\\
 one-loop Yang--Mills & $\beta=-\frac{g^3}{16\pi^2}(\frac{11N}3-\frac{2n_f}3)$, $\frac{11}3=4-\frac13$ (spin, orbit) & \cref{ch:instantons} ($e^{-8\pi^2/g^2}$), \cref{ch:massgap}\\
-virial current, improvement & scale $\Rightarrow$ conformal iff $K_\mu=\partial_\mu L$ & \cref{ch:cft,ch:strings}\\
+virial current, improvement & scale $\Rightarrow$ conformal iff $K_\mu=\partial^\nu L_{\nu\mu}$ ($d=2$: $\partial_\mu L$) & \cref{ch:cft,ch:strings}\\
 $T^\mu{}_\mu=-\beta^i\mathcal O_i$ & trace measures running & \cref{ch:strings} (Weyl anomaly, Einstein eqs), \cref{ch:anomalies} (scale anomaly, Adler--Bardeen)\\
 QCD trace anomaly & $\theta^\mu{}_\mu=\frac{\beta}{2g}F_cF_c+\sum_q(1+\gamma_m)m_q\bar\psi_q\psi_q$; the proton mass & \cref{ch:anomalies} (scale versus chiral anomaly)\\
 2D scale $\Rightarrow$ conformal & $G=H=0$, reflection positivity & \cref{ch:cft}\\
@@ -6585,18 +6608,19 @@ $C$-function, gradient flow & $C$ decreases, Morse index $=$ number of relevant 
 QFT $=$ trajectory & UV CFT $+$ relevant operators $\to$ IR CFT or gapped & \cref{ch:tqft} (TQFT as IR limit, CS level shift)\\
 dimensional transmutation & $\Lambda_*=\Lambda e^{-1/bg}$ & \cref{ch:instantons,ch:anomalies}\\
 sigma-model $\beta$ & $\beta^G_{\mu\nu}=\alpha'R_{\mu\nu}$ (+ dilaton, $H$); fixed point $R_{\mu\nu}=0$; flow is Ricci flow & \cref{ch:strings} (Einstein equations from Weyl invariance)\\
-Chern--Simons level shift & $\eta(A)=\eta(0)+8h^\vee\mathrm{CS}(A)+$ integer, so $k\to k+h^\vee$ ($k+2$ for $\SU(2)$) & \cref{ch:tqft} ($Z(S^3)$, $q=e^{2\pi i/(k+2)}$)\\
+Chern--Simons level shift & $\eta(A)=\eta(0)+8h^\vee\mathrm{CS}(A)+$ integer, so $k\to k+h^\vee\sgn(k)$ ($k+2$ for $\SU(2)$, $k>0$) & \cref{ch:tqft} ($Z(S^3)$, $q=e^{2\pi i/(k+2)}$)\\
 \bottomrule
 \end{tabularx}
 \end{center}
 
 Two uses deserve a sentence each. In \cref{ch:morse} the RG reappears as a
-gradient flow: in two dimensions $\beta^i=-\mathsf G^{ij}\partial_j(C/6\pi^2)$, and the
+gradient flow: in two dimensions, to the order computed there,
+$\beta^i=-\mathsf G^{ij}\partial_j(C/6\pi^2)$, and the
 Morse index of $C$ at a fixed point is its number of relevant operators
 (\cref{11rg:subsec:gradient}). In \cref{ch:tqft} a topological theory describes the long-distance
 behaviour of a gapped phase. Three-dimensional Yang--Mills theory with a
 Chern--Simons term gives an example. The coefficient $1/g^2$ of the
 Yang--Mills term has negative mass dimension, making that term irrelevant
 at long distances. The infrared theory is therefore Chern--Simons theory.
-For $\SU(2)$, the level shift $k\to k+2$ is the one-loop renormalisation
+For $\SU(2)$ and $k>0$, the level shift $k\to k+2$ is the one-loop renormalisation
 of its quantised coupling (\cref{T5:subsec:cs-shift}).

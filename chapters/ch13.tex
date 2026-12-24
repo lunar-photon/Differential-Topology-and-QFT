@@ -89,7 +89,7 @@ monopole-instanton & a tunnelling event in 2+1 dimensions that changes magnetic 
 topological mass & a photon mass from a Chern--Simons term \\
 $\theta$-term & $i\theta\times$(integer winding number) in the Euclidean action \\
 't Hooft anomaly & a symmetry that cannot be coupled to background fields consistently \\
-trivially gapped & gapped, one vacuum, no topological order \\
+trivially gapped & gapped, one vacuum, no topological order or topological response \\
 \bottomrule
 \end{tabular}
 \end{dictionary}
@@ -298,7 +298,7 @@ Physicists say ``a massive theory'' to mean a theory in which \emph{all}
 excitations are massive. Such a theory is gapped by \eqref{13a:eq:gap-mass}.
 A theory in which \emph{some} particles are massive, like QED or the Standard
 Model, need not be gapped. There are also gapless theories with no particles at
-all: a conformal field theory (\cref{ch:cft}) has a continuum of states reaching
+all: an interacting conformal field theory (\cref{ch:cft}) has a continuum of states reaching
 down to zero energy and no isolated one-particle lines.
 \end{pitfall}
 
@@ -365,8 +365,8 @@ $2m$. (b) QED: the heavy electron pair threshold at $2m_e$ is irrelevant,
 because two back-to-back photons fill the spectrum down to zero. (c)
 Goldstone bosons do the same. (d) A spontaneously broken discrete symmetry:
 two vacua, then a gap. (e) Topological order on a torus: several vacua, split
-only by an amount exponentially small in the system size, then a gap. (f) A
-conformal field theory: a continuum from zero, with no particles.}
+only by an amount exponentially small in the system size, then a gap. (f) An
+interacting conformal field theory: a continuum from zero, with no particles.}
 \label{13a:fig:spectra}
 \end{figure}
 
@@ -467,24 +467,29 @@ coupling: two phases, each with a mass gap and a unique vacuum. Choosing one
 vacuum is choosing one ``phase''.
 
 \paragraph{Topological order.} Some gapped phases have several vacua that are
-not related by any symmetry. Their number depends on the topology of space:
+not related by any ordinary symmetry. Their number depends on the topology of space:
 one vacuum on a sphere, four on a torus for the simplest example (the $\Z_2$
 toric code of \cref{13a:subsec:ir-tqft}). No local operator distinguishes these
 vacua, and in a box of size $L$ they are split only by an amount of order
 $e^{-L/\xi}$ (\cref{13a:fig:spectra}(e)). The low-energy physics is a
 topological quantum field theory (\cref{ch:tqft}).
 
-\begin{keyidea}[three kinds of gapped phase]
+\begin{keyidea}[four kinds of gapped phase]
 \begin{itemize}[nosep]
   \item \emph{Trivially gapped:} one vacuum on every spatial manifold, and no
-        topological response. This is the phase of a free massive field.
+        topological response. This is the phase of a free massive scalar.
+  \item \emph{Symmetry-protected:} one vacuum on every spatial manifold without
+        boundary, but a topological response to background fields of the
+        symmetry, and edge states at a boundary (the Haldane phase of
+        \cref{13a:ex:aklt}).
   \item \emph{Gapped with broken symmetry:} several vacua, permuted by a broken
         discrete symmetry.
   \item \emph{Gapped with topological order:} vacua whose number depends on the
-        topology of space, not related by symmetry.
+        topology of space, not related by any ordinary symmetry.
 \end{itemize}
-In all three the spectrum above the vacua has a gap. \Cref{13a:sec:anomalies}
-shows that anomalies can rule out the first kind while allowing the other two.
+In all four the spectrum above the vacua has a gap. \Cref{13a:sec:anomalies}
+shows that anomalies can rule out the first two kinds while allowing the other
+two.
 \end{keyidea}
 
 % ------------------------------------------------------------
@@ -492,7 +497,7 @@ shows that anomalies can rule out the first kind while allowing the other two.
 \label{13a:subsec:finitevolume}
 
 The definition insists on infinite volume, and for good reason. In a finite box
-every spectrum is discrete, so every finite system is ``gapped'' in a trivial
+the spectrum is normally discrete, so a finite system is ``gapped'' in a trivial
 sense. What matters is how the lowest gaps behave as the size $L$ grows. There
 are three typical behaviours.
 
@@ -507,8 +512,9 @@ $n\in\Z$. The lowest excitation with nonzero momentum has energy
   \item A massless particle has $E=|p|$.
   \item $n=\pm1$.
 \end{explain}
-In a finite box the gap is $2\pi/L>0$, but it closes like $1/L$. This $1/L$
-closing is the fingerprint of a gapless theory. For a massive scalar the same
+In a finite box this level lies at $2\pi/L>0$, but it closes like $1/L$. The constant
+mode of the field adds its own levels, at $n^2/(2R^2L)$ when the field is
+periodic with period $2\pi R$, and a continuum from zero when it is not. Closing like $1/L$ is the fingerprint of a relativistic gapless theory. For a massive scalar the
 lowest state (one particle at rest, $p=0$) has $E_1-E_0=m$ for every $L$, and
 the gap stays open.
 \end{example}
@@ -523,8 +529,10 @@ where $\sigma^{x,z}_j$ are Pauli matrices on site $j$. This model can be solved
 exactly by turning spins into free fermions (the Jordan--Wigner
 transformation), and the single-fermion energies are
 \[
-  \varepsilon_k = 2\sqrt{J^2+h^2-2Jh\cos k},\qquad k\in\bigl\{\tfrac{2\pi n}{L}\bigr\}.
+  \varepsilon_k = 2\sqrt{J^2+h^2-2Jh\cos k},
 \]
+with $k=2\pi n/L$ when the number of fermions is odd and $k=(2n+1)\pi/L$ when it is even
+(a fermion at site $j$ means $\sigma^x_j=-1$).
 The smallest value is at $k=0$:
 \begin{align*}
   \varepsilon_{0}
@@ -545,9 +553,12 @@ The smallest value is at $k=0$:
         the term $-h\sigma^x$ must flip all $L$ spins, so their splitting
         appears first at order $h^L$ in perturbation theory and is of order
         $J(h/J)^L=Je^{-L\ln(J/h)}$, exponentially small in $L$. Above this pair
-        there is a gap $2(J-h)$.
-  \item \emph{$h=J$ (critical):} $\varepsilon_k=4J|\sin(k/2)|$, so the lowest
-        excitation with $k=2\pi/L$ costs about $2\pi J/L$. The gap closes like
+        there is a gap $4(J-h)$: on a ring domain walls come in pairs, and each
+        costs at least $2(J-h)$.
+  \item \emph{$h=J$ (critical):} $\varepsilon_k=4J|\sin(k/2)|$ vanishes linearly at
+        $k=0$, so the levels are spaced like $1/L$. The lowest one lies at
+        $\pi J/(2L)$, the difference between the ground-state energies for odd
+        and even fermion number. The gap closes like
         $1/L$, and the long-distance theory is a conformal field theory (the
         critical Ising model of \cref{ch:cft}).
 \end{itemize}
@@ -637,8 +648,8 @@ critical Ising model & continuum from $0$ & no \\
   \item Gapped phases may have several vacua, from broken discrete symmetry or
         from topological order.
   \item In a box of size $L$, gapped theories keep a finite $\Delta$ (after
-        exponentially split vacua are merged). Gapless theories have levels
-        falling like $1/L$.
+        exponentially split vacua are merged). Relativistic gapless theories
+        have levels falling like $1/L$.
 \end{itemize}
 \end{recap}
 
@@ -951,14 +962,15 @@ $\sum_n\to\int\frac{\dd^{d-1}q}{(2\pi)^{d-1}2\omega_q}$, and
 so $\rho(\mu^2)=\delta(\mu^2-m^2)$ and \eqref{13a:eq:kl} returns $G_m$, as it must.
 
 \begin{keyidea}[K\"all\'en--Lehmann]
-Any two-point function in a unitary Lorentz-invariant theory is a positive
-superposition of free propagators,
+The two-point function of a scalar operator with its adjoint, in a unitary
+Lorentz-invariant theory, is a positive superposition of free propagators,
 \[
   G_c(x)=\int_0^\infty\dd\mu^2\,\rho(\mu^2)\,G_\mu(x),\qquad \rho\ge0 .
 \]
 If $\rho(\mu^2)=0$ for $\mu<\Delta$, then $G_c$ is a superposition of
 propagators each of which decays at least as $e^{-\Delta r}$ (next
-subsection). The gap is the bottom of the support of $\rho$.
+subsection). The gap is the bottom of the support of $\rho$, taken over all local
+operators.
 \end{keyidea}
 
 \begin{figure}[htbp]
@@ -1144,9 +1156,9 @@ $\varrho=\delta^3(\vect x-\vect x_1)+\delta^3(\vect x-\vect x_2)$ at distance $r
 \end{explain}
 The interaction $V(r)=-\frac{g^2}{4\pi}\frac{e^{-mr}}{r}$ is attractive and has
 range $1/m$. For $m=0$ it is Coulomb's (or Newton's) law. This was Yukawa's
-argument of 1935: the nuclear force has a range of about $1.4\,$fm, so it must
-be carried by a particle of mass about $\hbar c/1.4\,{\rm fm}\approx140\,$MeV.
-That particle is the pion.
+argument of 1935: the nuclear force has a finite range, so it must be carried
+by a massive particle. A range of $1.4\,$fm corresponds to a mass
+$\hbar c/1.4\,{\rm fm}\approx140\,$MeV. That particle is the pion.
 \end{example}
 
 % ------------------------------------------------------------
@@ -1206,7 +1218,7 @@ and the physical mass is $m=1/(\xi a)$. Under coarse graining by a factor $b$,
 $\xi\mapsto\xi/b$ (\cref{ch:rg}). So a \emph{fixed point} of the RG has
 $\xi=0$ or $\xi=\infty$.
 \begin{itemize}[nosep]
-  \item Away from a critical point $\xi$ is finite. Coarse graining drives
+  \item In a gapped phase $\xi$ is finite. Coarse graining drives
         $\xi\to0$: the long-distance limit of a gapped theory has no local
         degrees of freedom left. It is trivial, or a topological field theory
         (\cref{13a:subsec:ir-tqft}).
@@ -1317,8 +1329,8 @@ scale, field theory at the scale of $10^{-13}\,$m.
   \node[font=\scriptsize,accent] at (4.6,-2.45) {quantum mechanics suffices for $e^-$};
 \end{tikzpicture}
 \caption{Length scales on a logarithmic axis. Each reduced Compton wavelength
-$\hbar/mc$ is the correlation length of the corresponding field and the range
-of the force it carries. For the electron, the Bohr radius sits a factor
+$\hbar/mc$ is the correlation length of the corresponding field and, for a boson
+such as the pion, the range of the force it carries. For the electron, the Bohr radius sits a factor
 $137$ above $\lambdabar_C(e)$, so atoms live in the quantum-mechanical regime.
 Nuclear physics lives at the pion's Compton wavelength, where pair creation
 of pions is always at hand.}
@@ -1333,13 +1345,13 @@ of pions is always at hand.}
         rotation invariance also by $e^{-\Delta r}$ at spacelike separation.
         Conversely, clustering of all local correlators implies a gap.
   \item K\"all\'en--Lehmann: $G_c=\int\dd\mu^2\rho(\mu^2)G_\mu$ with $\rho\ge0$.
-        The gap is the bottom of the support of $\rho$.
+        The gap is the bottom of the support of $\rho$, over all local operators.
   \item The free propagator is $(2\pi)^{-d/2}(m/r)^{d/2-1}K_{d/2-1}(mr)$,
         decaying as $r^{-(d-1)/2}e^{-mr}$. In $d=3$ it is Yukawa's
         $e^{-mr}/4\pi r$.
   \item $\xi=1/\Delta=\hbar/mc$: the correlation length is the Compton
-        wavelength of the lightest particle. It is finite away from critical
-        points and diverges at RG fixed points.
+        wavelength of the lightest particle. It is finite in a gapped phase and
+        infinite in a gapless one.
   \item Probing below $\lambdabar_C$ creates pairs. That is the scale where
         quantum field theory takes over from quantum mechanics.
 \end{itemize}
@@ -1681,7 +1693,7 @@ $\CP^1=S^2$). The action is
   \label{13a:eq:cpn-action}
 \end{equation}
 where $A_\mu$ is an auxiliary gauge field with no kinetic term. (Its field
-equation sets $A_\mu=\frac{i}{2}\,\frac{\bar z\partial_\mu z-\partial_\mu\bar z\,z}{\bar zz}$,
+equation sets $A_\mu=\frac{1}{2i}\,\frac{\bar z\partial_\mu z-\partial_\mu\bar z\,z}{\bar zz}$,
 which makes the action invariant under the local phase.) The coupling $g$ is
 dimensionless in two dimensions, since $[z]=0$.
 
@@ -1824,8 +1836,10 @@ in our normalisation. So
   \item $S_{\rm inst}=N\cdot2\pi/g^2$.
   \item \eqref{13a:eq:cpn-mass}.
 \end{explain}
-At large $N$ instanton effects are suppressed by the $N$-th power of the tiny
-number $m/\Lambda$, while the gap is of order $m$ itself. The gap of the
+Here $g$ is the coupling at the cutoff, so this is the weight of an instanton of
+size $1/\Lambda$. An instanton of size $\rho$ feels the coupling at $1/\rho$, and its weight
+is $(m\rho)^N$. At large $N$ every instanton smaller than $1/m$ is exponentially
+suppressed, while the gap is of order $m$ itself. The gap of the
 $\CP^{N-1}$ model is \emph{not} caused by instantons: it comes from the
 collective effect of the $N$ fluctuating fields, the infrared logarithm.
 \end{example}
@@ -1949,8 +1963,10 @@ which is positive only for $g>g_c$. For $g<g_c$ the gap equation has no
 solution with $m>0$: the constraint is satisfied by a condensate, the symmetry
 is broken, and the theory has Goldstone bosons. So there are two phases
 (\cref{13a:fig:3dphase}): a gapless ordered phase at weak coupling and a
-gapped symmetric phase at strong coupling, separated by a critical point at
-$g=g_c$. Near it, $m\propto(g-g_c)$, so the correlation length
+symmetric phase with massive quanta at strong coupling, separated by a critical
+point at $g=g_c$. In the $\Or(N)$ model the symmetric phase is gapped. In the
+$\CP^{N-1}$ model the massive $z$ quanta leave behind a massless photon, which only
+monopole events can gap (\cref{13a:sec:polyakov}). Near the critical point, $m\propto(g-g_c)$, so the correlation length
 $\xi=1/m\propto(g-g_c)^{-\nu}$ with $\nu=1$. The critical point is an RG fixed
 point with $\xi=\infty$ (\cref{ch:rg}), and the large-$N$ value $\nu=1$ is the
 $N\to\infty$ limit of the $\Or(N)$ Wilson--Fisher exponents.
@@ -1970,7 +1986,7 @@ $N\to\infty$ limit of the $\Or(N)$ Wilson--Fisher exponents.
   \draw[bdryred,thin] (axis cs:1.05,0.03) -- (axis cs:1.38,0.14);
 \end{axis}
 \end{tikzpicture}
-\caption{The large-$N$ sigma model in three dimensions. Below the critical
+\caption{The large-$N$ $\Or(N)$ sigma model in three dimensions. Below the critical
 coupling the symmetry is broken and Goldstone bosons make the theory
 gapless. Above it the gap \eqref{13a:eq:3d-mass} rises linearly from zero. At
 the critical point the correlation length diverges: this is an RG fixed point,
@@ -2015,7 +2031,7 @@ a Higgs field. Then magnetic monopoles exist as finite-action configurations
 of Euclidean spacetime. They are instantons (\cref{ch:instantons}). Summing
 over a dilute gas of them turns the massless photon into a massive one, with
 mass proportional to $e^{-S_0/2}$, where $S_0$ is the monopole action, and
-turns the logarithmic potential into a linear one. The gap and confinement
+turns the logarithmic potential between charges $\pm\frac12$ into a linear one. The gap and confinement
 both come from a topological charge: the degree of a map $S^2\to S^2$.
 
 This is also the prototype of what Jaffe and Witten call the need for a
@@ -2088,9 +2104,10 @@ $J_\mu=\frac1{2\pi}B_\mu$ and whose charge is the magnetic flux through space
 divided by $2\pi$. In the Coulomb phase the vacuum picks a value of $\sigma$,
 so $\U(1)_{\rm top}$ is spontaneously broken and the photon is its Goldstone
 boson. That is the symmetry reason the $2+1$ dimensional photon is massless.
-To give it a mass, something must break $\U(1)_{\rm top}$ explicitly. The
-insertion $e^{iq\sigma(X)}$ does exactly that: it shifts by $e^{iqc}$. So
-\emph{monopoles are the only thing that can gap the photon}, and the question is
+In the pure gauge theory, without charged matter or a Chern--Simons term,
+giving it a mass requires breaking $\U(1)_{\rm top}$ explicitly. The
+insertion $e^{iq\sigma(X)}$ does exactly that: it shifts by $e^{iqc}$. So in the
+pure gauge theory \emph{monopoles are the only thing that can gap the photon}, and the question is
 whether they occur in the theory.
 
 % ------------------------------------------------------------
@@ -2111,17 +2128,21 @@ have $|\Phi|\to v$ on the sphere at infinity, $S^2_\infty$. So $\Phi/|\Phi|$ res
 to $S^2_\infty$ is a map $S^2_\infty\to S^2$ (the vacuum manifold
 $\SU(2)/\U(1)=S^2$). Such maps are classified by their degree,
 $\pi_2(S^2)=\Z$, the number of times the image wraps the target sphere. The
-degree equals the magnetic charge $q$ of the unbroken $\U(1)$. The
-\newterm{'t~Hooft--Polyakov monopole} is the smooth solution with $q=1$: the
+\newterm{'t~Hooft--Polyakov monopole} is the smooth solution of degree one: the
 hedgehog $\Phi^a\to v\,x^a/|x|$ (\cref{13a:fig:hedgehog}).
+The magnetic flux of the unbroken $\U(1)$ through $S^2_\infty$ is the area that
+$\Phi/|\Phi|$ sweeps on the unit sphere, so a map of degree one gives flux
+$4\pi$. The monopole therefore has $q=2$, and the anti-monopole $q=-2$. The $W$
+alone would allow $q=\pm1$, but $q=\pm2$ is the smallest charge allowed when
+fields in the doublet, of charge $\pm\frac12$, may be present.
 
 In $3+1$ dimensions this configuration, extended in time, is a particle. In
 three Euclidean dimensions the same configuration is localised at a
 \emph{point} of spacetime: it is an event, an instanton. What does it do? Its
-flux $2\pi q$ leaves every sphere around it. A spatial slice below the event
+flux $4\pi$ leaves every sphere around it. A spatial slice below the event
 and a spatial slice above it therefore carry magnetic fluxes differing by
-$2\pi q$: the monopole-instanton is a tunnelling event that changes the magnetic
-flux through space by one quantum. Its action is
+$4\pi$: the monopole-instanton is a tunnelling event that changes the magnetic
+flux through space by two quanta $2\pi$. Its action is
 \begin{equation}
   S_0=\frac{4\pi m_W}{e^2}\,\varepsilon\Bigl(\frac{m_H}{m_W}\Bigr),
   \label{13a:eq:S0}
@@ -2154,7 +2175,7 @@ $S_0\gg1$.
     \fill[bdryred] (1.75,1.5) circle (2.5pt);
     \foreach \a in {90,150,30}{\draw[->,bdryred,thin] (1.75,1.5) -- ++(\a:0.55);}
     \node[lbl,anchor=west] at (3.6,0.5) {flux $\Phi$};
-    \node[lbl,anchor=west] at (3.6,2.5) {flux $\Phi+2\pi$};
+    \node[lbl,anchor=west] at (3.6,2.5) {flux $\Phi+4\pi$};
     \node[lbl,bdryred,anchor=north] at (1.75,1.35) {monopole event};
   \end{scope}
 \end{tikzpicture}
@@ -2162,7 +2183,7 @@ $S_0\gg1$.
 Higgs field points radially, a map $S^2\to S^2$ of degree one. Right: in
 three-dimensional Euclidean spacetime the same configuration is an event
 (red). The magnetic flux through the spatial slice after the event exceeds the
-flux before it by one quantum $2\pi$: the monopole is an instanton that
+flux before it by $4\pi$, two quanta $2\pi$: the monopole is an instanton that
 tunnels between flux sectors.}
 \label{13a:fig:hedgehog}
 \end{figure}
@@ -2187,7 +2208,13 @@ self-actions and a cross term:
         falls like $1/|x|^3$.
   \item $\nabla^2\frac1{|x-X_2|}=-4\pi\delta^3(x-X_2)$.
 \end{explain}
-Like charges repel and opposite charges attract, with a $1/r$ law: the
+Like charges repel and opposite charges attract, with a $1/r$ law. The repulsion
+needs a massive neutral Higgs. At $m_H=0$ the Higgs field is a second long-range field,
+and its exchange cancels the repulsion of like charges
+(\cref{8c:ex:no-force}). We take $m_H\neq0$, with the range $1/m_H$ short
+compared with the distance between monopoles. Then only the magnetic
+interaction is left,
+$S_{12}=\pm4\pi/(e^2|X_1-X_2|)$ for charges $\pm2$, and the
 monopole-instantons form a three-dimensional \newterm{Coulomb gas}. The same
 result comes from the dual photon. The action \eqref{13a:eq:dual-photon} is
 $\frac12\kappa(\partial\sigma)^2$ with $\kappa=e^2/4\pi^2$, so the propagator is
@@ -2204,7 +2231,7 @@ Inserting $e^{iq\sigma(X)}$ \emph{is} inserting a monopole.
 
 At weak coupling the monopoles are rare and far apart, so the path integral
 is a sum over configurations of $N_+$ monopoles and $N_-$ anti-monopoles
-($q=\pm1$) at arbitrary positions. Each one carries the weight
+($q=\pm2$) at arbitrary positions. Each one carries the weight
 $e^{-S_0}$ times a factor $K$ from the Gaussian fluctuations around it (a
 one-loop determinant with the zero modes traded for the position integrals,
 exactly as for the instantons of \cref{ch:instantons}). $K$ has dimensions of
@@ -2216,11 +2243,11 @@ objects. Then
   &\eqby{1} \sum_{N_+,N_-}\frac{\zeta^{N_++N_-}}{N_+!\,N_-!}\int\prod_{i}\dd^3X_i\;
      e^{-\sum_{i<j}\pi q_iq_j/(e^2|X_i-X_j|)} \nonumber\\
   &\eqby{2} \int\mathcal D\sigma\,e^{-\frac{e^2}{8\pi^2}\int(\partial\sigma)^2}
-     \sum_{N_+,N_-}\frac{1}{N_+!\,N_-!}\Bigl(\zeta\!\int\!\dd^3X\,e^{i\sigma(X)}\Bigr)^{N_+}
-     \Bigl(\zeta\!\int\!\dd^3X\,e^{-i\sigma(X)}\Bigr)^{N_-} \nonumber\\
+     \sum_{N_+,N_-}\frac{1}{N_+!\,N_-!}\Bigl(\zeta\!\int\!\dd^3X\,e^{2i\sigma(X)}\Bigr)^{N_+}
+     \Bigl(\zeta\!\int\!\dd^3X\,e^{-2i\sigma(X)}\Bigr)^{N_-} \nonumber\\
   &\eqby{3} \int\mathcal D\sigma\;\exp\Bigl[-\int\!\dd^3x\,\frac{e^2}{8\pi^2}(\partial\sigma)^2
-     +\zeta\!\int\!\dd^3x\,\bigl(e^{i\sigma}+e^{-i\sigma}\bigr)\Bigr] \nonumber\\
-  &\eqby{4} \int\mathcal D\sigma\;\exp\Bigl[-\int\!\dd^3x\Bigl(\frac{e^2}{8\pi^2}(\partial\sigma)^2-2\zeta\cos\sigma\Bigr)\Bigr].
+     +\zeta\!\int\!\dd^3x\,\bigl(e^{2i\sigma}+e^{-2i\sigma}\bigr)\Bigr] \nonumber\\
+  &\eqby{4} \int\mathcal D\sigma\;\exp\Bigl[-\int\!\dd^3x\Bigl(\frac{e^2}{8\pi^2}(\partial\sigma)^2-2\zeta\cos2\sigma\Bigr)\Bigr].
   \label{13a:eq:sine-gordon}
 \end{align}
 \begin{explain}
@@ -2228,30 +2255,34 @@ objects. Then
         \cref{13a:ex:monopole-coulomb} (the monopole self-energies are part of
         $S_0$).
   \item \Cref{13a:ex:monopole-coulomb}: the Coulomb factor is the Gaussian
-        average of $\prod_ie^{iq_i\sigma(X_i)}$ over the dual photon.
+        average of $\prod_ie^{iq_i\sigma(X_i)}$ over the dual photon, with
+        $q_i=\pm2$.
   \item $\sum_N\frac{x^N}{N!}=e^x$, once for $N_+$ and once for $N_-$.
-  \item $e^{i\sigma}+e^{-i\sigma}=2\cos\sigma$.
+  \item $e^{2i\sigma}+e^{-2i\sigma}=2\cos2\sigma$.
 \end{explain}
 The Coulomb gas of monopole-instantons is equivalent to the three-dimensional
 \newterm{sine-Gordon model}. This is the duality Jaffe and Witten cite for the
 rigorous proof of Debye screening in a Coulomb gas.
 
-\paragraph{The photon mass.} The potential $-2\zeta\cos\sigma$ has minima at
-$\sigma\in2\pi\Z$ (\cref{13a:fig:cos}). Expand about $\sigma=0$:
+\paragraph{The photon mass.} The potential $-2\zeta\cos2\sigma$ has minima at
+$\sigma\in\pi\Z$ (\cref{13a:fig:cos}). For gauge group $\SU(2)$, static charges
+$\pm\frac12$ are allowed, so every allowed magnetic charge is even. Then
+$\sigma\sim\sigma+\pi$, and these minima are one and the same vacuum. Expand
+about $\sigma=0$:
 \begin{align}
-  \frac{e^2}{8\pi^2}(\partial\sigma)^2-2\zeta\cos\sigma
-  &\eqby{1} -2\zeta+\frac{e^2}{8\pi^2}(\partial\sigma)^2+\zeta\sigma^2+O(\sigma^4)
-   \eqby{2} -2\zeta+\frac{e^2}{8\pi^2}\Bigl[(\partial\sigma)^2+\frac{8\pi^2\zeta}{e^2}\,\sigma^2\Bigr]+\dots
+  \frac{e^2}{8\pi^2}(\partial\sigma)^2-2\zeta\cos2\sigma
+  &\eqby{1} -2\zeta+\frac{e^2}{8\pi^2}(\partial\sigma)^2+4\zeta\sigma^2+O(\sigma^4)
+   \eqby{2} -2\zeta+\frac{e^2}{8\pi^2}\Bigl[(\partial\sigma)^2+\frac{32\pi^2\zeta}{e^2}\,\sigma^2\Bigr]+\dots
   \nonumber
 \end{align}
 \begin{explain}
-  \item $\cos\sigma=1-\sigma^2/2+O(\sigma^4)$.
+  \item $\cos2\sigma=1-2\sigma^2+O(\sigma^4)$.
   \item Factor out the coefficient of the kinetic term.
 \end{explain}
 Comparing with $\frac{\kappa}{2}[(\partial\sigma)^2+m^2\sigma^2]$, the dual photon
 has mass
 \begin{equation}
-  m_\gamma^2=\frac{8\pi^2\zeta}{e^2}=\frac{8\pi^2K}{e^2}\,e^{-S_0},
+  m_\gamma^2=\frac{32\pi^2\zeta}{e^2}=\frac{32\pi^2K}{e^2}\,e^{-S_0},
   \qquad m_\gamma\propto e^{-S_0/2}.
   \label{13a:eq:photon-mass}
 \end{equation}
@@ -2266,8 +2297,8 @@ Debye length. Here the ``plasma'' lives in Euclidean spacetime, and its
 particles are monopole-instantons, with density $n=\langle N_++N_-\rangle/V=2\zeta$
 at leading order. They screen \emph{magnetic} field. The Debye mass of a Coulomb
 gas is (interaction strength)$\times$(density). Our interaction is
-$\frac{\pi}{e^2r}=\frac{4\pi^2}{e^2}\cdot\frac{1}{4\pi r}$, of strength $4\pi^2/e^2$, and
-indeed $m_\gamma^2=\frac{4\pi^2}{e^2}\cdot2\zeta$. The photon mass is the screening
+$\frac{4\pi}{e^2r}=\frac{16\pi^2}{e^2}\cdot\frac{1}{4\pi r}$, of strength $16\pi^2/e^2$, and
+indeed $m_\gamma^2=\frac{16\pi^2}{e^2}\cdot2\zeta$. The photon mass is the screening
 mass of the instanton plasma.
 \end{intuition}
 
@@ -2294,9 +2325,9 @@ mass of the instanton plasma.
   % right panel: the cosine potential
   \begin{scope}[xshift=6.1cm,yshift=0.6cm]
     \draw[->,faint] (0,0) -- (5.0,0) node[anchor=west,font=\small,black] {$\sigma$};
-    \draw[->,faint] (0.25,-0.3) -- (0.25,2.4) node[anchor=south,font=\small,black] {$-2\zeta\cos\sigma$};
+    \draw[->,faint] (0.25,-0.3) -- (0.25,2.4) node[anchor=south,font=\small,black] {$-2\zeta\cos2\sigma$};
     \draw[form,domain=0.25:4.75,samples=100,smooth] plot (\x,{0.9-0.8*cos(deg((\x-0.5)*2*pi/2))});
-    \foreach \x/\l in {0.5/0,2.5/2\pi,4.5/4\pi}{
+    \foreach \x/\l in {0.5/0,2.5/\pi,4.5/2\pi}{
       \fill[accent] (\x,0.1) circle (1.8pt);
       \node[font=\scriptsize,anchor=north] at (\x,-0.02) {$\l$};}
     \node[lbl,formblue,anchor=south] at (1.5,1.75) {mass $m_\gamma^2\propto\zeta$};
@@ -2306,7 +2337,7 @@ mass of the instanton plasma.
 $2+1$ dimensions, a dilute gas of monopoles ($+$) and anti-monopoles ($-$)
 scattered through Euclidean spacetime, interacting by a $1/r$ Coulomb law.
 Right: summing over the gas produces a periodic potential for the dual photon.
-Its minima are the vacua $\sigma\in2\pi\Z$, and its curvature there is the
+Its minima are at $\sigma\in\pi\Z$, and its curvature there is the
 photon mass squared.}
 \label{13a:fig:cos}
 \end{figure}
@@ -2323,66 +2354,73 @@ components the electric field is $E_i=F_{0i}$, and $E_i=\frac{e^2}{2\pi}\epsilon
 (up to an overall sign convention). So an electric field is a \emph{gradient}
 of $\sigma$ at right angles to it.
 
-\paragraph{Before the monopoles.} The field of two opposite static charges is
+\paragraph{Before the monopoles.} The field of two opposite static charges
+$\pm\frac12$, the charges of an $\SU(2)$ doublet, is
 the two-dimensional Coulomb field: its lines spread out over the plane, and
-the energy grows as $\frac{e^2}{2\pi}\ln r$ (log confinement). In $\sigma$ language
+the energy grows as $\frac{e^2}{8\pi}\ln r$ (log confinement). In $\sigma$ language
 this is a smooth gradient spread over all of space.
 
 \paragraph{After the monopoles.} A spread-out gradient of $\sigma$ now costs
-potential energy $-2\zeta\cos\sigma$ everywhere it moves $\sigma$ off a minimum. The
+potential energy $-2\zeta\cos2\sigma$ everywhere it moves $\sigma$ off a minimum. The
 cheaper option is to keep $\sigma$ at a minimum almost everywhere and let it
-jump by $2\pi$, from one minimum to the next, across a thin wall. Across such
+jump by $\pi$, from one minimum to the next, across a thin wall. Across such
 a \newterm{kink} the electric flux is
 \begin{align*}
   \int\!E_\perp\,\dd\ell
   \eqby{1} \frac{e^2}{2\pi}\int\!\partial_\ell\sigma\,\dd\ell
-  \eqby{2} \frac{e^2}{2\pi}\cdot2\pi=e^2 ,
+  \eqby{2} \frac{e^2}{2\pi}\cdot\pi=\frac{e^2}{2} ,
 \end{align*}
 \begin{explain}
   \item $E=\frac{e^2}{2\pi}\epsilon\cdot\nabla\sigma$: the flux through a line
         crossing the wall is the change of $\sigma$ along the line.
-  \item $\sigma$ changes by $2\pi$ across the kink.
+  \item $\sigma$ changes by $\pi$ across the kink.
 \end{explain}
-which is exactly the flux of one unit of charge (Gauss's law from
+which is exactly the flux of a charge $\frac12$ (Gauss's law from
 \eqref{13a:eq:max3} is $\nabla\cdot\vect E=e^2\rho$). So the electric flux between
-the charges is squeezed into a string of width $\sim1/m_\gamma$: a \newterm{flux
+the charges $\pm\frac12$ is squeezed into a string of width $\sim1/m_\gamma$: a \newterm{flux
 tube} (\cref{13a:fig:fluxtube}). A string of fixed tension $T$ (energy per
 unit length) stretched between the charges gives the linear potential
-$V(r)=T\,r$. Charges are confined.
+$V(r)=T\,r$. These charges are confined.
+
+A static charge $\pm1$, the charge of the $W$, is not confined. Its flux $e^2$
+is that of two walls, so two walls can end on a $W$. Two static
+charges $\pm1$ are joined by two walls, of total tension $2T$. Once they are far
+enough apart, this double string costs more energy than a $W$ pair. A pair is
+then created, breaks the string and screens both charges.
 
 \begin{example}[the string tension]\label{13a:ex:tension}
 The tension is the minimum energy per unit length of a kink in which $\sigma$
-goes from $0$ to $2\pi$ along a coordinate $y$. With $A=e^2/8\pi^2$ and
-$U(\sigma)=2\zeta(1-\cos\sigma)\ge0$ (the potential shifted to vanish at the
+goes from $0$ to $\pi$ along a coordinate $y$. With $A=e^2/8\pi^2$ and
+$U(\sigma)=2\zeta(1-\cos2\sigma)\ge0$ (the potential shifted to vanish at the
 minima),
 \begin{align*}
   T
   &\eqby{1} \int\!\dd y\,\bigl[A\,\sigma'^2+U(\sigma)\bigr]
    \eqby{2} \int\!\dd y\,\Bigl[\bigl(\sqrt A\,\sigma'-\sqrt U\bigr)^2+2\sqrt{AU}\,\sigma'\Bigr]
-   \relby{3}{\ge} 2\sqrt A\int_0^{2\pi}\!\sqrt{U(\sigma)}\,\dd\sigma \\
-  &\eqby{4} 2\sqrt{2A\zeta}\int_0^{2\pi}\!\sqrt{1-\cos\sigma}\,\dd\sigma
-   \eqby{5} 2\sqrt{2A\zeta}\cdot\sqrt2\int_0^{2\pi}\!\sin\frac\sigma2\,\dd\sigma
-   \eqby{6} 16\sqrt{A\zeta}.
+   \relby{3}{\ge} 2\sqrt A\int_0^{\pi}\!\sqrt{U(\sigma)}\,\dd\sigma \\
+  &\eqby{4} 2\sqrt{2A\zeta}\int_0^{\pi}\!\sqrt{1-\cos2\sigma}\,\dd\sigma
+   \eqby{5} 2\sqrt{2A\zeta}\cdot\sqrt2\int_0^{\pi}\!\sin\sigma\,\dd\sigma
+   \eqby{6} 8\sqrt{A\zeta}.
 \end{align*}
 \begin{explain}
   \item Energy per unit length of a static configuration depending on $y$.
   \item Complete the square: $(a-b)^2+2ab=a^2+b^2$ with $a=\sqrt A\sigma'$,
         $b=\sqrt U$.
   \item Drop the non-negative square. The remaining term is
-        $\int2\sqrt{AU}\,\frac{\dd\sigma}{\dd y}\dd y=\int_0^{2\pi}2\sqrt{AU}\,\dd\sigma$.
+        $\int2\sqrt{AU}\,\frac{\dd\sigma}{\dd y}\dd y=\int_0^{\pi}2\sqrt{AU}\,\dd\sigma$.
         Equality holds for the kink obeying $\sqrt A\sigma'=\sqrt U$ (the
         Bogomolny trick).
-  \item $U=2\zeta(1-\cos\sigma)$.
-  \item $1-\cos\sigma=2\sin^2(\sigma/2)$, and $\sin(\sigma/2)\ge0$ on $[0,2\pi]$.
-  \item $\int_0^{2\pi}\sin(\sigma/2)\dd\sigma=4$, and $2\sqrt2\cdot\sqrt2\cdot4=16$.
+  \item $U=2\zeta(1-\cos2\sigma)$.
+  \item $1-\cos2\sigma=2\sin^2\sigma$, and $\sin\sigma\ge0$ on $[0,\pi]$.
+  \item $\int_0^{\pi}\sin\sigma\,\dd\sigma=2$, and $2\sqrt2\cdot\sqrt2\cdot2=8$.
 \end{explain}
-With $A=e^2/8\pi^2$ and $\zeta=e^2m_\gamma^2/8\pi^2$ from \eqref{13a:eq:photon-mass},
+With $A=e^2/8\pi^2$ and $\zeta=e^2m_\gamma^2/32\pi^2$ from \eqref{13a:eq:photon-mass},
 \[
-  T=16\sqrt{\frac{e^2}{8\pi^2}\cdot\frac{e^2m_\gamma^2}{8\pi^2}}=\frac{2\,e^2\,m_\gamma}{\pi^2}.
+  T=8\sqrt{\frac{e^2}{8\pi^2}\cdot\frac{e^2m_\gamma^2}{32\pi^2}}=\frac{e^2\,m_\gamma}{2\pi^2}.
 \]
 The string tension is proportional to the photon mass: both vanish when the
-monopoles are switched off. For a large Wilson loop of area $\mathcal A$, the
-same wall spans the loop in Euclidean spacetime, and
+monopoles are switched off. For a large Wilson loop of a charge $\frac12$, of
+area $\mathcal A$, the same wall spans the loop in Euclidean spacetime, and
 $\langle W(C)\rangle\sim e^{-T\mathcal A}$, the \newterm{area law}.
 \end{example}
 
@@ -2414,27 +2452,37 @@ $\langle W(C)\rangle\sim e^{-T\mathcal A}$, the \newterm{area law}.
       \draw[->,faint] (0,0) -- (0,2.4) node[anchor=south,font=\scriptsize,black] {$\sigma$};
       \draw[form,domain=0:4.2,samples=60,smooth] plot (\x,{4*atan(exp(2.2*(\x-2.1)))/180*pi/pi});
       \draw[faint,dashed] (0,2) -- (4.2,2);
-      \node[font=\scriptsize,anchor=east] at (0,2) {$2\pi$};
+      \node[font=\scriptsize,anchor=east] at (0,2) {$\pi$};
     \end{scope}
   \end{scope}
 \end{tikzpicture}
 \caption{Left: without monopoles, the electric field lines of two opposite
-charges spread over the whole plane, and the energy grows only
+charges $\pm\frac12$ spread over the whole plane, and the energy grows only
 logarithmically. Right: in the monopole plasma the dual photon $\sigma$ must sit
-at a minimum of its cosine potential almost everywhere. It jumps by $2\pi$
-across a thin wall (inset), and the wall carries exactly one unit of electric
-flux. The flux is confined to a tube of width about $1/m_\gamma$, and the energy
-grows linearly with separation.}
+at a minimum of its cosine potential almost everywhere. It jumps by $\pi$
+across a thin wall (inset), and the wall carries the electric flux $e^2/2$ of a
+charge $\frac12$. The flux is confined to a tube of width about $1/m_\gamma$, and
+the energy grows linearly with separation.}
 \label{13a:fig:fluxtube}
 \end{figure}
 
+A compact $\U(1)$ defined on a lattice has monopole events of minimal charge,
+$q=\pm1$. With events of charge $\pm q$, the same steps give the potential
+$-2\zeta\cos q\sigma$, walls of electric flux $e^2/q$, and
+\[
+  m_\gamma^2=\frac{8\pi^2q^2\zeta}{e^2},\qquad T=\frac{2\,e^2\,m_\gamma}{\pi^2q^2}.
+\]
+At $q=1$ one wall carries the flux $e^2$, so there the charges $\pm1$ are
+confined.
+
 \begin{tryit}[how small is the gap?]
-Take the BPS limit $\varepsilon=1$ and $e^2/m_W=0.5$. Compute $S_0$ and the
-suppression factor $e^{-S_0/2}$.
-\emph{Answer:} $S_0=4\pi m_W/e^2=8\pi\approx25.1$, so $e^{-S_0/2}=e^{-12.6}\approx3.5\times10^{-6}$.
-The photon mass, and the string tension with it, are some six orders of
-magnitude below the $W$ mass: an enormous hierarchy produced by a
-topological effect.
+Take $m_H/m_W=0.01$, where $\varepsilon\simeq1$, and $e^2/m_W=0.5$. Compute
+$S_0$ and the suppression factor $e^{-S_0/2}$.
+\emph{Answer:} $S_0\simeq4\pi m_W/e^2=8\pi\approx25$, so
+$e^{-S_0/2}\approx3\times10^{-6}$. This exponential suppresses the photon mass,
+and the string tension with it, by more than five orders of magnitude: an
+enormous hierarchy produced by a topological effect. The prefactor $K$ of the
+fugacity is not included.
 \end{tryit}
 
 % ------------------------------------------------------------
@@ -2446,13 +2494,14 @@ topological effect.
   \item Non-compact $2+1$ dimensional QED is gapless: the photon is the
         Goldstone boson of the magnetic symmetry $\U(1)_{\rm top}$, $\sigma\to\sigma+c$.
   \item Compactness of $\U(1)$ allows finite-action monopole-instantons,
-        labelled by the degree $q\in\pi_2(S^2)=\Z$.
-  \item Each monopole inserts $e^{\pm i\sigma}$, which breaks $\U(1)_{\rm top}$
-        explicitly. The dilute gas generates $-2\zeta\cos\sigma$, and
-        $m_\gamma^2=8\pi^2Ke^{-S_0}/e^2$.
-  \item The cosine potential also confines electric flux to a tube of
-        tension $T=2e^2m_\gamma/\pi^2$. Separating two charges lengthens
-        the tube, so its energy grows linearly with their separation.
+        labelled by the degree in $\pi_2(S^2)=\Z$; degree one gives $q=\pm2$.
+  \item Each monopole inserts $e^{\pm 2i\sigma}$, which breaks $\U(1)_{\rm top}$
+        explicitly. The dilute gas generates $-2\zeta\cos2\sigma$, and
+        $m_\gamma^2=32\pi^2Ke^{-S_0}/e^2$.
+  \item The cosine potential also confines the electric flux of charges
+        $\pm\frac12$ to a tube of tension $T=e^2m_\gamma/(2\pi^2)$. Separating
+        two such charges lengthens the tube, so its energy grows linearly with
+        their separation.
 \end{enumerate}
 \end{keyidea}
 
@@ -2460,13 +2509,15 @@ topological effect.
 Three things can switch it off. (i) In $3+1$ dimensions monopoles are
 particles, not instantons, and compact QED$_4$ keeps a massless photon (a
 Coulomb phase) at weak coupling. (ii) Massless charged fermions give each
-monopole-instanton fermion zero modes (\cref{ch:index}), and then $e^{i\sigma}$
+monopole-instanton fermion zero modes (\cref{ch:index}), and then $e^{2i\sigma}$
 alone has vanishing expectation value; QED$_3$ with enough massless fermions
 is believed to be gapless. (iii) At high temperature the Euclidean time
-direction becomes a small circle, the monopole gas turns into a gas of
-monopole--anti-monopole pairs, and confinement is lost. The topological
-charge is always there, but whether it opens a gap depends on dimension,
-matter content and temperature.
+direction becomes a small circle. In compact $\U(1)$ the monopole gas then turns
+into a gas of monopole--anti-monopole pairs, and confinement is lost. In the
+Georgi--Glashow model the thermal $W$ bosons matter too: without them the
+transition temperature and the universality class come out wrong. The
+topological charge is always there, but whether it opens a gap depends on
+dimension, matter content and temperature.
 \end{pitfall}
 
 \begin{dictionary}[compact QED$_3$ and a superconductor]
@@ -2477,7 +2528,7 @@ superconductor (\cref{13a:ex:meissner}) & compact QED$_3$ \\
 Cooper pairs condense & monopoles proliferate \\
 photon gets a mass & dual photon gets a mass \\
 magnetic flux expelled or squeezed into tubes & electric flux squeezed into tubes \\
-magnetic charges would be confined & electric charges are confined \\
+magnetic charges would be confined & electric charges $\pm\frac12$ are confined \\
 \bottomrule
 \end{tabular}
 \end{dictionary}
@@ -2492,9 +2543,9 @@ condensation can be followed exactly.
 
 \paragraph{Rigorous status.} For the lattice version of compact $\U(1)$ gauge
 theory in three dimensions (with the Villain action), G\"opfert and Mack
-proved in 1982 that static charges are confined and that there is a mass gap,
-for all values of the coupling. Polyakov's model is therefore one of the few
-gauge theories in which a gap generated by topology is established
+proved in 1982 that the string tension is non-zero, so that static charges are
+confined, for all values of the coupling. Polyakov's model is therefore one of
+the few gauge theories in which confinement generated by topology is established
 mathematically, though on the lattice rather than in the continuum.
 
 \begin{nashsays}[Ch.~VIII, \S\S4--5, pp.~242--257]
@@ -2512,22 +2563,25 @@ spectrum.
 \begin{itemize}
   \item In $2+1$ dimensions Maxwell theory is dual to a free periodic scalar,
         the dual photon, $S=\frac{e^2}{8\pi^2}\int(\partial\sigma)^2$.
-  \item Compact $\U(1)$ has monopole-instantons with action
-        $S_0=4\pi m_W\varepsilon/e^2$, which insert $e^{\pm i\sigma}$ and interact by a
-        three-dimensional Coulomb law.
+  \item The Georgi--Glashow model has monopole-instantons of charge $q=\pm2$ with
+        action $S_0=4\pi m_W\varepsilon/e^2$, which insert $e^{\pm 2i\sigma}$ and,
+        for $m_H\neq0$, interact by a three-dimensional Coulomb law.
   \item The dilute gas sums to the sine-Gordon model, giving
-        $m_\gamma^2=8\pi^2Ke^{-S_0}/e^2$: a gap from instantons, the Debye mass of
+        $m_\gamma^2=32\pi^2Ke^{-S_0}/e^2$: a gap from instantons, the Debye mass of
         a plasma of topological events.
   \item Electric flux is carried by kinks of $\sigma$ with tension
-        $T=2e^2m_\gamma/\pi^2$: linear confinement and an area law.
+        $T=e^2m_\gamma/(2\pi^2)$: linear confinement of charges $\pm\frac12$ and
+        an area law.
 \end{itemize}
 \end{recap}
 
 \paragraph{Sources.} A.~M.~Polyakov, \emph{Quark confinement and topology of
 gauge groups}, Nucl.\ Phys.\ B120 (1977) 429, reproduced in D.~Tong,
-\emph{Gauge Theory}, \S8.1 and \S8.3 (whose normalisation of the monopole
-charge, $\pm4\pi$, differs from our $\pm1$, which is why his potential reads
-$\cos2\sigma$). M.~G\"opfert and G.~Mack, Commun.\ Math.\ Phys.\ 82 (1982) 545.
+\emph{Gauge Theory}, \S8.1 and \S8.3 (whose monopole charge $\pm4\pi$ is our
+$q=\pm2$, the origin of his $\cos2\sigma$). M.~G\"opfert and G.~Mack, Commun.\
+Math.\ Phys.\ 82 (1982) 545. G.~V.~Dunne, I.~I.~Kogan, A.~Kovner and B.~Tekin,
+JHEP 01 (2001) 032, for the deconfinement transition of the Georgi--Glashow
+model.
 
 \section{A gap from a topological term: the Chern--Simons photon}
 \label{13a:sec:cs}
@@ -2622,8 +2676,8 @@ Chern--Simons term,
   \item Product rule.
   \item Integrate the second term by parts (dropping a total derivative).
   \item In the second term rename $\rho\to\mu\to\nu\to\rho$ cyclically, using
-        $\epsilon^{\rho\mu\nu}=\epsilon^{\mu\nu\rho}$, and then swap $\mu\leftrightarrow\nu$
-        inside $\partial_\nu A_\mu$, which costs a sign that cancels the minus.
+        $\epsilon^{\rho\mu\nu}=\epsilon^{\mu\nu\rho}$, and then swap $\nu\leftrightarrow\rho$
+        inside $\partial_\rho A_\nu$, which costs a sign that cancels the minus.
         Both terms become equal.
   \item $\epsilon^{\mu\nu\rho}\partial_\nu A_\rho=\tfrac12\epsilon^{\mu\nu\rho}(\partial_\nu A_\rho-\partial_\rho A_\nu)=\tfrac12\epsilon^{\mu\nu\rho}F_{\nu\rho}$.
 \end{explain}
@@ -2771,9 +2825,9 @@ Chern--Simons theory}, eq.~(26)) is
   \Delta_{\mu\nu}(p)=e^2\,\frac{p^2g_{\mu\nu}-p_\mu p_\nu-i\kappa e^2\epsilon_{\mu\nu\rho}p^\rho}{p^2\,(p^2-\kappa^2e^4)}+\xi e^2\frac{p_\mu p_\nu}{(p^2)^2}.
 \]
 Which poles are physical? \emph{Answer:} the pole at $p^2=\kappa^2e^4$ is the
-massive photon. The $1/p^2$ poles multiply $p^2g_{\mu\nu}-p_\mu p_\nu$ or
-$p_\mu p_\nu$, which vanish between conserved currents at $p^2=0$ (or are
-gauge artefacts), so there is no massless particle.
+massive photon. The $1/p^2$ poles multiply $p^2g_{\mu\nu}-p_\mu p_\nu$,
+$\epsilon_{\mu\nu\rho}p^\rho$ or $p_\mu p_\nu$, which vanish between conserved currents at
+$p^2=0$ (or are gauge artefacts), so there is no massless particle.
 \end{tryit}
 
 % ------------------------------------------------------------
@@ -2860,8 +2914,8 @@ $1/e^2$ of dimension $-1$, while $A\,\dd A$ has dimension $3$ and a
 dimensionless coefficient. At energies $E\ll m_{\rm top}=\kappa e^2$, the Maxwell
 term is suppressed by $E/m_{\rm top}$ and drops out. What is left is pure
 Chern--Simons theory, $\U(1)_k$: a TQFT with no local degrees of freedom and
-zero Hamiltonian. So Maxwell--Chern--Simons theory is \emph{gapped with
-topological order} (\cref{13a:subsec:degenerate}): its vacua are the states of
+zero Hamiltonian. So Maxwell--Chern--Simons theory is \emph{gapped, with
+topological order} for $|k|\ge2$ (\cref{13a:subsec:degenerate}): its vacua are the states of
 the TQFT, and the massive photon sits a gap $m_{\rm top}$ above them.
 
 \begin{example}[$k$ vacua on a torus]\label{13a:ex:cs-torus}
@@ -2929,7 +2983,8 @@ two-component Dirac fermion of mass $M$ and charge one in $2+1$ dimensions:
 the one-loop vacuum polarisation contains a parity-odd piece, which at
 momenta $\ll|M|$ is a Chern--Simons term at level $\tfrac12\sgn M$. (The
 half-integer is the \newterm{parity anomaly}, \cref{ch:anomalies}: a single
-massless Dirac fermion cannot be regularised without breaking parity.) In a
+massless Dirac fermion cannot be regularised gauge-invariantly without breaking
+parity.) In a
 quantum Hall system, integrating out the gapped electrons gives a
 Chern--Simons term whose level is the Hall conductance in units of $e^2/h$.
 Gapped matter leaves behind topological terms, and topological terms gap the
@@ -2965,7 +3020,7 @@ p.~223) is the non-abelian version of $A\wedge\dd A$.
   \item A charge $Q$ binds flux $2\pi Q/k$, and its electric field is
         screened: charges become anyons.
   \item Below the gap the theory is the TQFT $\U(1)_k$, with $|k|$ vacua on a
-        torus: gapped with topological order.
+        torus: gapped, with topological order for $|k|\ge2$.
 \end{itemize}
 \end{recap}
 
@@ -3086,7 +3141,7 @@ unchanged
 \unpack{the Euler--Lagrange equations of $L$ and of $L+\frac{\dd}{\dd t}f$ are the same},
 but it weights each topological sector by $e^{i\theta Q}$
 \unpack{paths that wind differently interfere with different phases}.
-Physics depends on $\theta$ only modulo $2\pi$. Time reversal (or parity) sends
+On a closed spacetime physics depends on $\theta$ only modulo $2\pi$. Time reversal (or parity) sends
 $\theta\to-\theta$, so it is a symmetry only at $\theta=0$ and $\theta=\pi$.
 \emph{To test for one:} find the integer $Q$ of the field configurations
 (for example $\pi_1(S^1)$, $\pi_2(S^2)$, the instanton number of \cref{ch:instantons}),
@@ -3143,14 +3198,14 @@ $\gamma=i\oint\bra{\vect n}\partial_\tau\vect n\rangle\,\dd\tau$:
   \item $\Omega=2\pi(1-\cos\vartheta_0)$ is the solid angle of the cap enclosed
         by the loop.
 \end{explain}
-The phase is $S$ times the solid angle enclosed by the path of $\vect n$, as
+The phase is $-S$ times the solid angle enclosed by the path of $\vect n$, as
 if the spin were a charge moving on the unit sphere in the field of a magnetic
 monopole of strength $S$ at the centre.
 \end{example}
 
 The loop bounds two caps, of solid angles $\Omega$ and $4\pi-\Omega$ (with
 opposite orientation). The two choices give phases differing by $4\pi S$, so
-the path-integral weight $e^{iS\Omega}$ is unambiguous only if
+the path-integral weight $e^{-iS\Omega}$ is unambiguous only if
 $e^{4\pi iS}=1$, that is $2S\in\Z$. Spin quantisation is Dirac quantisation for
 the monopole of strength $S$ (\cref{13a:fig:berry}).
 
@@ -3166,7 +3221,7 @@ the monopole of strength $S$ (\cref{13a:fig:berry}).
   \fill (0,0) circle (1.5pt);
   \node[lbl,tangentgreen,anchor=east] at (0.3,0.3) {$\vect n(\tau)$};
   \node[lbl,fibreorange!80!black,anchor=south] at (0,1.62) {cap $\Omega$};
-  \node[lbl,anchor=north,align=center] at (0,-1.7) {Berry phase $S\,\Omega$};
+  \node[lbl,anchor=north,align=center] at (0,-1.7) {Berry phase $-S\,\Omega$};
   \begin{scope}[xshift=5.2cm]
     \shade[ball color=fibreorange!20] (0,0) circle (1.6);
     \draw[faint] (0,0) circle (1.6);
@@ -3174,11 +3229,11 @@ the monopole of strength $S$ (\cref{13a:fig:berry}).
     \draw[bdry,midarrow] (-1.25,0.95) arc (180:360:1.25 and 0.32);
     \draw[bdry,dashed] (1.25,0.95) arc (0:180:1.25 and 0.32);
     \node[lbl,fibreorange!80!black,anchor=north] at (0,-0.4) {cap $4\pi-\Omega$};
-    \node[lbl,anchor=north,align=center] at (0,-1.7) {phase $-S(4\pi-\Omega)$};
+    \node[lbl,anchor=north,align=center] at (0,-1.7) {phase $S(4\pi-\Omega)$};
   \end{scope}
   \node[lbl,accent,align=center] at (2.6,-2.55) {agree iff $e^{4\pi iS}=1$, i.e.\ $2S\in\Z$};
 \end{tikzpicture}
-\caption{The Berry phase of a spin is $S$ times the solid angle swept by its
+\caption{The Berry phase of a spin is $-S$ times the solid angle swept by its
 direction $\vect n$. The same loop (red) bounds the upper cap (left) and, with
 the opposite orientation, the rest of the sphere (right). The two answers
 differ by $4\pi S$, so the quantum amplitude is well defined only for integer
@@ -3196,7 +3251,7 @@ sphere (normal $\vect n$) is $\vect n\cdot(\delta\vect n\times\partial_\tau\vect
   \delta\Omega=\oint\!\dd\tau\;\vect n\cdot\bigl(\delta\vect n\times\partial_\tau\vect n\bigr)
   \label{13a:eq:dOmega}
 \end{equation}
-(with an orientation convention whose overall sign plays no role below).
+with the loop oriented as in \cref{13a:ex:berry}.
 
 % ------------------------------------------------------------
 \subsection{The spin chain becomes the $\Or(3)$ sigma model}
@@ -3215,14 +3270,14 @@ all spins and the energy. We compute three pieces.
 \paragraph{(a) The staggered Berry phases give the $\theta$-term.} The spin at
 site $j$ points along $(-1)^j\vect n_j$. The antipodal loop $-\vect n$ encloses
 the solid angle $-\Omega[\vect n]$ (mod $4\pi$), so the total Berry phase is
-$S\sum_j(-1)^j\Omega[\vect n_j]$. Pair the sites $(2k,2k+1)$:
+$-S\sum_j(-1)^j\Omega[\vect n_j]$. Pair the sites $(2k,2k+1)$:
 \begin{align}
-  S\sum_j(-1)^j\Omega[\vect n_j]
-  &\eqby{1} S\sum_k\bigl(\Omega[\vect n_{2k}]-\Omega[\vect n_{2k+1}]\bigr)
-   \;\relby{2}{\approx}\; -S\sum_k a\,\partial_x\Omega
-   \;\relby{3}{\approx}\; -\frac S2\int\!\dd x\;\partial_x\Omega \nonumber\\
-  &\eqby{4} -\frac S2\int\!\dd x\,\dd\tau\;\vect n\cdot(\partial_x\vect n\times\partial_\tau\vect n)
-   \eqby{5} -2\pi S\,Q .
+  -S\sum_j(-1)^j\Omega[\vect n_j]
+  &\eqby{1} -S\sum_k\bigl(\Omega[\vect n_{2k}]-\Omega[\vect n_{2k+1}]\bigr)
+   \;\relby{2}{\approx}\; S\sum_k a\,\partial_x\Omega
+   \;\relby{3}{\approx}\; \frac S2\int\!\dd x\;\partial_x\Omega \nonumber\\
+  &\eqby{4} \frac S2\int\!\dd x\,\dd\tau\;\vect n\cdot(\partial_x\vect n\times\partial_\tau\vect n)
+   \eqby{5} 2\pi S\,Q .
   \label{13a:eq:theta-derivation}
 \end{align}
 \begin{explain}
@@ -3278,10 +3333,10 @@ with $\vect l\perp\vect n$ a small uniform magnetisation. Canting costs energy:
 so each bond costs $2JS^2a^2\vect l^2$. With two bonds per cell of length $2a$,
 the energy per unit length is $2JS^2a\,\vect l^2$. The canting also changes the
 Berry phases. The two spins of a cell contribute
-$S\,\Omega[\vect n+a\vect l]-S\,\Omega[\vect n-a\vect l]\approx S\int\dd\tau\,\vect n\cdot(2a\vect l\times\partial_\tau\vect n)$ by
-\eqref{13a:eq:dOmega}, which per unit length is $S\,\vect l\cdot(\partial_\tau\vect n\times\vect n)$.
+$-S\,\Omega[\vect n+a\vect l]+S\,\Omega[\vect n-a\vect l]\approx-S\int\dd\tau\,\vect n\cdot(2a\vect l\times\partial_\tau\vect n)$ by
+\eqref{13a:eq:dOmega}, which per unit length is $-S\,\vect l\cdot(\partial_\tau\vect n\times\vect n)$.
 The Euclidean Lagrangian density for $\vect l$ is therefore
-$2JS^2a\,\vect l^2-iS\,\vect l\cdot(\partial_\tau\vect n\times\vect n)$. The field $\vect l$ appears
+$2JS^2a\,\vect l^2+iS\,\vect l\cdot(\partial_\tau\vect n\times\vect n)$. The field $\vect l$ appears
 quadratically, so we integrate it out:
 \begin{align*}
   \int\!\dd^2l\;e^{-\bigl[A\vect l^2-i\vect b\cdot\vect l\bigr]}
@@ -3294,7 +3349,7 @@ quadratically, so we integrate it out:
 \begin{explain}
   \item Complete the square, $A\vect l^2-i\vect b\cdot\vect l=A(\vect l-i\vect b/2A)^2+\vect b^2/4A$,
         for the two components of $\vect l$ perpendicular to $\vect n$.
-  \item $A=2JS^2a$ and $\vect b=S\,\partial_\tau\vect n\times\vect n$, whose square is
+  \item $A=2JS^2a$ and $\vect b=-S\,\partial_\tau\vect n\times\vect n$, whose square is
         $S^2(\partial_\tau\vect n)^2$ because $\partial_\tau\vect n\perp\vect n$.
 \end{explain}
 
@@ -3381,7 +3436,7 @@ $\xi\sim a\,e^{\pi S}$. (A two-loop treatment refines the prefactor to
 $\Delta\sim JS^2e^{-\pi S}$.) The gap is exponentially small for large spin,
 consistent with the gapless classical limit, but it is nonzero for every
 integer $S$. Numerically, the spin-$1$ chain has $\Delta=0.4105\,J$ and
-$\xi\approx6$ sites, and the spin-$2$ chain has $\Delta\approx0.087\,J$ and
+$\xi\approx6$ sites, and the spin-$2$ chain has $\Delta\approx0.089\,J$ and
 $\xi\approx50$ sites. The gap has been seen by neutron scattering in
 quasi-one-dimensional spin-$1$ compounds such as NENP.
 \end{example}
@@ -3394,7 +3449,9 @@ as the even and odd windings did for the particle on a ring
 (\cref{13a:ex:ring}). The result, established by Affleck and Haldane
 (1987) using the non-abelian bosonisation of \cref{ch:cft}, is that the $\Or(3)$
 model at $\theta=\pi$ flows to a gapless conformal field theory, the $\SU(2)_1$
-Wess--Zumino--Witten model. Three independent pieces of evidence support this.
+Wess--Zumino--Witten model. The exact solution shows a gapless chain for
+$S=\tfrac12$. The two other arguments exclude a unique gapped ground state for every
+half-integer $S$.
 \begin{itemize}
   \item \emph{Exact solution for $S=\tfrac12$.} Bethe's ansatz solves the
         spin-$\tfrac12$ chain exactly. Its elementary excitations, spinons, have
@@ -3438,7 +3495,7 @@ one of only two values compatible with time reversal, so a time-reversal-
 invariant microscopic model (such as the Heisenberg chain) must land on
 $\theta=0$ or $\theta=\pi$. Second, at $\theta=\pi$ the anomaly leaves only two options:
 the theory is gapless, or a symmetry breaks spontaneously and the ground state
-is degenerate. Both occur. The Heisenberg chain is gapless. Adding a
+is degenerate. Both occur. The spin-$\tfrac12$ Heisenberg chain is gapless. Adding a
 next-nearest-neighbour coupling $J_2$ drives it, beyond $J_2/J\approx0.241$, into a
 \emph{dimerised} phase: gapped, with two ground states that break translation
 by one site. At $J_2=J/2$ (the Majumdar--Ghosh point) the two dimer coverings
@@ -3472,8 +3529,8 @@ $-\tfrac23J$ per bond. Affleck, Kennedy, Lieb and Tasaki proved that it is the
 unique ground state on a ring and that there is a gap above it: a rigorous
 Haldane gap. On an open chain the two unpaired spin-$\tfrac12$'s at the ends
 give a fourfold ground-state degeneracy, the signature of the
-\newterm{Haldane phase} as a symmetry-protected topological phase: trivially
-gapped in the bulk, with a topological response at its edges.
+\newterm{Haldane phase} as a symmetry-protected topological phase: a unique
+gapped ground state in the bulk, with free spins at its edges.
 \end{example}
 
 \begin{figure}[htbp]
@@ -3522,7 +3579,7 @@ that does not appear in any classical equation of motion.
         invariant only at $\theta=0,\pi$.
   \item For the particle on a ring, $E_n=(n-\theta/2\pi)^2/2I$, and the ground
         state becomes degenerate at $\theta=\pi$.
-  \item A spin's Berry phase is $S$ times a solid angle. Staggering it along a
+  \item A spin's Berry phase is $-S$ times a solid angle. Staggering it along a
         N\'eel chain produces $\theta=2\pi S$ for the $\Or(3)$ model, with $g=2/S$
         and $v=2JSa$.
   \item Integer $S$: gapped (Haldane gap $0.41J$ for $S=1$, AKLT exactly).
@@ -3535,8 +3592,8 @@ that does not appear in any classical equation of motion.
 spin} (arXiv:1612.00076), and Phys.\ Rev.\ Lett.\ 50 (1983) 1153;
 G.~Sierra, \emph{On the application of the non-linear sigma model to spin
 chains and spin ladders} (cond-mat/9610057), whose equations (6)--(8), (27)
-and (28) and Table~4 give the mapping $\theta=2\pi S$, $g=2/S$, $c=2JS$ and the
-numerical gaps; I.~Affleck, T.~Kennedy, E.~H.~Lieb and H.~Tasaki, Phys.\ Rev.\
+and (28) give the mapping $\theta=2\pi S$, $g=2/S$, $c=2JS$; S.~Todo and K.~Kato
+(cond-mat/9911047) for the numerical gaps; I.~Affleck, T.~Kennedy, E.~H.~Lieb and H.~Tasaki, Phys.\ Rev.\
 Lett.\ 59 (1987) 799; I.~Affleck and F.~D.~M.~Haldane, Phys.\ Rev.\ B36 (1987) 5291.
 
 \section{Anomalies forbid a trivial gap}
@@ -3554,9 +3611,9 @@ limit must reproduce the same anomaly. A \emph{trivially} gapped phase (one
 vacuum, no topological order, $G$ unbroken) cannot reproduce any anomaly.
 So the theory must be
 \begin{enumerate}[nosep]
-  \item gapless, or
-  \item gapped with $G$ spontaneously broken (several vacua, or Goldstone
-        bosons), or
+  \item gapless (a spontaneously broken continuous $G$, with its Goldstone
+        bosons, belongs here), or
+  \item gapped with a discrete symmetry spontaneously broken (several vacua), or
   \item gapped with topological order, a nontrivial TQFT in the infrared
         (\cref{ch:tqft}) that carries the anomaly.
 \end{enumerate}
@@ -3582,7 +3639,7 @@ $Z[A^\lambda]=e^{i\alpha[\lambda,A]}\,Z[A]$ with a phase $\alpha$ that cannot be
 removed by adding a local counterterm to the action
 \unpack{an integral of a polynomial in $A$ and its derivatives, which one is always free to add because it does not change the physics at separated points}.
 The symmetry itself is exact
-\unpack{currents are conserved when $A=0$, and states still fall into representations of $G$}.
+\unpack{currents are conserved when $A=0$, and states still fall into representations of $G$, possibly projective ones}.
 The anomaly is an obstruction to gauging $G$, not a breaking of $G$.
 \emph{To test for one:} compute the variation of $Z[A]$ in the simplest
 background, for example from the triangle diagram of massless fermions
@@ -3660,28 +3717,27 @@ momentum is $p-A_x$, and the single-particle levels are
 \end{align*}
 As $\Phi$ goes from $0$ to $2\pi$, every right-moving level moves down by one
 spacing and every left-moving level moves up by one spacing
-(\cref{13a:fig:spectral-flow}). One right-moving level crosses $E=0$ from above
-to below and becomes filled; one left-moving level crosses from below to
-above and becomes empty. So
+(\cref{13a:fig:spectral-flow}). When the flux changes slowly, a level keeps its
+occupation. One right-moving level crosses $E=0$ from above to below and stays
+empty; one left-moving level crosses from below to above and stays filled. So
 \begin{align*}
-  \Delta N_R \eqby{1} +1,\qquad \Delta N_L \eqby{2} -1,\qquad
-  \Delta Q_A \eqby{3} \Delta N_R-\Delta N_L=2,\qquad \Delta Q_V=0 .
+  \Delta N_R \eqby{1} -1,\qquad \Delta N_L \eqby{2} +1,\qquad
+  \Delta Q_A \eqby{3} \Delta N_R-\Delta N_L=-2,\qquad \Delta Q_V=0 .
 \end{align*}
 \begin{explain}
-  \item The Dirac sea of right-movers fills all levels with $E<0$; one more
-        level has entered it.
-  \item One left-moving level has left the sea: a hole.
+  \item An empty level below $E=0$ is a hole in the Dirac sea of right-movers.
+  \item A filled level above $E=0$ is a left-moving particle.
   \item Definition of $Q_A$.
 \end{explain}
 The Hamiltonian at $\Phi=2\pi$ is gauge equivalent to the one at $\Phi=0$, yet the
-ground state has become a state with $Q_A=2$. This is the two-dimensional
+ground state has become a state with $Q_A=-2$. This is the two-dimensional
 chiral anomaly, $\partial_\mu j^\mu_A=\frac1\pi E$ integrated over the process
-($\int E\,\dd t\,\dd x=\Phi=2\pi$). It is a mixed 't~Hooft anomaly between
+(with $E=-\partial_tA_x$, $\int E\,\dd t\,\dd x=-\Phi=-2\pi$). It is a mixed 't~Hooft anomaly between
 $\U(1)_V$ and $\U(1)_A$. Now suppose the theory could be deformed, keeping both
 symmetries, into a trivially gapped one with a unique ground state of
 $Q_A=0$. Threading the flux slowly would then return the ground state to
-itself, contradicting $\Delta Q_A=2$. Indeed, the only mass term,
-$m\bar\psi\psi$, breaks $\U(1)_A$: to open a gap one must give up a symmetry. The
+itself, contradicting $\Delta Q_A=-2$. Indeed, every mass term that keeps $\U(1)_V$,
+such as $m\bar\psi\psi$, breaks $\U(1)_A$: to open a gap one must give up a symmetry. The
 same flux-threading logic, on a lattice, is the Lieb--Schultz--Mattis argument.
 \end{example}
 
@@ -3702,9 +3758,9 @@ same flux-threading logic, on a lattice, is the Lieb--Schultz--Mattis argument.
 \caption{Spectral flow of a massless Dirac fermion on a ring as one flux
 quantum is threaded. Right-moving levels (blue) all slide down by one spacing
 and left-moving levels (red, dashed) slide up. At the end the spectrum is the
-same, but one right-mover has sunk into the Dirac sea and one left-mover has
-left it. The axial charge has changed by two: an anomaly, visible as a level
-crossing through zero energy.}
+same, but an empty right-moving level has sunk into the Dirac sea, a hole, and
+a filled left-moving level has left it, a particle. The axial charge has changed
+by two units: an anomaly, visible as a level crossing through zero energy.}
 \label{13a:fig:spectral-flow}
 \end{figure}
 
@@ -3713,7 +3769,7 @@ crossing through zero energy.}
 \label{13a:subsec:lsm}
 
 \begin{keyidea}[Lieb--Schultz--Mattis, and Oshikawa's extension]
-A translation-invariant lattice system with a conserved $\U(1)$ charge
+A translation-invariant lattice system with short-range interactions and a conserved $\U(1)$ charge
 (for spins, the total $S^z$), at a filling of $\nu$ particles per unit cell,
 cannot have a unique gapped ground state unless $\nu$ is an integer. For
 $\nu=p/q$ in lowest terms, a gapped phase has at least $q$ degenerate ground
@@ -3848,8 +3904,11 @@ $\frac{\theta}{8\pi^2}\int\tr F\wedge F$ (\cref{13a:def:theta}), and is time-rev
 invariant at $\theta=0$ and $\theta=\pi$. It also has a ``one-form'' symmetry, the
 centre $\Z_N$ of $\SU(N)$, which acts on Wilson loops rather than on local
 operators. Gaiotto, Kapustin, Komargodski and Seiberg (2017) showed that at
-$\theta=\pi$ there is a mixed 't~Hooft anomaly between time reversal and the $\Z_N$
-centre symmetry. In their words, ``at $\theta=\pi$ the vacuum cannot be a trivial
+$\theta=\pi$ there is, for even $N$, a mixed 't~Hooft anomaly between time reversal and
+the $\Z_N$ centre symmetry. For odd $N$ there is none, but no single choice of the
+local counterterms preserves time reversal at both $\theta=0$ and $\theta=\pi$, which
+gives the same conclusion once the vacuum at $\theta=0$ is trivially gapped. In
+their words, ``at $\theta=\pi$ the vacuum cannot be a trivial
 non-degenerate gapped state'', while at $\theta=0$ it is believed to be. If the
 theory is gapped and confining at $\theta=\pi$ (as expected at large $N$), then
 time reversal must be spontaneously broken there, with two degenerate vacua
@@ -3876,11 +3935,12 @@ no anomaly and is gapless because of spontaneous symmetry breaking.
         anomaly. So an anomalous theory is gapless, breaks the symmetry, or is
         topologically ordered.
   \item Spectral flow of a Dirac fermion under flux threading exhibits the
-        two-dimensional anomaly: $\Delta Q_A=2$.
+        two-dimensional anomaly: $\Delta Q_A=-2$ for one flux quantum.
   \item LSM: a twist $U$ gives a state of energy $O(1/L)$ and momentum shifted
         by $\pi$ for half-integer spin. Oshikawa's flux threading extends this to
         all dimensions: fractional filling forbids a unique gapped ground state.
-  \item $\SU(N)$ Yang--Mills at $\theta=\pi$ cannot be trivially gapped.
+  \item $\SU(N)$ Yang--Mills at $\theta=\pi$ cannot be trivially gapped (for odd $N$,
+        provided it is at $\theta=0$).
 \end{itemize}
 \end{recap}
 
@@ -3900,7 +3960,7 @@ the anomaly of the $\CP^1$ model at $\theta=\pi$.
 
 Two more ideas complete the picture. The Witten index is a topological count
 of vacua that cannot change under deformations: it detects, without solving
-the theory, whether zero-energy vacua exist. And every gapped phase, looked at
+the theory, whether zero-energy vacua exist. And a gapped phase, looked at
 below its gap, is a topological quantum field theory. Together they explain
 why the language of Nash's book (Morse theory, TQFT) is the natural language
 for gapped quantum systems.
@@ -3952,8 +4012,9 @@ zero-energy states can be unpaired. Hence the \newterm{Witten index}
   I=\Tr\,(-1)^Fe^{-\beta H}=n_B(E=0)-n_F(E=0)
   \label{13a:eq:witten-index}
 \end{equation}
-does not depend on $\beta$, and it cannot change under any deformation that
-keeps the large-$x$ behaviour of $W$ (states can only enter or leave $E=0$ in
+does not depend on $\beta$ when $|W'|$ grows at large $|x|$, so that the spectrum is
+discrete, and it cannot change under any deformation that keeps the large-$x$
+behaviour of $W$ (states can only enter or leave $E=0$ in
 boson--fermion pairs). If $I\neq0$, there are exact zero-energy vacua and
 supersymmetry is unbroken.
 \end{example}
@@ -3984,7 +4045,7 @@ $I=-1+1+1=1$. For the cubic, $\pm a$ with $W''=\pm2a$: $I=1-1=0$. The
 semiclassical count gives the exact index, although in the cubic case the two
 perturbative vacua are lifted by instantons tunnelling between $\pm a$, to an
 energy of order $e^{-2[W(-a)-W(a)]}$. This is Witten's proof of the Morse
-inequalities in miniature (\cref{ch:morse}): on a manifold, $Q=\dd+\dd^*$
+inequalities in miniature (\cref{ch:morse}): on a manifold, $Q+Q^\dagger=\dd+\dd^*$
 deformed by a Morse function, and the index is the Euler characteristic.
 \end{example}
 
@@ -4052,9 +4113,10 @@ density times the volume). These are the data of a \newterm{topological quantum
 field theory} in the sense of Atiyah (\cref{ch:tqft}).
 
 \begin{keyidea}[the infrared of a gapped phase]
-The long-distance limit of a gapped phase is a TQFT. The long-distance limit of
-a gapless phase is a scale-invariant theory (a CFT, or free massless
-particles). Classifying gapped phases of matter is therefore largely
+The long-distance limit of a gapped phase is a TQFT. (Fracton phases are the
+exception: their number of vacua also depends on the size of the lattice.) The
+long-distance limit of a relativistic gapless phase is a scale-invariant theory
+(a CFT, or free massless particles). Classifying gapped phases of matter is therefore largely
 classifying TQFTs, possibly with symmetry.
 \end{keyidea}
 
@@ -4063,7 +4125,7 @@ classifying TQFTs, possibly with symmetry.
 \toprule
 gapped phase & $\dim\mathcal H(\Sigma)$, genus $g$ & example \\
 \midrule
-trivially gapped & $1$ & free massive field \\
+trivially gapped & $1$ & free massive scalar \\
 broken $\Z_2$ & $2$ (any $\Sigma$) & ordered Ising chain, Gross--Neveu \\
 $\Z_2$ topological order & $4^g$ & toric code, $\Z_2$ spin liquid \\
 $\U(1)_k$ Chern--Simons & $|k|^g$ & Maxwell--Chern--Simons, quantum Hall \\
@@ -4151,7 +4213,7 @@ distinguishes: topological order, and a TQFT in the infrared.}
         computable semiclassically as a Morse count $\sum\sgn W''(x_c)$.
   \item A nonzero index guarantees exact vacua. Spontaneous supersymmetry
         breaking in field theory produces a massless goldstino.
-  \item Below its gap, every gapped phase is a TQFT: finite vacuum spaces
+  \item Below its gap, a gapped phase is a TQFT: finite vacuum spaces
         $\mathcal H(\Sigma)$ that depend only on topology. The toric code has
         $\dim\mathcal H=4^g$, from Euler's formula.
 \end{itemize}
@@ -4183,7 +4245,7 @@ in} [the Wightman axioms and the Osterwalder--Schrader axioms].
 Every phrase carries weight. We unpack them in turn.
 
 \paragraph{``Compact simple gauge group $G$''.} For example $\SU(N)$ with
-$N\ge2$, $\SO(N)$, $\Sp(N)$, or an exceptional group. The Lie algebra has no
+$N\ge2$, $\SO(N)$ with $N=3$ or $N\ge5$, $\Sp(N)$, or an exceptional group. The Lie algebra has no
 abelian factor, so $\U(1)$ (Maxwell theory, which is free and gapless) is
 excluded. The classical theory is the Yang--Mills action
 $\frac1{4g^2}\int\Tr F\wedge\hodge F$ with $F=\dd A+A\wedge A$ (\cref{ch:lie}).
@@ -4210,7 +4272,8 @@ fermions), clustering
 and \newterm{reflection positive}
 \unpack{reflecting in the plane $\tau=0$ and complex conjugating gives a non-negative inner product, which is what later becomes the positivity of probabilities in the Hilbert space}.
 \emph{Why it matters:} the Osterwalder--Schrader reconstruction theorem turns
-such correlation functions into a Wightman theory, with Hilbert space,
+such correlation functions, if they do not grow too fast with $n$, into a
+Wightman theory, with Hilbert space,
 Hamiltonian and vacuum. The spectral sum of \cref{13a:subsec:spectral-sum}
 is exactly this reconstruction, read backwards.
 \end{workdef}
@@ -4222,7 +4285,7 @@ fields would exist, but would not be Yang--Mills theory.)
 no spectrum in the interval $(0,\Delta)$ (\cref{13a:def:gap}). Jaffe and Witten
 note the consequence we derived in \cref{13a:sec:decay}: exponential clustering,
 $|\langle\Omega,\mathcal O(\vect x)\mathcal O(\vect y)\Omega\rangle|\le e^{-C|\vect x-\vect y|}$ for
-$C<\Delta$. They also exclude one shortcut: ``weak existence (compactness)'' of
+$C<\Delta$, when $\langle\Omega,\mathcal O\Omega\rangle=0$ and $|\vect x-\vect y|$ is large enough. They also exclude one shortcut: ``weak existence (compactness)'' of
 a limit of approximations does not count, unless the properties of the limit
 (the gap and the axioms) are also established.
 
@@ -4272,8 +4335,7 @@ the lattice spacing changes the coupling by
 \end{explain}
 Lattice practitioners use $\beta_{\rm lat}=6/g^2$ for $\SU(3)$, so halving $a$
 means raising $\beta_{\rm lat}$ by about $0.58$ at one loop. (Simulations near
-$\beta_{\rm lat}\approx6$ find roughly this rate, with corrections from higher
-loops.) The dimensionless gap $\Delta a$ must fall by a factor of two at each
+$\beta_{\rm lat}\approx6$ find a somewhat smaller step, about $0.5$.) The dimensionless gap $\Delta a$ must fall by a factor of two at each
 step, forever, while the physical $\Delta$ stays put. A proof must control an
 infinite sequence of such steps uniformly: this is an RG problem of exactly the
 type of \cref{ch:rg}, in the hardest possible regime.
@@ -4351,13 +4413,13 @@ If the lightest glueball has $m_{0^{++}}c^2\approx1.7\,$GeV, then by
   \item $\hbar c=197.3\,$MeV\,fm.
 \end{explain}
 So the connected correlator of $\Tr F^2$ at two points $1\,$fm apart is
-suppressed by roughly $e^{-1/0.12}=e^{-8.6}\approx2\times10^{-4}$ relative to its
+suppressed by roughly $e^{-1/0.116}=e^{-8.6}\approx2\times10^{-4}$ relative to its
 value at the scale $\xi$, while in a gapless theory it would fall only as a
 power of the distance. A lattice with spacing $a$ must resolve $\xi$, so
-$a\ll0.12\,$fm, and must contain many correlation lengths, so $L\gg0.12\,$fm:
-modern simulations use $a\approx0.05$--$0.1\,$fm and $L\approx2$--$4\,$fm.
-Proving the Clay statement amounts to proving that this exponential
-suppression survives $a\to0$ and $L\to\infty$.
+$a<0.12\,$fm, and must contain many correlation lengths, so $L\gg0.12\,$fm:
+modern simulations use $a\approx0.05$--$0.1\,$fm and $L\approx2$--$4\,$fm, and
+extrapolate to $a\to0$. The mass-gap half of the Clay statement is that this
+exponential suppression survives $a\to0$ and $L\to\infty$.
 \end{example}
 
 \begin{figure}[htbp]
@@ -4374,7 +4436,7 @@ suppression survives $a\to0$ and $L\to\infty$.
   \node[cell,fill=intuitbg] at (1.35,-1.0) {exists, gapped};
   \node[cell,fill=warnbg] at (1.35,-2.0) {trivial (lattice)};
   \node[cell,fill=intuitbg] at (4.15,0) {Higgs: exists, gapped};
-  \node[cell,fill=intuitbg] at (4.15,-1.0) {compact $\U(1)$ lattice:\\gapped, confining};
+  \node[cell,fill=intuitbg] at (4.15,-1.0) {compact $\U(1)$ lattice:\\confining};
   \node[cell,fill=white] at (4.15,-2.0) {free photon\\(gapless)};
   \node[cell,fill=intuitbg] at (6.95,0) {solvable};
   \node[cell,fill=defbg] at (6.95,-1.0) {partial (lattice,\\probabilistic)};
@@ -4383,7 +4445,7 @@ suppression survives $a\to0$ and $L\to\infty$.
 \caption{A map of what is established, by spacetime dimension (rows) and type
 of theory (columns). Green cells are constructed with the stated properties,
 the red cell is proved trivial, yellow cells are partial. The Clay problem is
-the framed cell: four-dimensional Yang--Mills theory, the only asymptotically
+the framed cell: four-dimensional Yang--Mills theory, the simplest asymptotically
 free candidate for a non-trivial four-dimensional quantum field theory.}
 \label{13a:fig:rigour-map}
 \end{figure}
@@ -4392,16 +4454,17 @@ free candidate for a non-trivial four-dimensional quantum field theory.}
 Jaffe and Witten and in the mathematical literature since.
 \begin{itemize}
   \item \emph{Lattice gauge theory at strong coupling.} For any compact gauge
-        group, the Wilson lattice theory at large $g$ has a mass gap and an
-        area law (Osterwalder and Seiler, 1978). But the continuum limit lives
+        group, the Wilson lattice theory at large $g$ has a mass gap, and Wilson
+        loops charged under the centre of the group obey an area law
+        (Osterwalder and Seiler, 1978). But the continuum limit lives
         at $g\to0$, not at large $g$.
   \item \emph{Lower dimensions and simpler theories.} $\phi^4$ in two and three
-        dimensions (Glimm, Jaffe and others) has a mass gap. The
+        dimensions (Glimm, Jaffe and others) has a mass gap at weak coupling. The
         two-dimensional abelian Higgs model was constructed and shown to satisfy
         the Osterwalder--Schrader axioms (Brydges, Fr\"ohlich and Seiler), with a
         mass gap proved on the lattice (Balaban, Brydges, Imbrie and Jaffe).
-        Three-dimensional compact $\U(1)$ lattice gauge theory confines with a
-        gap (G\"opfert and Mack).
+        Three-dimensional compact $\U(1)$ lattice gauge theory confines at all
+        couplings (G\"opfert and Mack).
   \item \emph{Balaban's programme.} A renormalisation-group analysis of lattice
         Yang--Mills theory on three- and four-dimensional tori, establishing
         ultraviolet stability uniformly in the lattice spacing. It is ``an
@@ -4422,17 +4485,17 @@ controlled way.
         and, for non-abelian theories with an adjoint Higgs field, the same
         monopole mechanism.
   \item \emph{Two-dimensional analogues:} the $\CP^{N-1}$ model is asymptotically
-        free, classically massless and provably gapped at large $N$
+        free, classically massless and gapped at large $N$
         (\cref{13a:subsec:cpn}).
   \item \emph{Supersymmetry:} in $\mathcal N=2$ theories softly broken to $\mathcal N=1$
         (Seiberg and Witten), monopole condensation gives a gap and confinement
-        exactly, the dual superconductor of \cref{13a:subsec:polyakov-lessons};
+        when the breaking is small, the dual superconductor of \cref{13a:subsec:polyakov-lessons};
         $\mathcal N=1$ super Yang--Mills has $N$ gapped vacua (\cref{13a:subsec:witten-index}).
-  \item \emph{Large $N$ and holography:} gauge theories dual to gravity in
+  \item \emph{Large $N$ and holography:} confining gauge theories dual to gravity in
         higher dimensions have gapped glueball spectra computable from wave
         equations in the dual geometry.
   \item \emph{Anomalies:} at $\theta=\pi$ the theory cannot be trivially gapped
-        (\cref{13a:ex:gkks}), which constrains how the gap at $\theta=0$ can
+        (for odd $N$, provided it is at $\theta=0$; \cref{13a:ex:gkks}), which constrains how the gap at $\theta=0$ can
         evolve with $\theta$.
 \end{itemize}
 
@@ -4445,10 +4508,10 @@ statement & status & source of confidence \\
 4D YM has a mass gap & open & lattice numerics, analogues \\
 4D YM confines (area law) & open & lattice numerics \\
 lattice YM gapped at strong coupling & proved & cluster expansion \\
-$\phi^4_2$, $\phi^4_3$ exist with a gap & proved & constructive QFT \\
-compact $\U(1)_3$ (lattice) gapped, confining & proved & G\"opfert--Mack \\
+$\phi^4_2$, $\phi^4_3$ exist, with a gap at weak coupling & proved & constructive QFT \\
+compact $\U(1)_3$ (lattice) confining & proved & G\"opfert--Mack \\
 $\CP^{N-1}_2$ gapped at $N=\infty$ & derived & saddle point, exact at $N=\infty$ \\
-SU($N$) YM at $\theta=\pi$ not trivially gapped & derived & 't~Hooft anomaly \\
+SU($N$) YM at $\theta=\pi$ not trivially gapped (odd $N$: if it is at $\theta=0$) & derived & 't~Hooft anomaly, counterterms \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -4521,13 +4584,13 @@ clustering & gap $\Leftrightarrow$ $|G_c|\le Ce^{-\Delta r}$ & \cref{13a:subsec:
 effective mass & $-\dd\ln C/\dd\tau\to m$: how lattices measure gaps & \cref{13a:ex:plateau} \\
 spectral density $\rho$ & $G_c=\int\dd\mu^2\rho\,G_\mu$, $\rho\ge0$, gap $=$ bottom of support & \cref{13a:def:rho} \\
 massive propagator & $(2\pi)^{-d/2}(m/r)^{d/2-1}K_{d/2-1}(mr)$, Yukawa in $d=3$ & \cref{13a:subsec:bessel} \\
-correlation length & $\xi=1/\Delta$, finite off criticality, $\infty$ at RG fixed points & \cref{13a:subsec:xi}, \cref{ch:rg} \\
+correlation length & $\xi=1/\Delta$, finite in a gapped phase, $\infty$ in a gapless one & \cref{13a:subsec:xi}, \cref{ch:rg} \\
 Compton wavelength & $\hbar/mc$: range of force, onset of pair creation & \cref{13a:subsec:compton} \\
 Higgs mechanism & $m_A=ev$, $m_h=\sqrt{2\lambda}v$, Meissner screening & \cref{13a:subsec:higgs} \\
 dimensional transmutation & $m=c\mu e^{-1/(\beta_0g^2)}$, zero Taylor series & \cref{13a:subsec:transmutation} \\
 gap equation & $1/g^2=\int\frac{\dd^dp}{(2\pi)^d}\frac1{p^2+m^2}$ ($\CP^{N-1}$, $\Or(N)$), GN analogue & \cref{13a:subsec:cpn,13a:subsec:gn,13a:subsec:3d} \\
-dual photon, monopole-instanton & $\frac{e^2}{8\pi^2}(\partial\sigma)^2$, $e^{\pm i\sigma}$ insertions, $\pi_2(S^2)$ & \cref{13a:sec:polyakov}, \cref{ch:instantons} \\
-Polyakov mass, string tension & $m_\gamma^2=8\pi^2Ke^{-S_0}/e^2$, $T=2e^2m_\gamma/\pi^2$ & \cref{13a:subsec:sine-gordon,13a:subsec:confinement} \\
+dual photon, monopole-instanton & $\frac{e^2}{8\pi^2}(\partial\sigma)^2$, $e^{\pm2i\sigma}$ insertions, $\pi_2(S^2)$ & \cref{13a:sec:polyakov}, \cref{ch:instantons} \\
+Polyakov mass, string tension & $m_\gamma^2=32\pi^2Ke^{-S_0}/e^2$, $T=e^2m_\gamma/(2\pi^2)$ & \cref{13a:subsec:sine-gordon,13a:subsec:confinement} \\
 topological mass & $m=|k|e^2/2\pi$ from $\frac k{4\pi}A\,\dd A$, one state of spin $\sgn k$ & \cref{13a:def:topmass}, \cref{ch:tqft} \\
 $\theta$-term & $-i\theta Q$, periodic, $T$-invariant only at $0,\pi$ & \cref{13a:def:theta} \\
 Haldane gap & spin chain $=\Or(3)$ model with $\theta=2\pi S$, $g=2/S$ & \cref{13a:sec:haldane} \\
